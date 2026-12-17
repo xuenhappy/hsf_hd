@@ -26,6 +26,18 @@ def require(ok, message):
         raise SystemExit(message)
 
 
+def manuscript(path):
+    tex = read(path)
+    for number, line in enumerate(tex.splitlines(), 1):
+        visible = re.split(r'(?<!\\)%', line, maxsplit=1)[0]
+        reference = re.search(
+            r'hsf(?:\\)?_hd\.tex\.bak|《形质构成论》|原书|原序言|'
+            r'底本|旧稿|原稿|前稿|初稿中|上一版中|历史草稿|此前的书稿', visible)
+        if reference:
+            raise SystemExit(f'{path}:{number} 请检查历史稿件引用「{reference.group()}」')
+    return tex
+
+
 backup = (root / 'hsf_hd.tex.bak').read_bytes()
 require(hashlib.sha256(backup).hexdigest() == '9caa19c1a1c37b78a86cafed17fd9ede85ffd9ef8dc2fb082fdf6ae4a2d1abc5',
         '底本备份与原稿不符')
@@ -42,7 +54,7 @@ book.attrib.update(minSection=str(SECTION_MIN),minParagraph=str(PARAGRAPH_MIN))
 empty_front = []
 errors = []
 for item in book.find('frontmatter'):
-    tex = read(item.get('file'))
+    tex = manuscript(item.get('file'))
     title = item.get('title')
     require(tex.startswith(r'\opening{' + title + '}'), title + ' 卷首标题不符')
     n, minimum, size = audit(tex)
@@ -66,7 +78,7 @@ for group in book.findall('volume') + [book.find('appendices')]:
     for part in (group.findall('part') or [group]):
         for node in part.findall('chapter'):
             key, num, title, path = (node.get(k) for k in ('id','number','title','file'))
-            tex = read(path)
+            tex = manuscript(path)
             require(re.findall(r'^\\chapter\{([^}]+)\}',tex,re.M)==[title],path+' 章名不符')
             chunks = re.split(r'^\\section\{([^}]+)\}',tex,flags=re.M)
             subs = node.findall('section')

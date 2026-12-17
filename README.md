@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Working outline](OUTLINE.md) · [Editorial handoff](golas.md)
 
-A riverbed bears the marks of earlier flows. A thermostat adjusts to an open window. A courier may take a detour today to find out whether a bridge will save time tomorrow. What evidence lets us distinguish a lasting trace, feedback toward a target, and an active search for information?
+How can activity in a system with finite resources change which states it can reach later? What evidence distinguishes a lasting trace, feedback toward a target, and an active search for information?
 
 XuEn’s Chinese book *A Generative Dynamics Framework for Intelligence* develops Holographic Semantic Fields and Hierarchical Dynamics (HSF-HD) around that question. It distinguishes the relations that constrain activity from the content those relations carry. Activity can change the relations themselves. The book asks what gets retained, who can use it, how much that costs, and which observations would rule out a proposed mechanism.
 
@@ -10,16 +10,22 @@ XuEn’s Chinese book *A Generative Dynamics Framework for Intelligence* develop
 
 [Full outline and source map](OUTLINE.md)
 
-1. [How intelligence emerges](chp/01.tex) asks why a courier making five deliveries might pay more for directions than one making a single trip.
+1. [How intelligence emerges](chp/01.tex) derives how activity changes structure, how feedback modifies a response, and when a probe improves a later decision.
 2. [System boundaries](chp/02.tex) follows the same trail from the perspective of an ant, a colony, and a colony together with the ground that carries its traces.
 3. [Resource budgets](chp/03.tex) compares devices with equal energy budgets but different peak power, then checks storage, communication, and replenishment against a deadline.
 4. [Effective state spaces](chp/04.tex) derives a finite-resolution covering bound and compares two sixteen-state systems that can solve different tasks.
+
+## Part II · Form, content and structure
+
+[Chapter 5](chp/05.tex) defines positions, relations and local content. It derives error bounds for selective resets and approximations on different time scales.
+
+[Chapter 6](chp/06.tex) constructs a disjoint union of state spaces indexed by structure. It examines changes of basis, transfer of state across modes, and the evolution of update rules.
 
 ## The three volumes
 
 The plan spans ten parts, 60 chapters and 327 main sections, plus 28 sections in six appendices. Volume I builds a model of open systems from measurable constraints. Volume II examines memory, structural change, observation and control, then tests the additional assumptions needed for four geometric equations. Volume III compares biological, collective and artificial systems. Its [ten predictions for language models](OUTLINE.md#experiments) are proposed tests with explicit failure criteria.
 
-The [full book draft](output/pdf/hsf_hd.pdf) includes the opening essays and all 21 sections of Part I. Parts II–X and appendices A–F contain headings for planned material. The root PDF is the original edition. Its source is preserved in [hsf_hd.tex.bak](hsf_hd.tex.bak).
+The [full book draft](output/pdf/hsf_hd.pdf) includes the opening essays and 31 sections across Chapters 1–6. Chapters 7–60 and appendices A–F contain headings for planned material. The [editorial handoff](golas.md) indexes the project’s reference materials.
 
 ## Editing and builds
 

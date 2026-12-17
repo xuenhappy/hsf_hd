@@ -1,59 +1,59 @@
 <book title="智能的生成式动力学架构" goal="一个物理资源有限的系统，怎样通过当下的活动改变未来的可达关系？在什么条件下，它能依据交互后果选择性地保留这些改变，进而形成有方向的适应、探索和自我调节？" source="hsf_hd.tex.bak" outline="OUTLINE.md" minSection="3500" minParagraph="300">
   <frontmatter>
-    <item id="preface" title="为什么从有限介质重新追问智能" goal="合并底本序言与前言，说明形质构成论、目的交互主义与证据标准。" file="frontmatter/preface.tex" minParagraph="456" paragraphs="11" characters="5196" status="待审查" />
-    <item id="notation" title="符号与阅读说明" goal="区分物理、功能和观察三个层次的量度。" file="frontmatter/notation.tex" minParagraph="408" paragraphs="9" characters="4062" status="待审查" />
+    <item id="preface" title="为什么从有限介质重新追问智能" goal="合并底本序言与前言，说明形质构成论、目的交互主义与证据标准。" file="frontmatter/preface.tex" minParagraph="318" paragraphs="6" characters="1978" status="待审查" />
+    <item id="notation" title="符号与阅读说明" goal="区分物理、功能和观察三个层次的量度。" file="frontmatter/notation.tex" minParagraph="301" paragraphs="6" characters="1891" status="待审查" />
   </frontmatter>
   <volume name="第一卷" title="有限物理条件下的形质构成" goal="从观察边界、资源与状态空间出发，建立能同时描述活动和结构的开放动力学。读完本卷，应当能在一个具体介质上写出方程、核算能量，并指出哪些变量尚不可辨识。">
     <part id="part1" title="广义智能的边界与物理有限性" question="物理有限性限制了哪些可观察差异？" scope="以河床、恒温器和会学习的调节器为贯穿对照，分别考察结构反馈、目标维持和经验迁移。把原书的目的交互主义放在问题起点，把紧致性与流形状态机提前到给出第一批可测量定义的位置。" goal="给出对象范围、系统边界、观测协议与资源预算。说明为什么有限物理资源下仍可使用连续数学，并指出哪些条件才能保证有限的有效状态容量。" transition="读者可以为一个新对象写出边界、资源表和可达集合。下一篇在这个域内定义形、质及其可能的组合。">
-      <chapter id="ch01" number="1" title="智能生成的基本问题" file="chp/01.tex" scope="从水流塑造河床、反馈装置维持温度和主体主动试探三种过程入手，追问结构改变何时具有功能意义。回顾形质构成论与 HSF_HD 对同一问题的不同提问方式。" goal="划分定义、条件命题、构成假设与经验预测，建立全书的证据标准。" sha256="cd6536de24797d6570f43b2af24cc35f33d87f7d806ec5a1928ac54a385e3431" characters="17799" figures="3" review="待人工审查">
-        <section number="1.1" title="形质构成论与生成式动力学" id="ch01-s01" minParagraph="361" paragraphs="8" characters="3544" status="字数达标" />
-        <section number="1.2" title="河流、恒温器与试探者" id="ch01-s02" minParagraph="359" paragraphs="9" characters="3600" status="字数达标" />
-        <section number="1.3" title="目的交互主义的工作假设" id="ch01-s03" minParagraph="345" paragraphs="9" characters="3539" status="字数达标" />
-        <section number="1.4" title="广义智能、狭义适应与固定架构特例" id="ch01-s04" minParagraph="375" paragraphs="9" characters="3540" status="字数达标" />
-        <section number="1.5" title="怎样使一条理论命题可能失败" id="ch01-s05" minParagraph="362" paragraphs="9" characters="3576" status="字数达标" />
+      <chapter id="ch01" number="1" title="智能生成的基本问题" file="chp/01.tex" scope="从水流塑造河床、反馈装置维持温度和主体主动试探三种过程入手，追问结构改变何时具有功能意义。从形与质的相互制约建立联合演化模型，给出可检验的响应判据。" goal="划分定义、条件命题、构成假设与经验预测，建立全书的证据标准。" sha256="00d92818b3ba7c30e345170aff9da5cac83752cc205d54fefac0b789fc45a7f6" characters="17775" figures="1" review="待人工审查">
+        <section number="1.1" title="形质构成论与生成式动力学" id="ch01-s01" minParagraph="311" paragraphs="11" characters="3505" status="字数达标" />
+        <section number="1.2" title="河流、恒温器与试探者" id="ch01-s02" minParagraph="300" paragraphs="11" characters="3503" status="字数达标" />
+        <section number="1.3" title="目的交互主义的工作假设" id="ch01-s03" minParagraph="304" paragraphs="11" characters="3626" status="字数达标" />
+        <section number="1.4" title="广义智能、狭义适应与固定架构特例" id="ch01-s04" minParagraph="307" paragraphs="11" characters="3582" status="字数达标" />
+        <section number="1.5" title="怎样使一条理论命题可能失败" id="ch01-s05" minParagraph="309" paragraphs="11" characters="3559" status="字数达标" />
         <source ref="O001" line="442" role="主讲" />
         <source ref="O013" line="3280" role="主讲" />
       </chapter>
-      <chapter id="ch02" number="2" title="从主体边界到开放环境" file="chp/02.tex" scope="比较单只蚂蚁、蚁群与带信息素场的觅食区域。改变边界后重新核算记忆所在位置、环境输入和内部反馈，讨论交叉归属与嵌套系统。" goal="让同一过程在小边界与大边界下得到可对照的描述，排除重复记账。" sha256="73699ce364a0d7d95f0faa821ebb90307c9e348d9eb315d77bc626ed15b307c1" characters="17790" figures="4" review="待人工审查">
+      <chapter id="ch02" number="2" title="从主体边界到开放环境" file="chp/02.tex" scope="比较单只蚂蚁、蚁群与带信息素场的觅食区域。改变边界后重新核算记忆所在位置、环境输入和内部反馈，讨论交叉归属与嵌套系统。" goal="让同一过程在小边界与大边界下得到可对照的描述，排除重复记账。" sha256="fb9f68623d3fade919087f0c85dd089929ec7714c25ab22d2b6159b04907c1b5" characters="17624" figures="1" review="待人工审查">
         <requires ref="ch01" kind="editorial" />
-        <section number="2.1" title="观察者与系统身份" id="ch02-s01" minParagraph="353" paragraphs="9" characters="3526" status="字数达标" />
-        <section number="2.2" title="内部、边界和外部" id="ch02-s02" minParagraph="323" paragraphs="10" characters="3570" status="字数达标" />
-        <section number="2.3" title="嵌套、重叠与边界迁移" id="ch02-s03" minParagraph="320" paragraphs="10" characters="3535" status="字数达标" />
-        <section number="2.4" title="观测权限和干预集合" id="ch02-s04" minParagraph="355" paragraphs="9" characters="3507" status="字数达标" />
-        <section number="2.5" title="跨边界核算的蚁群示例" id="ch02-s05" minParagraph="321" paragraphs="10" characters="3652" status="字数达标" />
+        <section number="2.1" title="观察者与系统身份" id="ch02-s01" minParagraph="300" paragraphs="11" characters="3524" status="字数达标" />
+        <section number="2.2" title="内部、边界和外部" id="ch02-s02" minParagraph="301" paragraphs="11" characters="3520" status="字数达标" />
+        <section number="2.3" title="嵌套、重叠与边界迁移" id="ch02-s03" minParagraph="304" paragraphs="11" characters="3516" status="字数达标" />
+        <section number="2.4" title="观测权限和干预集合" id="ch02-s04" minParagraph="302" paragraphs="11" characters="3544" status="字数达标" />
+        <section number="2.5" title="跨边界核算的蚁群示例" id="ch02-s05" minParagraph="301" paragraphs="11" characters="3520" status="字数达标" />
       </chapter>
-      <chapter id="ch03" number="3" title="有限介质上的物理预算" file="chp/03.tex" scope="分别研究结构占用、活动功率、作用时间和传输代价。用总能量相同但峰值功率不同的执行任务，说明各种预算不能直接互换。" goal="建立可逐时检查的可行条件，说明一次任务的边界和生命周期的边界有何区别。" sha256="4cedfd4a2810ceb1b2c7872742796df853c7fd5659c26e2bdc88988880706bf9" characters="17766" figures="5" review="待人工审查">
+      <chapter id="ch03" number="3" title="有限介质上的物理预算" file="chp/03.tex" scope="分别研究结构占用、活动功率、作用时间和传输代价。用总能量相同但峰值功率不同的执行任务，说明各种预算不能直接互换。" goal="建立可逐时检查的可行条件，说明一次任务的边界和生命周期的边界有何区别。" sha256="76774c5d369997b066ea7b7e720ba86a2c0ea2d2ff9d8884d643f29aeb2b7595" characters="17764" figures="1" review="待人工审查">
         <requires ref="ch02" kind="editorial" />
-        <section number="3.1" title="空间、物质与介质占用" id="ch03-s01" minParagraph="365" paragraphs="9" characters="3526" status="字数达标" />
-        <section number="3.2" title="瞬时功率和累计能量" id="ch03-s02" minParagraph="324" paragraphs="10" characters="3639" status="字数达标" />
-        <section number="3.3" title="带宽、精度、噪声与延迟" id="ch03-s03" minParagraph="359" paragraphs="9" characters="3519" status="字数达标" />
-        <section number="3.4" title="补给、储备与重构成本" id="ch03-s04" minParagraph="314" paragraphs="9" characters="3546" status="字数达标" />
-        <section number="3.5" title="多资源约束下的可行轨迹" id="ch03-s05" minParagraph="349" paragraphs="9" characters="3536" status="字数达标" />
+        <section number="3.1" title="空间、物质与介质占用" id="ch03-s01" minParagraph="300" paragraphs="11" characters="3600" status="字数达标" />
+        <section number="3.2" title="瞬时功率和累计能量" id="ch03-s02" minParagraph="306" paragraphs="11" characters="3507" status="字数达标" />
+        <section number="3.3" title="带宽、精度、噪声与延迟" id="ch03-s03" minParagraph="306" paragraphs="11" characters="3528" status="字数达标" />
+        <section number="3.4" title="补给、储备与重构成本" id="ch03-s04" minParagraph="306" paragraphs="11" characters="3513" status="字数达标" />
+        <section number="3.5" title="多资源约束下的可行轨迹" id="ch03-s05" minParagraph="302" paragraphs="11" characters="3616" status="字数达标" />
         <source ref="O014" line="3426" role="主讲" />
         <source ref="O025" line="7100" role="主讲" />
       </chapter>
-      <chapter id="ch04" number="4" title="有效状态空间与流形状态机" file="chp/04.tex" scope="区分理论状态、预算内可达状态、精度下可分辨状态与实际可读出的结果。以有限维有界区域推导覆盖数上界，并检查无限维场与变维结构中的反例。" goal="给出有限有效容量成立的充分条件，说明容量相同为何仍可对应不同的可解任务集合。" sha256="2896ce2255de9d9b3bb0a445a65581d67cd59d575af8d78b171f94742d3eb7f7" characters="21150" figures="6" review="待人工审查">
+      <chapter id="ch04" number="4" title="有效状态空间与流形状态机" file="chp/04.tex" scope="区分理论状态、预算内可达状态、精度下可分辨状态与实际可读出的结果。以有限维有界区域推导覆盖数上界，并检查无限维场与变维结构中的反例。" goal="给出有限有效容量成立的充分条件，说明容量相同为何仍可对应不同的可解任务集合。" sha256="30dd5a857abf1d0388ea66259b1b20a49bd253b08e2bb1906a7f93b5f07ec035" characters="21063" figures="2" review="待人工审查">
         <requires ref="ch02" kind="editorial" />
         <requires ref="ch03" kind="editorial" />
-        <section number="4.1" title="连续状态与离散读出" id="ch04-s01" minParagraph="342" paragraphs="9" characters="3509" status="字数达标" />
-        <section number="4.2" title="可达集的初态、时间窗和控制条件" id="ch04-s02" minParagraph="322" paragraphs="10" characters="3511" status="字数达标" />
-        <section number="4.3" title="覆盖数、全有界性与有效容量" id="ch04-s03" minParagraph="315" paragraphs="10" characters="3512" status="字数达标" />
-        <section number="4.4" title="无限维反例和模态截断" id="ch04-s04" minParagraph="302" paragraphs="10" characters="3527" status="字数达标" />
-        <section number="4.5" title="流形状态机的输入、演化与测量" id="ch04-s05" minParagraph="312" paragraphs="10" characters="3508" status="字数达标" />
-        <section number="4.6" title="十六个状态的两种转移结构" id="ch04-s06" minParagraph="307" paragraphs="10" characters="3583" status="字数达标" />
+        <section number="4.1" title="连续状态与离散读出" id="ch04-s01" minParagraph="306" paragraphs="11" characters="3509" status="字数达标" />
+        <section number="4.2" title="可达集的初态、时间窗和控制条件" id="ch04-s02" minParagraph="304" paragraphs="11" characters="3510" status="字数达标" />
+        <section number="4.3" title="覆盖数、全有界性与有效容量" id="ch04-s03" minParagraph="304" paragraphs="11" characters="3504" status="字数达标" />
+        <section number="4.4" title="无限维反例和模态截断" id="ch04-s04" minParagraph="304" paragraphs="11" characters="3505" status="字数达标" />
+        <section number="4.5" title="流形状态机的输入、演化与测量" id="ch04-s05" minParagraph="302" paragraphs="11" characters="3526" status="字数达标" />
+        <section number="4.6" title="十六个状态的两种转移结构" id="ch04-s06" minParagraph="301" paragraphs="11" characters="3509" status="字数达标" />
         <source ref="O093" line="32843" role="主讲" />
         <source ref="O095" line="33431" role="主讲" />
       </chapter>
     </part>
     <part id="part2" title="形质构成与结构空间" question="怎样表示随结构改变的局部状态？" scope="从位置、关系和内容的区分进入结构索引的状态空间族。依次研究局部语义、异构关系、纤维丛、信息几何与跨载体观测，建立微观变量和宏观读数之间的接口。" goal="让同一框架容纳连续认知场、活动网络及结构变化的系统。逐项确定哪些几何对象能由实验识别，哪些只在附加假设下成立。" transition="输出局部状态、组织模式、迁移所需的坐标规则和观测映射。第三篇将为这些变量指定演化规律。">
-      <chapter id="ch05" number="5" title="形与质的操作性定义" file="chp/05.tex" scope="从词项相同而主宾关系互换、轮廓相同而颜色改变两个例子区分关系与内容。讨论活动变成持久约束时，观察时间尺度怎样改变变量的角色。" goal="建立识别结构的干预方法，防止把任意慢变量都解释为结构。" sha256="5254c8529cad289cfaee6ab9b296e1ff90b80654d8939e5c275c72e6e8c6e57c" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch05" number="5" title="形与质的操作性定义" file="chp/05.tex" scope="从词项相同而主宾关系互换、轮廓相同而颜色改变两个例子区分关系与内容。讨论活动变成持久约束时，观察时间尺度怎样改变变量的角色。" goal="建立识别结构的干预方法，防止把任意慢变量都解释为结构。" sha256="f9e1e1aa93836987e33274df4052d6186f4e04bc7d62b0ddd428794293b8d52e" characters="17658" figures="1" review="待人工审查">
         <requires ref="ch01" kind="editorial" />
         <requires ref="ch04" kind="editorial" />
-        <section number="5.1" title="位置与关系的形元" id="ch05-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="5.2" title="可填充内容与质元" id="ch05-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="5.3" title="语义子的联合表示" id="ch05-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="5.4" title="状态复位后的结构探测" id="ch05-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="5.5" title="快慢角色与尺度相对性" id="ch05-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="5.1" title="位置与关系的形元" id="ch05-s01" minParagraph="303" paragraphs="11" characters="3563" status="字数达标" />
+        <section number="5.2" title="可填充内容与质元" id="ch05-s02" minParagraph="311" paragraphs="11" characters="3527" status="字数达标" />
+        <section number="5.3" title="语义子的联合表示" id="ch05-s03" minParagraph="305" paragraphs="11" characters="3514" status="字数达标" />
+        <section number="5.4" title="状态复位后的结构探测" id="ch05-s04" minParagraph="301" paragraphs="11" characters="3543" status="字数达标" />
+        <section number="5.5" title="快慢角色与尺度相对性" id="ch05-s05" minParagraph="300" paragraphs="11" characters="3511" status="字数达标" />
         <source ref="O001" line="442" role="补充" />
         <source ref="O002" line="629" role="主讲" />
         <source ref="O003" line="907" role="主讲" />
@@ -61,14 +61,14 @@
         <source ref="O007" line="1704" role="主讲" />
         <source ref="O015" line="3913" role="主讲" />
       </chapter>
-      <chapter id="ch06" number="6" title="结构索引的状态空间族" file="chp/06.tex" scope="以离散组织模式、连续结构参数和活动状态构造不交并。为价值承载、内部估计和资源储备预留变量，说明何时可以省去它们。" goal="明确状态归属于哪一种结构，解释空间维数改变时为何要指定迁移规则。" sha256="f29dd11bd4f8fc1687bf32c40343144f28b5f54faba04865e6d5e3ab2919ad1c" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch06" number="6" title="结构索引的状态空间族" file="chp/06.tex" scope="以离散组织模式、连续结构参数和活动状态构造不交并。为价值承载、内部估计和资源储备预留变量，说明何时可以省去它们。" goal="明确状态归属于哪一种结构，解释空间维数改变时为何要指定迁移规则。" sha256="bb7906af99dc96658c5ef7c8aa8195539d74f52f63d1a931fdf620c7a9965a4f" characters="18269" figures="1" review="待人工审查">
         <requires ref="ch04" kind="editorial" />
         <requires ref="ch05" kind="editorial" />
-        <section number="6.1" title="模式与连续结构参数" id="ch06-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="6.2" title="不同结构的局部可行域" id="ch06-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="6.3" title="不交并与自然投影" id="ch06-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="6.4" title="状态基底变化和坐标漂移" id="ch06-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="6.5" title="结构生成规则进入更慢的状态空间" id="ch06-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="6.1" title="模式与连续结构参数" id="ch06-s01" minParagraph="306" paragraphs="11" characters="3524" status="字数达标" />
+        <section number="6.2" title="不同结构的局部可行域" id="ch06-s02" minParagraph="303" paragraphs="11" characters="3553" status="字数达标" />
+        <section number="6.3" title="不交并与自然投影" id="ch06-s03" minParagraph="303" paragraphs="11" characters="3505" status="字数达标" />
+        <section number="6.4" title="状态基底变化和坐标漂移" id="ch06-s04" minParagraph="304" paragraphs="11" characters="3501" status="字数达标" />
+        <section number="6.5" title="结构生成规则进入更慢的状态空间" id="ch06-s05" minParagraph="300" paragraphs="13" characters="4186" status="字数达标" />
         <source ref="O023" line="5976" role="主讲" />
       </chapter>
       <chapter id="ch07" number="7" title="从关系图到高阶组织" file="chp/07.tex" scope="从有向边到高阶关系，比较一个三元协作与三条两两连接。对相同活动数据构造两种拓扑，寻找能使两者行为不同的实验。" goal="给出图、超图与单纯复形的选择条件，区分连接强度、邻接关系和拓扑类型。" sha256="4bb9720271d8ee223b2542331a6292edd4c54db9cdf313756eb554b979bf3590" characters="0" figures="0" review="待人工审查">
@@ -112,11 +112,11 @@
         <source ref="O034" line="11564" role="主讲" />
         <source ref="O051" line="17569" role="主讲" />
       </chapter>
-      <chapter id="ch10" number="10" title="跨载体认知唯象动力学的观测接口" file="chp/10.tex" scope="将原附录 CPD 前移，以状态场、观测算子、约束、历史与相态为比较起点。选取语言、视觉和群体事件，讨论一个宏观结果如何对应多种内部实现。" goal="建立全书共用的变量对照表和辨识流程，限定跨介质同构的判据。" sha256="404d598ccb65fe32fbbd7a6953facb9a22d2259920780fb993b129d9045cec3c" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch10" number="10" title="跨载体认知唯象动力学的观测接口" file="chp/10.tex" scope="将原附录 CPD 前移，以状态场、观测算子、约束、历史与相态为比较起点。选取语言、视觉和群体事件，讨论一个宏观结果如何对应多种内部实现。" goal="建立全书共用的变量对照表和辨识流程，限定跨介质同构的判据。" sha256="2b4c7dea338f0fb5bb590692676c0c45a07520b1d77fa1912634e5dda9d6f642" characters="0" figures="0" review="待人工审查">
         <requires ref="ch02" kind="editorial" />
         <requires ref="ch05" kind="editorial" />
         <requires ref="ch09" kind="editorial" />
-        <section number="10.1" title="CPD 原变量与本文记号的对照" id="ch10-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="10.1" title="CPD 观测变量与动力学坐标" id="ch10-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <section number="10.2" title="状态、约束与历史的观测代理" id="ch10-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <section number="10.3" title="相态的序参量候选" id="ch10-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <section number="10.4" title="语言、视觉和群体的同一探测协议" id="ch10-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
@@ -844,12 +844,12 @@
     </part>
   </volume>
   <appendices title="数学复核、实验材料与文献" goal="将读者首次阅读时可以跳过、复现时必须查阅的材料集中保存。涉及关键假设和结论适用范围的推导仍留在正文。">
-    <chapter id="appA" number="A" title="符号、量纲与几何工具" file="appendices/A.tex" scope="汇集原形质编码表、多语种对照表和微分几何速查，标明同一字母在不同理论中的含义。" goal="让读者可以从旧记号定位新变量并复核单位。" sha256="bc327583832cf2577803164253700355d466bda9781d2097b58fcdd859e77fad" characters="0" figures="0" review="待人工审查">
+    <chapter id="appA" number="A" title="符号、量纲与几何工具" file="appendices/A.tex" scope="汇集形质编码表、多语种对照表和微分几何速查，标明同一字母在不同理论中的含义。" goal="让读者可以按符号定位变量定义并复核单位。" sha256="235b027180713671d0c2842f1f79e8b29856213c6525d534bac1e2b18a3e039e" characters="0" figures="0" review="待人工审查">
       <requires ref="ch05" kind="editorial" />
       <requires ref="ch08" kind="editorial" />
       <requires ref="ch09" kind="editorial" />
       <requires ref="ch11" kind="editorial" />
-      <section number="A.1" title="形质编码及原书术语对照" id="appA-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="A.1" title="形质编码与术语表" id="appA-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <section number="A.2" title="中英文缩写与重名符号" id="appA-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <section number="A.3" title="度量、纤维丛与联络" id="appA-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <section number="A.4" title="外微分、Hodge 分解与算子伴随" id="appA-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
@@ -905,13 +905,13 @@
       <source ref="O112" line="39663" role="补充" />
       <source ref="O113" line="39791" role="补充" />
     </chapter>
-    <chapter id="appF" number="F" title="文献、证据与版本沿革" file="appendices/F.tex" scope="按基础理论、实验事实、模型假说与作者推导分类整理引用，保留关键术语的版本沿革。" goal="让读者可以回到初始假设、原稿与后续修订依据。" sha256="97067e62370f501c02386f5c6e375a5e3f037d80c261ed440e8736acc0ace293" characters="0" figures="0" review="待人工审查">
+    <chapter id="appF" number="F" title="文献、证据与命题索引" file="appendices/F.tex" scope="按基础理论、实验事实、模型假说与作者推导分类整理引用，标明关键术语的定义位置。" goal="让读者可以核查初始假设、推导依据与适用范围。" sha256="54aaa678c45888afe878fcc1272380d8d568422a5d9a6b0695112208b4ee6740" characters="0" figures="0" review="待人工审查">
       <requires ref="ch43" kind="editorial" />
       <requires ref="ch60" kind="editorial" />
       <section number="F.1" title="动力系统与热力学文献" id="appF-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <section number="F.2" title="几何、控制与尺度约化文献" id="appF-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <section number="F.3" title="生物、组织和人工智能实验记录" id="appF-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-      <section number="F.4" title="原书命题的版本变化与勘误" id="appF-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="F.4" title="理论命题的假设与证据索引" id="appF-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <source ref="O116" line="40201" role="主讲" />
     </chapter>
   </appendices>
