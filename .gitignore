@@ -24,3 +24,6 @@
 !/hsf_hd.tex.bak
 
 __pycache__/
+.DS_Store
+.gitignore
+codex.sh
