@@ -1,5 +1,6 @@
 """Derive the handoff reports from the outline and chapter sources."""
 from outline import parse, structure
+from prose import audit, SECTION_MIN, PARAGRAPH_MIN
 import argparse
 import csv
 import hashlib
@@ -11,21 +12,13 @@ from xml.etree import ElementTree as ET
 args = argparse.ArgumentParser()
 args.add_argument('--write', action='store_true')
 args.add_argument('--strict', action='store_true')
+args.add_argument('--part', type=int, choices=range(1,11))
 opts = args.parse_args()
 root = Path(__file__).resolve().parents[1]
 
 
 def read(path):
     return (root / path).read_text(encoding='utf-8')
-
-
-def prose_count(body):
-    # Current manuscript uses inline math and standalone table/figure blocks.
-    body = re.sub(r'(?<!\\)%[^\n]*', '', body)
-    body = re.sub(r'\\begin\{(diagram|figure|table|center|tabularx?|equation|align|gather|verbatim|lstlisting)\*?\}.*?\\end\{\1\*?\}', '', body, flags=re.S)
-    body = re.sub(r'\\\[.*?\\\]|\\\(.*?\\\)|\$\$.*?\$\$|\$.*?\$', '', body, flags=re.S)
-    body = re.sub(r'\\(?:label|caption|paragraph|subsection|subsubsection)\*?\{[^}]*\}', '', body)
-    return len(re.findall(r'[\u3400-\u4dbf\u4e00-\u9fff]', body))
 
 
 def require(ok, message):
@@ -36,7 +29,7 @@ def require(ok, message):
 backup = (root / 'hsf_hd.tex.bak').read_bytes()
 require(hashlib.sha256(backup).hexdigest() == '9caa19c1a1c37b78a86cafed17fd9ede85ffd9ef8dc2fb082fdf6ae4a2d1abc5',
         '底本备份与原稿不符')
-md = read('new_outline.md')
+md = read('OUTLINE.md')
 book = parse(md, backup.decode())
 reviews = set(re.findall(r'^- 已审查 (\d+|[A-F]) ([a-f0-9]{64}) ', read('golas.md'), re.M))
 entry = read('hsf_hd.tex').split(r'\frontmatter',1)[1]
@@ -45,26 +38,27 @@ require(commands == list(structure(book)), '总入口的卷、篇、章、附录
 files = {c.get('file') for c in book.findall('.//chapter')}
 require(files == {str(p.relative_to(root)) for d in ('chp','appendices')
                   for p in (root/d).glob('*.tex')}, '章文件清单不符')
-outline = md.replace('## 全息语义场与层级化动力学（HSF-HD）重构目录',
-    '## 全息语义场与层级化动力学（HSF-HD）写作目录\n\n'
-    '> 由 [new_outline.md](new_outline.md) 和章文件清单生成。修改后运行 make progress。'
-    '参阅 [交接说明](golas.md)、[底本](hsf_hd.tex.bak)、[进度](progress.csv) 和 [依赖](dependencies.xml)。')
+book.attrib.update(minSection=str(SECTION_MIN),minParagraph=str(PARAGRAPH_MIN))
 empty_front = []
+errors = []
 for item in book.find('frontmatter'):
     tex = read(item.get('file'))
     title = item.get('title')
     require(tex.startswith(r'\opening{' + title + '}'), title + ' 卷首标题不符')
-    n = prose_count(tex.split('\n',1)[1])
+    n, minimum, size = audit(tex)
+    item.attrib.update(minParagraph=str(minimum),paragraphs=str(size))
+    if minimum < PARAGRAPH_MIN:
+        errors.append(title+' 卷首段落不足')
     item.set('characters',str(n))
     item.set('status','待起草' if n == 0 else '待审查')
     if not n:
         empty_front.append(title)
-    outline = outline.replace(f'《{title}》', f'[《{title}》]({item.get("file")})')
+    require(f'[《{title}》]({item.get("file")})' in md, title+' 目录链接不符')
 
 report = io.StringIO()
 writer = csv.writer(report, lineterminator='\n')
 writer.writerow(['卷','篇','章号','章名','文件','章正文汉字','节号','节名','节正文汉字',
-                 '距500字','章插图数','节进度','人工审查','章SHA256'])
+                 f'距{SECTION_MIN}字','段数','最短段汉字','章插图数','节进度','人工审查','章SHA256'])
 short, missing = [], []
 total = sections = 0
 for group in book.findall('volume') + [book.find('appendices')]:
@@ -79,32 +73,33 @@ for group in book.findall('volume') + [book.find('appendices')]:
             require(chunks[1::2]==[s.get('title') for s in subs],path+' 节名不符')
             for block, target in zip(chunks[::2], [node]+subs):
                 require(r'\label{'+target.get('id')+'}' in block, path+' 标签不符 '+target.get('id'))
-            counts = [prose_count(t) for t in chunks[2::2]]
+            stats = [audit(t) for t in chunks[2::2]]
+            counts = [v[0] for v in stats]
+            selected = opts.part is None or part.get('id') == f'part{opts.part}'
             figures = len(re.findall(r'^\s*\\begin\{(?:diagram|figure\*?)\}',tex,re.M))
-            if not figures:
+            if selected and not figures:
                 missing.append(num)
             digest = hashlib.sha256(tex.encode()).hexdigest()
             review = '已人工审查' if (num,digest) in reviews else '待人工审查'
             node.attrib.update(sha256=digest,characters=str(sum(counts)),figures=str(figures),review=review)
-            deps = '、'.join(f'[{d.get("ref")}](#{d.get("ref")})' for d in node.findall('requires'))
-            sources = '、'.join(f'{s.get("ref")}（L{s.get("line")}，{s.get("role")}）' for s in node.findall('source'))
-            heading = ('第'+num+'章' if num.isdigit() else '附录 '+num)+'　'+title
-            marker = '#### '+heading+'\n'
-            require(outline.count(marker)==1, heading)
-            outline = outline.replace(marker, marker + f'\n[打开章文件]({path}) · 建议前置 {deps or "卷首"}'
-                                      f' · 底本 {sources or "结合本篇问题查阅底本与纲要"}\n')
-            for sub,count in zip(subs,counts):
+            for sub,(count,minimum,size) in zip(subs,stats):
                 sid = sub.get('number')
-                if count < 500:
+                sub.attrib.update(minParagraph=str(minimum),paragraphs=str(size))
+                if selected and (count < SECTION_MIN or minimum < PARAGRAPH_MIN):
                     short.append(sid)
-                status = '字数达标' if count >= 500 else ('待补写' if count else '待起草')
+                status = '字数达标' if count >= SECTION_MIN else ('待补写' if count else '待起草')
+                if count and minimum < PARAGRAPH_MIN:
+                    status = '段落不足'
+                    if selected:
+                        errors.append(f'{sid} 最短段 {minimum} 字')
                 sub.attrib.update(characters=str(count),status=status)
                 writer.writerow([volume,part.get('title'),num,title,path,sum(counts),sid,sub.get('title'),
-                                 count,max(500-count,0),figures,status,review,digest])
-                total += count
-                sections += 1
+                                 count,max(SECTION_MIN-count,0),size,minimum,figures,status,review,digest])
+                if selected:
+                    total += count
+                    sections += 1
 ET.indent(book)
-for name,data in {'OUTLINE.md':outline, 'progress.csv':report.getvalue(),
+for name,data in {'progress.csv':report.getvalue(),
                   'dependencies.xml':ET.tostring(book,encoding='unicode')+'\n'}.items():
     if opts.write:
         (root/name).write_text(data,encoding='utf-8')
@@ -113,4 +108,5 @@ for name,data in {'OUTLINE.md':outline, 'progress.csv':report.getvalue(),
 print(f'{total} 正文汉字，{sections-len(short)}/{sections} 节达标，'
       f'{len(missing)} 章缺图，{len(empty_front)} 项卷首待写')
 if opts.strict:
-    require(not short and not missing and not empty_front, '全书尚未完成，请使用 make draft 预览')
+    require(not short and not missing and not errors and not empty_front,
+            f'未达到出书要求。短节 {short}，缺图 {missing}，段落 {errors}')

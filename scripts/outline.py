@@ -7,29 +7,6 @@ FRONT = {
     'notation': ('符号与阅读说明', '区分物理、功能和观察三个层次的量度。'),
 }
 
-# Editorial prerequisites, separate from the source migration and reading order.
-PREREQUISITES = {
-    1: (), 2: (1,), 3: (2,), 4: (2,3),
-    5: (1,4), 6: (4,5), 7: (5,6), 8: (6,7), 9: (4,8), 10: (2,5,9),
-    11: (3,6), 12: (5,11), 13: (11,), 14: (8,12), 15: (10,11,13),
-    16: (12,15), 17: (3,12,16), 18: (16,17), 19: (4,9,18),
-    20: (6,11,19), 21: (16,20),
-    22: (2,10,18), 23: (11,22), 24: (8,22,23), 25: (11,24),
-    26: (14,25), 27: (16,26), 28: (23,25,27),
-    29: (1,23,28), 30: (12,29), 31: (22,30), 32: (2,21,31),
-    33: (20,30,32), 34: (27,33), 35: (18,32,34), 36: (10,19,29,34),
-    37: (12,14,30), 38: (8,37), 39: (9,14,37), 40: (8,30,37),
-    41: (33,34,37), 42: (38,39,40,41),
-    43: (10,29,36,42), 44: (21,43), 45: (31,32,43), 46: (24,25,43),
-    47: (26,28,46), 48: (10,43), 49: (17,19,48), 50: (33,49),
-    51: (19,27,48), 52: (18,49,50), 53: (23,28,51), 54: (49,50,51,52,53),
-    55: (14,17,26,27), 56: (48,55), 57: (23,53,55), 58: (27,53,56),
-    59: (21,46,47,58), 60: (35,36,42,43,54,57,59),
-    'A': (5,8,9,11), 'B': (4,11,13,15,42), 'C': (13,14,17,27,29),
-    'D': (48,54), 'E': (55,56,58), 'F': (43,60),
-}
-
-
 def anchor(n):
     return f'ch{n:02}' if isinstance(n, int) else 'app' + n
 
@@ -47,7 +24,7 @@ def targets(cell):
 
 def parse(md, original):
     book = ET.Element('book', title=md.splitlines()[0][2:], goal=field(md,'全书问题'),
-                      source='hsf_hd.tex.bak', outline='new_outline.md')
+                      source='hsf_hd.tex.bak', outline='OUTLINE.md')
     front = ET.SubElement(book, 'frontmatter')
     for key, (title, goal) in FRONT.items():
         ET.SubElement(front, 'item', id=key, title=title, goal=goal,
@@ -76,10 +53,16 @@ def parse(md, original):
             path = f'chp/{n:02}.tex' if match[1] else f'appendices/{n}.tex'
             node = ET.SubElement(group, 'chapter', id=key, number=str(n), title=title,
                                  file=path, scope=field(block,'内容'), goal=field(block,'目标'))
-            for dep in PREREQUISITES[n]:
-                if anchor(dep) not in chapters:
+            nav = re.search(r'^\[打开章文件\]\(([^)]+)\) · 建议前置 (.+?) · 底本', block, re.M)
+            if not nav or nav[1] != path:
+                raise ValueError(f'{key} 文件链接与目录不一致')
+            deps = targets(nav[2])
+            if not deps and nav[2] != '卷首':
+                raise ValueError(f'{key} 未列明前置章')
+            for dep in deps:
+                if dep not in chapters:
                     raise ValueError(f'{key} 无效前置章节 {dep}')
-                ET.SubElement(node, 'requires', ref=anchor(dep), kind='editorial')
+                ET.SubElement(node, 'requires', ref=dep, kind='editorial')
             for i,(sid,name) in enumerate(re.findall(r'^- \*\*(.*?)\*\*　(.+)$',block,re.M),1):
                 if sid != f'{n}.{i}':
                     raise ValueError(sid)

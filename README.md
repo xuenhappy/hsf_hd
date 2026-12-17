@@ -2,9 +2,24 @@
 
 [简体中文](README.zh-CN.md) · [Working outline](OUTLINE.md) · [Editorial handoff](golas.md)
 
-XuEn's Chinese manuscript explores how activity changes the future choices available to a resource-limited system and how feedback helps the system decide which changes to retain.
+A riverbed bears the marks of earlier flows. A thermostat adjusts to an open window. A courier may take a detour today to find out whether a bridge will save time tomorrow. What evidence lets us distinguish a lasting trace, feedback toward a target, and an active search for information?
 
-The project follows [new_outline.md](new_outline.md). The current TeX sources contain headings and labels for three volumes, ten parts, 60 chapters and six appendices. The 327 main sections and 28 appendix sections await drafting. The root PDF remains the original edition. Its source is preserved in [hsf_hd.tex.bak](hsf_hd.tex.bak).
+XuEn’s Chinese book *A Generative Dynamics Framework for Intelligence* develops Holographic Semantic Fields and Hierarchical Dynamics (HSF-HD) around that question. It distinguishes the relations that constrain activity from the content those relations carry. Activity can change the relations themselves. The book asks what gets retained, who can use it, how much that costs, and which observations would rule out a proposed mechanism.
+
+## Read Part I
+
+[Full outline and source map](OUTLINE.md)
+
+1. [How intelligence emerges](chp/01.tex) asks why a courier making five deliveries might pay more for directions than one making a single trip.
+2. [System boundaries](chp/02.tex) follows the same trail from the perspective of an ant, a colony, and a colony together with the ground that carries its traces.
+3. [Resource budgets](chp/03.tex) compares devices with equal energy budgets but different peak power, then checks storage, communication, and replenishment against a deadline.
+4. [Effective state spaces](chp/04.tex) derives a finite-resolution covering bound and compares two sixteen-state systems that can solve different tasks.
+
+## The three volumes
+
+The plan spans ten parts, 60 chapters and 327 main sections, plus 28 sections in six appendices. Volume I builds a model of open systems from measurable constraints. Volume II examines memory, structural change, observation and control, then tests the additional assumptions needed for four geometric equations. Volume III compares biological, collective and artificial systems. Its [ten predictions for language models](OUTLINE.md#experiments) are proposed tests with explicit failure criteria.
+
+The [full book draft](output/pdf/hsf_hd.pdf) includes the opening essays and all 21 sections of Part I. Parts II–X and appendices A–F contain headings for planned material. The root PDF is the original edition. Its source is preserved in [hsf_hd.tex.bak](hsf_hd.tex.bak).
 
 ## Editing and builds
 
@@ -12,9 +27,9 @@ Use Python 3.9+, Make, XeLaTeX and latexmk with ctex and TikZ. The A4 ElegantBoo
 
 |Command|Result|
 |---|---|
-|make progress|Refresh OUTLINE.md, [progress.csv](progress.csv) and [dependencies.xml](dependencies.xml) after edits.|
+|make progress|Refresh [progress.csv](progress.csv) and [dependencies.xml](dependencies.xml) after edits.|
 |make check|Verify the original source checksum, structure and reports.|
-|make draft|Preview incomplete chapters in build/hsf_hd.pdf.|
+|make draft|Build the full working edition in build/hsf_hd.pdf, including planned sections.|
 |make pdf|Replace the root PDF once the front matter, section lengths and illustrations pass the release checks.|
 |make clean|Remove build/ only.|
 

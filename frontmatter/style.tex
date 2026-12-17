@@ -25,3 +25,11 @@
   \end{center}\vspace*{\fill}\clearpage}
 \newcommand{\opening}[1]{%
   \chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+
+% 长段落留出可辨认的段间距，避免强制拉伸页底。
+\AtBeginDocument{%
+  \raggedbottom
+  \setlength{\parskip}{.35em plus .08em minus .06em}%
+  \clubpenalty=8000
+  \widowpenalty=8000
+  \displaywidowpenalty=8000}

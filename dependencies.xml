@@ -1,46 +1,46 @@
-<book title="智能的生成式动力学架构" goal="一个物理资源有限的系统，怎样通过当下的活动改变未来的可达关系？在什么条件下，它能依据交互后果选择性地保留这些改变，进而形成有方向的适应、探索和自我调节？" source="hsf_hd.tex.bak" outline="new_outline.md">
+<book title="智能的生成式动力学架构" goal="一个物理资源有限的系统，怎样通过当下的活动改变未来的可达关系？在什么条件下，它能依据交互后果选择性地保留这些改变，进而形成有方向的适应、探索和自我调节？" source="hsf_hd.tex.bak" outline="OUTLINE.md" minSection="3500" minParagraph="300">
   <frontmatter>
-    <item id="preface" title="为什么从有限介质重新追问智能" goal="合并底本序言与前言，说明形质构成论、目的交互主义与证据标准。" file="frontmatter/preface.tex" characters="0" status="待起草" />
-    <item id="notation" title="符号与阅读说明" goal="区分物理、功能和观察三个层次的量度。" file="frontmatter/notation.tex" characters="0" status="待起草" />
+    <item id="preface" title="为什么从有限介质重新追问智能" goal="合并底本序言与前言，说明形质构成论、目的交互主义与证据标准。" file="frontmatter/preface.tex" minParagraph="456" paragraphs="11" characters="5196" status="待审查" />
+    <item id="notation" title="符号与阅读说明" goal="区分物理、功能和观察三个层次的量度。" file="frontmatter/notation.tex" minParagraph="408" paragraphs="9" characters="4062" status="待审查" />
   </frontmatter>
   <volume name="第一卷" title="有限物理条件下的形质构成" goal="从观察边界、资源与状态空间出发，建立能同时描述活动和结构的开放动力学。读完本卷，应当能在一个具体介质上写出方程、核算能量，并指出哪些变量尚不可辨识。">
     <part id="part1" title="广义智能的边界与物理有限性" question="物理有限性限制了哪些可观察差异？" scope="以河床、恒温器和会学习的调节器为贯穿对照，分别考察结构反馈、目标维持和经验迁移。把原书的目的交互主义放在问题起点，把紧致性与流形状态机提前到给出第一批可测量定义的位置。" goal="给出对象范围、系统边界、观测协议与资源预算。说明为什么有限物理资源下仍可使用连续数学，并指出哪些条件才能保证有限的有效状态容量。" transition="读者可以为一个新对象写出边界、资源表和可达集合。下一篇在这个域内定义形、质及其可能的组合。">
-      <chapter id="ch01" number="1" title="智能生成的基本问题" file="chp/01.tex" scope="从水流塑造河床、反馈装置维持温度和主体主动试探三种过程入手，追问结构改变何时具有功能意义。回顾形质构成论与 HSF_HD 对同一问题的不同提问方式。" goal="划分定义、条件命题、构成假设与经验预测，建立全书的证据标准。" sha256="6dd452df5bee7a17f9697a58779008cc35aa80b22338e508322647c3476365ee" characters="0" figures="0" review="待人工审查">
-        <section number="1.1" title="形质构成论与生成式动力学" id="ch01-s01" characters="0" status="待起草" />
-        <section number="1.2" title="河流、恒温器与试探者" id="ch01-s02" characters="0" status="待起草" />
-        <section number="1.3" title="目的交互主义的工作假设" id="ch01-s03" characters="0" status="待起草" />
-        <section number="1.4" title="广义智能、狭义适应与固定架构特例" id="ch01-s04" characters="0" status="待起草" />
-        <section number="1.5" title="怎样使一条理论命题可能失败" id="ch01-s05" characters="0" status="待起草" />
+      <chapter id="ch01" number="1" title="智能生成的基本问题" file="chp/01.tex" scope="从水流塑造河床、反馈装置维持温度和主体主动试探三种过程入手，追问结构改变何时具有功能意义。回顾形质构成论与 HSF_HD 对同一问题的不同提问方式。" goal="划分定义、条件命题、构成假设与经验预测，建立全书的证据标准。" sha256="cd6536de24797d6570f43b2af24cc35f33d87f7d806ec5a1928ac54a385e3431" characters="17799" figures="3" review="待人工审查">
+        <section number="1.1" title="形质构成论与生成式动力学" id="ch01-s01" minParagraph="361" paragraphs="8" characters="3544" status="字数达标" />
+        <section number="1.2" title="河流、恒温器与试探者" id="ch01-s02" minParagraph="359" paragraphs="9" characters="3600" status="字数达标" />
+        <section number="1.3" title="目的交互主义的工作假设" id="ch01-s03" minParagraph="345" paragraphs="9" characters="3539" status="字数达标" />
+        <section number="1.4" title="广义智能、狭义适应与固定架构特例" id="ch01-s04" minParagraph="375" paragraphs="9" characters="3540" status="字数达标" />
+        <section number="1.5" title="怎样使一条理论命题可能失败" id="ch01-s05" minParagraph="362" paragraphs="9" characters="3576" status="字数达标" />
         <source ref="O001" line="442" role="主讲" />
         <source ref="O013" line="3280" role="主讲" />
       </chapter>
-      <chapter id="ch02" number="2" title="从主体边界到开放环境" file="chp/02.tex" scope="比较单只蚂蚁、蚁群与带信息素场的觅食区域。改变边界后重新核算记忆所在位置、环境输入和内部反馈，讨论交叉归属与嵌套系统。" goal="让同一过程在小边界与大边界下得到可对照的描述，排除重复记账。" sha256="27fe99f2bb237a26d93ac910b13cfb9fd1f491af8a399a8a0196329d5c9b6d5d" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch02" number="2" title="从主体边界到开放环境" file="chp/02.tex" scope="比较单只蚂蚁、蚁群与带信息素场的觅食区域。改变边界后重新核算记忆所在位置、环境输入和内部反馈，讨论交叉归属与嵌套系统。" goal="让同一过程在小边界与大边界下得到可对照的描述，排除重复记账。" sha256="73699ce364a0d7d95f0faa821ebb90307c9e348d9eb315d77bc626ed15b307c1" characters="17790" figures="4" review="待人工审查">
         <requires ref="ch01" kind="editorial" />
-        <section number="2.1" title="观察者与系统身份" id="ch02-s01" characters="0" status="待起草" />
-        <section number="2.2" title="内部、边界和外部" id="ch02-s02" characters="0" status="待起草" />
-        <section number="2.3" title="嵌套、重叠与边界迁移" id="ch02-s03" characters="0" status="待起草" />
-        <section number="2.4" title="观测权限和干预集合" id="ch02-s04" characters="0" status="待起草" />
-        <section number="2.5" title="跨边界核算的蚁群示例" id="ch02-s05" characters="0" status="待起草" />
+        <section number="2.1" title="观察者与系统身份" id="ch02-s01" minParagraph="353" paragraphs="9" characters="3526" status="字数达标" />
+        <section number="2.2" title="内部、边界和外部" id="ch02-s02" minParagraph="323" paragraphs="10" characters="3570" status="字数达标" />
+        <section number="2.3" title="嵌套、重叠与边界迁移" id="ch02-s03" minParagraph="320" paragraphs="10" characters="3535" status="字数达标" />
+        <section number="2.4" title="观测权限和干预集合" id="ch02-s04" minParagraph="355" paragraphs="9" characters="3507" status="字数达标" />
+        <section number="2.5" title="跨边界核算的蚁群示例" id="ch02-s05" minParagraph="321" paragraphs="10" characters="3652" status="字数达标" />
       </chapter>
-      <chapter id="ch03" number="3" title="有限介质上的物理预算" file="chp/03.tex" scope="分别研究结构占用、活动功率、作用时间和传输代价。用总能量相同但峰值功率不同的执行任务，说明各种预算不能直接互换。" goal="建立可逐时检查的可行条件，说明一次任务的边界和生命周期的边界有何区别。" sha256="16c22e4cfe1cf801b2a7e1abe73053cc4c706d0dcd4b6e55e3fdb29ad2c47f34" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch03" number="3" title="有限介质上的物理预算" file="chp/03.tex" scope="分别研究结构占用、活动功率、作用时间和传输代价。用总能量相同但峰值功率不同的执行任务，说明各种预算不能直接互换。" goal="建立可逐时检查的可行条件，说明一次任务的边界和生命周期的边界有何区别。" sha256="4cedfd4a2810ceb1b2c7872742796df853c7fd5659c26e2bdc88988880706bf9" characters="17766" figures="5" review="待人工审查">
         <requires ref="ch02" kind="editorial" />
-        <section number="3.1" title="空间、物质与介质占用" id="ch03-s01" characters="0" status="待起草" />
-        <section number="3.2" title="瞬时功率和累计能量" id="ch03-s02" characters="0" status="待起草" />
-        <section number="3.3" title="带宽、精度、噪声与延迟" id="ch03-s03" characters="0" status="待起草" />
-        <section number="3.4" title="补给、储备与重构成本" id="ch03-s04" characters="0" status="待起草" />
-        <section number="3.5" title="多资源约束下的可行轨迹" id="ch03-s05" characters="0" status="待起草" />
+        <section number="3.1" title="空间、物质与介质占用" id="ch03-s01" minParagraph="365" paragraphs="9" characters="3526" status="字数达标" />
+        <section number="3.2" title="瞬时功率和累计能量" id="ch03-s02" minParagraph="324" paragraphs="10" characters="3639" status="字数达标" />
+        <section number="3.3" title="带宽、精度、噪声与延迟" id="ch03-s03" minParagraph="359" paragraphs="9" characters="3519" status="字数达标" />
+        <section number="3.4" title="补给、储备与重构成本" id="ch03-s04" minParagraph="314" paragraphs="9" characters="3546" status="字数达标" />
+        <section number="3.5" title="多资源约束下的可行轨迹" id="ch03-s05" minParagraph="349" paragraphs="9" characters="3536" status="字数达标" />
         <source ref="O014" line="3426" role="主讲" />
         <source ref="O025" line="7100" role="主讲" />
       </chapter>
-      <chapter id="ch04" number="4" title="有效状态空间与流形状态机" file="chp/04.tex" scope="区分理论状态、预算内可达状态、精度下可分辨状态与实际可读出的结果。以有限维有界区域推导覆盖数上界，并检查无限维场与变维结构中的反例。" goal="给出有限有效容量成立的充分条件，说明容量相同为何仍可对应不同的可解任务集合。" sha256="e2381b471422e8290b47570a17af025ce9d6b7f17a92bdade14229ca5a42458b" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch04" number="4" title="有效状态空间与流形状态机" file="chp/04.tex" scope="区分理论状态、预算内可达状态、精度下可分辨状态与实际可读出的结果。以有限维有界区域推导覆盖数上界，并检查无限维场与变维结构中的反例。" goal="给出有限有效容量成立的充分条件，说明容量相同为何仍可对应不同的可解任务集合。" sha256="2896ce2255de9d9b3bb0a445a65581d67cd59d575af8d78b171f94742d3eb7f7" characters="21150" figures="6" review="待人工审查">
         <requires ref="ch02" kind="editorial" />
         <requires ref="ch03" kind="editorial" />
-        <section number="4.1" title="连续状态与离散读出" id="ch04-s01" characters="0" status="待起草" />
-        <section number="4.2" title="可达集的初态、时间窗和控制条件" id="ch04-s02" characters="0" status="待起草" />
-        <section number="4.3" title="覆盖数、全有界性与有效容量" id="ch04-s03" characters="0" status="待起草" />
-        <section number="4.4" title="无限维反例和模态截断" id="ch04-s04" characters="0" status="待起草" />
-        <section number="4.5" title="流形状态机的输入、演化与测量" id="ch04-s05" characters="0" status="待起草" />
-        <section number="4.6" title="十六个状态的两种转移结构" id="ch04-s06" characters="0" status="待起草" />
+        <section number="4.1" title="连续状态与离散读出" id="ch04-s01" minParagraph="342" paragraphs="9" characters="3509" status="字数达标" />
+        <section number="4.2" title="可达集的初态、时间窗和控制条件" id="ch04-s02" minParagraph="322" paragraphs="10" characters="3511" status="字数达标" />
+        <section number="4.3" title="覆盖数、全有界性与有效容量" id="ch04-s03" minParagraph="315" paragraphs="10" characters="3512" status="字数达标" />
+        <section number="4.4" title="无限维反例和模态截断" id="ch04-s04" minParagraph="302" paragraphs="10" characters="3527" status="字数达标" />
+        <section number="4.5" title="流形状态机的输入、演化与测量" id="ch04-s05" minParagraph="312" paragraphs="10" characters="3508" status="字数达标" />
+        <section number="4.6" title="十六个状态的两种转移结构" id="ch04-s06" minParagraph="307" paragraphs="10" characters="3583" status="字数达标" />
         <source ref="O093" line="32843" role="主讲" />
         <source ref="O095" line="33431" role="主讲" />
       </chapter>
@@ -49,11 +49,11 @@
       <chapter id="ch05" number="5" title="形与质的操作性定义" file="chp/05.tex" scope="从词项相同而主宾关系互换、轮廓相同而颜色改变两个例子区分关系与内容。讨论活动变成持久约束时，观察时间尺度怎样改变变量的角色。" goal="建立识别结构的干预方法，防止把任意慢变量都解释为结构。" sha256="5254c8529cad289cfaee6ab9b296e1ff90b80654d8939e5c275c72e6e8c6e57c" characters="0" figures="0" review="待人工审查">
         <requires ref="ch01" kind="editorial" />
         <requires ref="ch04" kind="editorial" />
-        <section number="5.1" title="位置与关系的形元" id="ch05-s01" characters="0" status="待起草" />
-        <section number="5.2" title="可填充内容与质元" id="ch05-s02" characters="0" status="待起草" />
-        <section number="5.3" title="语义子的联合表示" id="ch05-s03" characters="0" status="待起草" />
-        <section number="5.4" title="状态复位后的结构探测" id="ch05-s04" characters="0" status="待起草" />
-        <section number="5.5" title="快慢角色与尺度相对性" id="ch05-s05" characters="0" status="待起草" />
+        <section number="5.1" title="位置与关系的形元" id="ch05-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="5.2" title="可填充内容与质元" id="ch05-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="5.3" title="语义子的联合表示" id="ch05-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="5.4" title="状态复位后的结构探测" id="ch05-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="5.5" title="快慢角色与尺度相对性" id="ch05-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O001" line="442" role="补充" />
         <source ref="O002" line="629" role="主讲" />
         <source ref="O003" line="907" role="主讲" />
@@ -64,33 +64,33 @@
       <chapter id="ch06" number="6" title="结构索引的状态空间族" file="chp/06.tex" scope="以离散组织模式、连续结构参数和活动状态构造不交并。为价值承载、内部估计和资源储备预留变量，说明何时可以省去它们。" goal="明确状态归属于哪一种结构，解释空间维数改变时为何要指定迁移规则。" sha256="f29dd11bd4f8fc1687bf32c40343144f28b5f54faba04865e6d5e3ab2919ad1c" characters="0" figures="0" review="待人工审查">
         <requires ref="ch04" kind="editorial" />
         <requires ref="ch05" kind="editorial" />
-        <section number="6.1" title="模式与连续结构参数" id="ch06-s01" characters="0" status="待起草" />
-        <section number="6.2" title="不同结构的局部可行域" id="ch06-s02" characters="0" status="待起草" />
-        <section number="6.3" title="不交并与自然投影" id="ch06-s03" characters="0" status="待起草" />
-        <section number="6.4" title="状态基底变化和坐标漂移" id="ch06-s04" characters="0" status="待起草" />
-        <section number="6.5" title="结构生成规则进入更慢的状态空间" id="ch06-s05" characters="0" status="待起草" />
+        <section number="6.1" title="模式与连续结构参数" id="ch06-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="6.2" title="不同结构的局部可行域" id="ch06-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="6.3" title="不交并与自然投影" id="ch06-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="6.4" title="状态基底变化和坐标漂移" id="ch06-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="6.5" title="结构生成规则进入更慢的状态空间" id="ch06-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O023" line="5976" role="主讲" />
       </chapter>
       <chapter id="ch07" number="7" title="从关系图到高阶组织" file="chp/07.tex" scope="从有向边到高阶关系，比较一个三元协作与三条两两连接。对相同活动数据构造两种拓扑，寻找能使两者行为不同的实验。" goal="给出图、超图与单纯复形的选择条件，区分连接强度、邻接关系和拓扑类型。" sha256="4bb9720271d8ee223b2542331a6292edd4c54db9cdf313756eb554b979bf3590" characters="0" figures="0" review="待人工审查">
         <requires ref="ch05" kind="editorial" />
         <requires ref="ch06" kind="editorial" />
-        <section number="7.1" title="世界图与逻辑可达性" id="ch07-s01" characters="0" status="待起草" />
-        <section number="7.2" title="超边、单纯形与面闭包" id="ch07-s02" characters="0" status="待起草" />
-        <section number="7.3" title="高阶协同和成对耦合的对照" id="ch07-s03" characters="0" status="待起草" />
-        <section number="7.4" title="连通分支、环与空洞" id="ch07-s04" characters="0" status="待起草" />
-        <section number="7.5" title="带预算的候选连接集合" id="ch07-s05" characters="0" status="待起草" />
+        <section number="7.1" title="世界图与逻辑可达性" id="ch07-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="7.2" title="超边、单纯形与面闭包" id="ch07-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="7.3" title="高阶协同和成对耦合的对照" id="ch07-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="7.4" title="连通分支、环与空洞" id="ch07-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="7.5" title="带预算的候选连接集合" id="ch07-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O002" line="629" role="补充" />
         <source ref="O016" line="4261" role="主讲" />
       </chapter>
       <chapter id="ch08" number="8" title="局部内容的几何组织" file="chp/08.tex" scope="保留原书离散纤维丛、世界图和体验图。以多种参考系描述相同事件，分析联络、路径搬运与不可逆跨主体投影的差别。" goal="说明经典纤维丛何时足够，何时需改用异构局部空间与共同接口。" sha256="e1e2bd94accc2cf246ee2aa37fde1948fb918ecc1fc656a8970f7c3dbdbef089" characters="0" figures="0" review="待人工审查">
         <requires ref="ch06" kind="editorial" />
         <requires ref="ch07" kind="editorial" />
-        <section number="8.1" title="底空间、典型纤维与总空间" id="ch08-s01" characters="0" status="待起草" />
-        <section number="8.2" title="截面和整体活动场" id="ch08-s02" characters="0" status="待起草" />
-        <section number="8.3" title="联络、平行移动与路径依赖" id="ch08-s03" characters="0" status="待起草" />
-        <section number="8.4" title="曲率、和乐与参考系检验" id="ch08-s04" characters="0" status="待起草" />
-        <section number="8.5" title="异构节点、胞腔层与限制映射" id="ch08-s05" characters="0" status="待起草" />
-        <section number="8.6" title="局部纤维和整体状态空间族的嵌套" id="ch08-s06" characters="0" status="待起草" />
+        <section number="8.1" title="底空间、典型纤维与总空间" id="ch08-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="8.2" title="截面和整体活动场" id="ch08-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="8.3" title="联络、平行移动与路径依赖" id="ch08-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="8.4" title="曲率、和乐与参考系检验" id="ch08-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="8.5" title="异构节点、胞腔层与限制映射" id="ch08-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="8.6" title="局部纤维和整体状态空间族的嵌套" id="ch08-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O003" line="907" role="补充" />
         <source ref="O004" line="1215" role="主讲" />
         <source ref="O015" line="3913" role="补充" />
@@ -101,11 +101,11 @@
       <chapter id="ch09" number="9" title="度量从何而来" file="chp/09.tex" scope="以概率分布可分辨性引出 Fisher 信息度量，对比图路径代价与嵌入距离。把原书的一维伯努利流形改写为可复核的解析例题。" goal="给出距离和曲率的测量协议，区分坐标表现与不变量。" sha256="1ae6b794c98a2042aa92ffe6556fc913a0bfc2ecfb73bd99eba69561907ee0d6" characters="0" figures="0" review="待人工审查">
         <requires ref="ch04" kind="editorial" />
         <requires ref="ch08" kind="editorial" />
-        <section number="9.1" title="对称测度与距离公理" id="ch09-s01" characters="0" status="待起草" />
-        <section number="9.2" title="统计流形和 Fisher 度量" id="ch09-s02" characters="0" status="待起草" />
-        <section number="9.3" title="伯努利模型的弧长与端点" id="ch09-s03" characters="0" status="待起草" />
-        <section number="9.4" title="矩阵流形与对偶坐标" id="ch09-s04" characters="0" status="待起草" />
-        <section number="9.5" title="内在距离、外在嵌入及领域差异" id="ch09-s05" characters="0" status="待起草" />
+        <section number="9.1" title="对称测度与距离公理" id="ch09-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="9.2" title="统计流形和 Fisher 度量" id="ch09-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="9.3" title="伯努利模型的弧长与端点" id="ch09-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="9.4" title="矩阵流形与对偶坐标" id="ch09-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="9.5" title="内在距离、外在嵌入及领域差异" id="ch09-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O008" line="1884" role="主讲" />
         <source ref="O017" line="4575" role="主讲" />
         <source ref="O018" line="4861" role="主讲" />
@@ -116,11 +116,11 @@
         <requires ref="ch02" kind="editorial" />
         <requires ref="ch05" kind="editorial" />
         <requires ref="ch09" kind="editorial" />
-        <section number="10.1" title="CPD 原变量与本文记号的对照" id="ch10-s01" characters="0" status="待起草" />
-        <section number="10.2" title="状态、约束与历史的观测代理" id="ch10-s02" characters="0" status="待起草" />
-        <section number="10.3" title="相态的序参量候选" id="ch10-s03" characters="0" status="待起草" />
-        <section number="10.4" title="语言、视觉和群体的同一探测协议" id="ch10-s04" characters="0" status="待起草" />
-        <section number="10.5" title="等价类、不可辨识性与全息同构假说" id="ch10-s05" characters="0" status="待起草" />
+        <section number="10.1" title="CPD 原变量与本文记号的对照" id="ch10-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="10.2" title="状态、约束与历史的观测代理" id="ch10-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="10.3" title="相态的序参量候选" id="ch10-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="10.4" title="语言、视觉和群体的同一探测协议" id="ch10-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="10.5" title="等价类、不可辨识性与全息同构假说" id="ch10-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O007" line="1704" role="补充" />
         <source ref="O008" line="1884" role="补充" />
         <source ref="O009" line="2114" role="主讲" />
@@ -133,33 +133,33 @@
       <chapter id="ch11" number="11" title="功率、互连与耗散" file="chp/11.tex" scope="从力与速度、电压与电流两对共轭变量出发，定义储能、反对称互连、半正定耗散和端口映射，推导显含时间的功率平衡。" goal="使读者能独立核查主方程每一项的符号、量纲和能量来源。" sha256="61d800e50bc4a9c155b262ae20fa99f5bd72c37b117d34e41bc10a2237ba7c2d" characters="0" figures="0" review="待人工审查">
         <requires ref="ch03" kind="editorial" />
         <requires ref="ch06" kind="editorial" />
-        <section number="11.1" title="储能与共轭变量" id="ch11-s01" characters="0" status="待起草" />
-        <section number="11.2" title="内部交换为什么不改变总储能" id="ch11-s02" characters="0" status="待起草" />
-        <section number="11.3" title="不可逆项与耗散率" id="ch11-s03" characters="0" status="待起草" />
-        <section number="11.4" title="输入、共轭输出和功率方向" id="ch11-s04" characters="0" status="待起草" />
-        <section number="11.5" title="主方程与显式时间项" id="ch11-s05" characters="0" status="待起草" />
-        <section number="11.6" title="物理功率和有效损失率的分界" id="ch11-s06" characters="0" status="待起草" />
+        <section number="11.1" title="储能与共轭变量" id="ch11-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="11.2" title="内部交换为什么不改变总储能" id="ch11-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="11.3" title="不可逆项与耗散率" id="ch11-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="11.4" title="输入、共轭输出和功率方向" id="ch11-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="11.5" title="主方程与显式时间项" id="ch11-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="11.6" title="物理功率和有效损失率的分界" id="ch11-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O014" line="3426" role="补充" />
       </chapter>
       <chapter id="ch12" number="12" title="形质互变的统一方程" file="chp/12.tex" scope="将活动与连续结构同时放入扩展状态，通过交叉互连和非分离储能两条路径推导双向作用。讨论外部共同驱动造成的伪耦合。" goal="得到可用于离散网络与场模型的分块方程，明确交叉响应对实验的约束。" sha256="dfba351c00600c8de4a7fc26ffa0e66f279024c36af3a93fe2ff79448c1dff85" characters="0" figures="0" review="待人工审查">
         <requires ref="ch05" kind="editorial" />
         <requires ref="ch11" kind="editorial" />
-        <section number="12.1" title="活动和结构的共轭量" id="ch12-s01" characters="0" status="待起草" />
-        <section number="12.2" title="反对称分块与交叉功率抵消" id="ch12-s02" characters="0" status="待起草" />
-        <section number="12.3" title="混合偏导产生的双向反馈" id="ch12-s03" characters="0" status="待起草" />
-        <section number="12.4" title="交叉耗散的整体半正定条件" id="ch12-s04" characters="0" status="待起草" />
-        <section number="12.5" title="独立扰动与共同驱动的辨别" id="ch12-s05" characters="0" status="待起草" />
+        <section number="12.1" title="活动和结构的共轭量" id="ch12-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="12.2" title="反对称分块与交叉功率抵消" id="ch12-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="12.3" title="混合偏导产生的双向反馈" id="ch12-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="12.4" title="交叉耗散的整体半正定条件" id="ch12-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="12.5" title="独立扰动与共同驱动的辨别" id="ch12-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O005" line="1391" role="主讲" />
         <source ref="O033" line="11271" role="主讲" />
       </chapter>
       <chapter id="ch13" number="13" title="能量、熵与非平衡维持" file="chp/13.tex" scope="从摩擦滑块引出机械能损失与内能增加，构造 GENERIC 的泊松算子和耗散算子，再引入热浴与物质通量。" goal="在同一例题上核对能量守恒、熵产生和开放边界，明确 Port-GENERIC 的适用前提。" sha256="b0de413d786e44cd2e15be6a051103c060f60485d19d12e34c4d7f21f6816e22" characters="0" figures="0" review="待人工审查">
         <requires ref="ch11" kind="editorial" />
-        <section number="13.1" title="机械子系统与扩大的热边界" id="ch13-s01" characters="0" status="待起草" />
-        <section number="13.2" title="能量、热熵与信息熵" id="ch13-s02" characters="0" status="待起草" />
-        <section number="13.3" title="泊松结构、Jacobi 恒等式和退化条件" id="ch13-s03" characters="0" status="待起草" />
-        <section number="13.4" title="滑块热模型的显式构造" id="ch13-s04" characters="0" status="待起草" />
-        <section number="13.5" title="开放热力学中的熵流" id="ch13-s05" characters="0" status="待起草" />
-        <section number="13.6" title="认知热机效率的量纲审计" id="ch13-s06" characters="0" status="待起草" />
+        <section number="13.1" title="机械子系统与扩大的热边界" id="ch13-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="13.2" title="能量、热熵与信息熵" id="ch13-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="13.3" title="泊松结构、Jacobi 恒等式和退化条件" id="ch13-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="13.4" title="滑块热模型的显式构造" id="ch13-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="13.5" title="开放热力学中的熵流" id="ch13-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="13.6" title="认知热机效率的量纲审计" id="ch13-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O037" line="12314" role="主讲" />
         <source ref="O053" line="18315" role="主讲" />
         <source ref="O090" line="31982" role="主讲" />
@@ -167,12 +167,12 @@
       <chapter id="ch14" number="14" title="分布参数系统与边界做功" file="chp/14.tex" scope="从活动梯度能、局部势和介质变形代价出发变分，保留边界项。考察局部刚度的变化怎样改变传播，又怎样被活动梯度重塑。" goal="导出一对可计算的场方程，给出区分幅值驱动与梯度驱动的实验。" sha256="5f7124570169d48b4588562c97d6928ea06cab2eb8190b94c85268a280bc5496" characters="0" figures="0" review="待人工审查">
         <requires ref="ch08" kind="editorial" />
         <requires ref="ch12" kind="editorial" />
-        <section number="14.1" title="有界区域中的最小耦合泛函" id="ch14-s01" characters="0" status="待起草" />
-        <section number="14.2" title="分部积分与自然边界条件" id="ch14-s02" characters="0" status="待起草" />
-        <section number="14.3" title="介质对活动传播的调节" id="ch14-s03" characters="0" status="待起草" />
-        <section number="14.4" title="活动对结构的反作用" id="ch14-s04" characters="0" status="待起草" />
-        <section number="14.5" title="边界功率和体积源" id="ch14-s05" characters="0" status="待起草" />
-        <section number="14.6" title="加入共轭动量后的波动模型" id="ch14-s06" characters="0" status="待起草" />
+        <section number="14.1" title="有界区域中的最小耦合泛函" id="ch14-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="14.2" title="分部积分与自然边界条件" id="ch14-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="14.3" title="介质对活动传播的调节" id="ch14-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="14.4" title="活动对结构的反作用" id="ch14-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="14.5" title="边界功率和体积源" id="ch14-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="14.6" title="加入共轭动量后的波动模型" id="ch14-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O005" line="1391" role="补充" />
         <source ref="O021" line="5716" role="主讲" />
       </chapter>
@@ -180,11 +180,11 @@
         <requires ref="ch10" kind="editorial" />
         <requires ref="ch11" kind="editorial" />
         <requires ref="ch13" kind="editorial" />
-        <section number="15.1" title="有限储能下的活动时长上界" id="ch15-s01" characters="0" status="待起草" />
-        <section number="15.2" title="局部稳定与全局非平衡" id="ch15-s02" characters="0" status="待起草" />
-        <section number="15.3" title="零耗散子空间和持续振荡" id="ch15-s03" characters="0" status="待起草" />
-        <section number="15.4" title="分岔、滞回与临界减速" id="ch15-s04" characters="0" status="待起草" />
-        <section number="15.5" title="噪声、有限尺寸和伪相变" id="ch15-s05" characters="0" status="待起草" />
+        <section number="15.1" title="有限储能下的活动时长上界" id="ch15-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="15.2" title="局部稳定与全局非平衡" id="ch15-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="15.3" title="零耗散子空间和持续振荡" id="ch15-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="15.4" title="分岔、滞回与临界减速" id="ch15-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="15.5" title="噪声、有限尺寸和伪相变" id="ch15-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O029" line="8922" role="主讲" />
         <source ref="O036" line="12124" role="主讲" />
         <source ref="O037" line="12314" role="补充" />
@@ -200,11 +200,11 @@
       <chapter id="ch16" number="16" title="弹性响应与塑性学习" file="chp/16.tex" scope="在相同初态下改变刺激强度、顺序和间隔，分别测量快速恢复和持久改变。将介质刚度、迟滞和老化与原书的认知材料力学联系起来。" goal="构造短时响应、保持与复测曲线，分离暂态残留、结构记忆和不可逆损伤。" sha256="9bd92365dbf45c46dcb78ec78fb8d41a894ca7d5cb58f4106e028945d72cf154" characters="0" figures="0" review="待人工审查">
         <requires ref="ch12" kind="editorial" />
         <requires ref="ch15" kind="editorial" />
-        <section number="16.1" title="冻结结构的探针实验" id="ch16-s01" characters="0" status="待起草" />
-        <section number="16.2" title="弹性偏移与恢复常数" id="ch16-s02" characters="0" status="待起草" />
-        <section number="16.3" title="塑性阈值及保持曲线" id="ch16-s03" characters="0" status="待起草" />
-        <section number="16.4" title="重复刺激、迟滞与饱和" id="ch16-s04" characters="0" status="待起草" />
-        <section number="16.5" title="老化、僵化和可塑性恢复" id="ch16-s05" characters="0" status="待起草" />
+        <section number="16.1" title="冻结结构的探针实验" id="ch16-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="16.2" title="弹性偏移与恢复常数" id="ch16-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="16.3" title="塑性阈值及保持曲线" id="ch16-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="16.4" title="重复刺激、迟滞与饱和" id="ch16-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="16.5" title="老化、僵化和可塑性恢复" id="ch16-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O026" line="7619" role="主讲" />
         <source ref="O050" line="17440" role="主讲" />
         <source ref="O060" line="21139" role="主讲" />
@@ -213,23 +213,23 @@
         <requires ref="ch03" kind="editorial" />
         <requires ref="ch12" kind="editorial" />
         <requires ref="ch16" kind="editorial" />
-        <section number="17.1" title="活动代价、共同激活项与连接成本" id="ch17-s01" characters="0" status="待起草" />
-        <section number="17.2" title="状态传播和边权改变的逐项推导" id="ch17-s02" characters="0" status="待起草" />
-        <section number="17.3" title="共享预算与局部竞争" id="ch17-s03" characters="0" status="待起草" />
-        <section number="17.4" title="三节点解析轨迹和首次边界事件" id="ch17-s04" characters="0" status="待起草" />
-        <section number="17.5" title="复位探针、等待衰减与势变化复核" id="ch17-s05" characters="0" status="待起草" />
-        <section number="17.6" title="交叉响应不对称的反例" id="ch17-s06" characters="0" status="待起草" />
+        <section number="17.1" title="活动代价、共同激活项与连接成本" id="ch17-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="17.2" title="状态传播和边权改变的逐项推导" id="ch17-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="17.3" title="共享预算与局部竞争" id="ch17-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="17.4" title="三节点解析轨迹和首次边界事件" id="ch17-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="17.5" title="复位探针、等待衰减与势变化复核" id="ch17-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="17.6" title="交叉响应不对称的反例" id="ch17-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O050" line="17440" role="补充" />
       </chapter>
       <chapter id="ch18" number="18" title="记忆的形成、重建与遗忘" file="chp/18.tex" scope="区分活动驻留、结构刻蚀及借助环境恢复的记录。将记忆消除问题转写为保持、读出、重学和代价的对照研究。" goal="建立区分访问失败、结构损失与线索失配的实验，说明抹除信息和阻止表达各需什么证据。" sha256="6a616d4042406c1032cdb5807249dec25e00b47cf3b7c20b6d3fa39e8f8a20f1" characters="0" figures="0" review="待人工审查">
         <requires ref="ch16" kind="editorial" />
         <requires ref="ch17" kind="editorial" />
-        <section number="18.1" title="痕迹如何进入结构" id="ch18-s01" characters="0" status="待起草" />
-        <section number="18.2" title="部分线索触发重建" id="ch18-s02" characters="0" status="待起草" />
-        <section number="18.3" title="时间顺序和情境依赖" id="ch18-s03" characters="0" status="待起草" />
-        <section number="18.4" title="访问抑制、损坏与遗忘" id="ch18-s04" characters="0" status="待起草" />
-        <section number="18.5" title="复学收益和外部副本" id="ch18-s05" characters="0" status="待起草" />
-        <section number="18.6" title="删除操作的物理与功能成本" id="ch18-s06" characters="0" status="待起草" />
+        <section number="18.1" title="痕迹如何进入结构" id="ch18-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="18.2" title="部分线索触发重建" id="ch18-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="18.3" title="时间顺序和情境依赖" id="ch18-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="18.4" title="访问抑制、损坏与遗忘" id="ch18-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="18.5" title="复学收益和外部副本" id="ch18-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="18.6" title="删除操作的物理与功能成本" id="ch18-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O065" line="21960" role="主讲" />
         <source ref="O068" line="23608" role="主讲" />
         <source ref="O069" line="23834" role="主讲" />
@@ -238,34 +238,34 @@
         <requires ref="ch04" kind="editorial" />
         <requires ref="ch09" kind="editorial" />
         <requires ref="ch18" kind="editorial" />
-        <section number="19.1" title="嵌入距离与真实可达路径" id="ch19-s01" characters="0" status="待起草" />
-        <section number="19.2" title="低代价传输和长程关联" id="ch19-s02" characters="0" status="待起草" />
-        <section number="19.3" title="宏观节点生成与多视角复用" id="ch19-s03" characters="0" status="待起草" />
-        <section number="19.4" title="合并状态丢失的差异分量" id="ch19-s04" characters="0" status="待起草" />
-        <section number="19.5" title="收益平衡、解除折叠与任务漂移" id="ch19-s05" characters="0" status="待起草" />
+        <section number="19.1" title="嵌入距离与真实可达路径" id="ch19-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="19.2" title="低代价传输和长程关联" id="ch19-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="19.3" title="宏观节点生成与多视角复用" id="ch19-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="19.4" title="合并状态丢失的差异分量" id="ch19-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="19.5" title="收益平衡、解除折叠与任务漂移" id="ch19-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O038" line="13141" role="主讲" />
       </chapter>
       <chapter id="ch20" number="20" title="拓扑重构与跨模式继承" file="chp/20.tex" scope="按实际作用对象重新分类原六类算子，区分激活变化、联络旋转、几何变形与节点生灭。用组织合并讨论空间维数变化时的保留、初始化与回退。" goal="给出触发集、迁移映射、切换成本和统一收支，处理有限时间内过密的跳变。" sha256="9488106fe16ca5a081c1723a1459b3e313e64c57689237df5690548d32dcc425" characters="0" figures="0" review="待人工审查">
         <requires ref="ch06" kind="editorial" />
         <requires ref="ch11" kind="editorial" />
         <requires ref="ch19" kind="editorial" />
-        <section number="20.1" title="原六类算子的作用对象" id="ch20-s01" characters="0" status="待起草" />
-        <section number="20.2" title="权重归零与删除通道" id="ch20-s02" characters="0" status="待起草" />
-        <section number="20.3" title="模式切换与可行性检查" id="ch20-s03" characters="0" status="待起草" />
-        <section number="20.4" title="分裂、合并和旧状态继承" id="ch20-s04" characters="0" status="待起草" />
-        <section number="20.5" title="能量零点、瞬时输入和耗散" id="ch20-s05" characters="0" status="待起草" />
-        <section number="20.6" title="切换积聚、恢复与回退" id="ch20-s06" characters="0" status="待起草" />
+        <section number="20.1" title="原六类算子的作用对象" id="ch20-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="20.2" title="权重归零与删除通道" id="ch20-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="20.3" title="模式切换与可行性检查" id="ch20-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="20.4" title="分裂、合并和旧状态继承" id="ch20-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="20.5" title="能量零点、瞬时输入和耗散" id="ch20-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="20.6" title="切换积聚、恢复与回退" id="ch20-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O028" line="8203" role="主讲" />
         <source ref="O069" line="23834" role="补充" />
       </chapter>
       <chapter id="ch21" number="21" title="生命周期、发育和代际可塑性" file="chp/21.tex" scope="在更长窗口中将原先固定的可塑性规则作为演化变量，比较个体获得、群体保留与代际继承。用生命周期记录识别持续性和真正的组织替换。" goal="区分短时适应、个体学习和生成机制演化，给出跨代比较必须补记的资源。" sha256="1453287e91723ea0ca7169890435f65902524a49c4b757636697a0c6e40c394a" characters="0" figures="0" review="待人工审查">
         <requires ref="ch16" kind="editorial" />
         <requires ref="ch20" kind="editorial" />
-        <section number="21.1" title="形成、维持、退化与终止" id="ch21-s01" characters="0" status="待起草" />
-        <section number="21.2" title="敏感期、发育成本和结构锁定" id="ch21-s02" characters="0" status="待起草" />
-        <section number="21.3" title="从连接更新到更新规则演化" id="ch21-s03" characters="0" status="待起草" />
-        <section number="21.4" title="个体经验、选择与代际继承" id="ch21-s04" characters="0" status="待起草" />
-        <section number="21.5" title="身份边界和继承信息的追踪" id="ch21-s05" characters="0" status="待起草" />
+        <section number="21.1" title="形成、维持、退化与终止" id="ch21-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="21.2" title="敏感期、发育成本和结构锁定" id="ch21-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="21.3" title="从连接更新到更新规则演化" id="ch21-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="21.4" title="个体经验、选择与代际继承" id="ch21-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="21.5" title="身份边界和继承信息的追踪" id="ch21-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O056" line="19577" role="主讲" />
         <source ref="O057" line="20013" role="主讲" />
         <source ref="O105" line="37839" role="主讲" />
@@ -276,22 +276,22 @@
         <requires ref="ch02" kind="editorial" />
         <requires ref="ch10" kind="editorial" />
         <requires ref="ch18" kind="editorial" />
-        <section number="22.1" title="微观切面与感受器" id="ch22-s01" characters="0" status="待起草" />
-        <section number="22.2" title="换能、采样与时间戳" id="ch22-s02" characters="0" status="待起草" />
-        <section number="22.3" title="观测噪声与内部估计" id="ch22-s03" characters="0" status="待起草" />
-        <section number="22.4" title="世界图更新与体验记录" id="ch22-s04" characters="0" status="待起草" />
-        <section number="22.5" title="短时激活转为持久痕迹的条件" id="ch22-s05" characters="0" status="待起草" />
+        <section number="22.1" title="微观切面与感受器" id="ch22-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="22.2" title="换能、采样与时间戳" id="ch22-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="22.3" title="观测噪声与内部估计" id="ch22-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="22.4" title="世界图更新与体验记录" id="ch22-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="22.5" title="短时激活转为持久痕迹的条件" id="ch22-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O024" line="6393" role="主讲" />
         <source ref="O039" line="13852" role="主讲" />
       </chapter>
       <chapter id="ch23" number="23" title="TECI 与现实因果作用" file="chp/23.tex" scope="将目标、指令、执行器轨迹和实际环境后果分别记录。对比相同命令在不同身体和不同负载下的效果，以及通过工具和文字外化思考的作用。" goal="将表达正确、行动可行和环境改变分开评价，给出有效投影的测量方式。" sha256="5b287d66e3cec5247db47979b4f2216fa59653b84f3e4ba4e4df538479fe751e" characters="0" figures="0" review="待人工审查">
         <requires ref="ch11" kind="editorial" />
         <requires ref="ch22" kind="editorial" />
-        <section number="23.1" title="意图到控制参考" id="ch23-s01" characters="0" status="待起草" />
-        <section number="23.2" title="执行器的可达范围与精度" id="ch23-s02" characters="0" status="待起草" />
-        <section number="23.3" title="行为功率与控制延迟" id="ch23-s03" characters="0" status="待起草" />
-        <section number="23.4" title="外部记录、工具和可回读状态" id="ch23-s04" characters="0" status="待起草" />
-        <section number="23.5" title="结果归因与失败回传" id="ch23-s05" characters="0" status="待起草" />
+        <section number="23.1" title="意图到控制参考" id="ch23-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="23.2" title="执行器的可达范围与精度" id="ch23-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="23.3" title="行为功率与控制延迟" id="ch23-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="23.4" title="外部记录、工具和可回读状态" id="ch23-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="23.5" title="结果归因与失败回传" id="ch23-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O024" line="6393" role="补充" />
         <source ref="O040" line="14068" role="主讲" />
         <source ref="O096" line="34141" role="主讲" />
@@ -300,11 +300,11 @@
         <requires ref="ch08" kind="editorial" />
         <requires ref="ch22" kind="editorial" />
         <requires ref="ch23" kind="editorial" />
-        <section number="24.1" title="内丛、外丛和观测切面" id="ch24-s01" characters="0" status="待起草" />
-        <section number="24.2" title="投影、传输与重构" id="ch24-s02" characters="0" status="待起草" />
-        <section number="24.3" title="异构局部空间和公共事件" id="ch24-s03" characters="0" status="待起草" />
-        <section number="24.4" title="余边界算子与一致性残差" id="ch24-s04" characters="0" status="待起草" />
-        <section number="24.5" title="共同错误、锚定与主动补测" id="ch24-s05" characters="0" status="待起草" />
+        <section number="24.1" title="内丛、外丛和观测切面" id="ch24-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="24.2" title="投影、传输与重构" id="ch24-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="24.3" title="异构局部空间和公共事件" id="ch24-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="24.4" title="余边界算子与一致性残差" id="ch24-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="24.5" title="共同错误、锚定与主动补测" id="ch24-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O022" line="5861" role="补充" />
         <source ref="O041" line="14395" role="主讲" />
         <source ref="O102" line="36835" role="主讲" />
@@ -312,20 +312,20 @@
       <chapter id="ch25" number="25" title="子系统组合与空间层级" file="chp/25.tex" scope="推导功率保持连接的反对称块结构。讨论通道具有独立储能或延迟时怎样扩充系统，再由多个局部单元构造带边界的宏观整体。" goal="说明互连后为何能沿用同一种收支形式，避免把网络拼接等同于维数约化。" sha256="07b30a34692da4075c679903f7c4050ed1e2b0e6552f073e9512ef220b102d0e" characters="0" figures="0" review="待人工审查">
         <requires ref="ch11" kind="editorial" />
         <requires ref="ch24" kind="editorial" />
-        <section number="25.1" title="共轭端口的连接条件" id="ch25-s01" characters="0" status="待起草" />
-        <section number="25.2" title="内部交换抵消与外部端口保留" id="ch25-s02" characters="0" status="待起草" />
-        <section number="25.3" title="缓冲器、介质和延迟状态" id="ch25-s03" characters="0" status="待起草" />
-        <section number="25.4" title="区域边界与分布式通量" id="ch25-s04" characters="0" status="待起草" />
-        <section number="25.5" title="个体组成群体后的核算范围" id="ch25-s05" characters="0" status="待起草" />
+        <section number="25.1" title="共轭端口的连接条件" id="ch25-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="25.2" title="内部交换抵消与外部端口保留" id="ch25-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="25.3" title="缓冲器、介质和延迟状态" id="ch25-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="25.4" title="区域边界与分布式通量" id="ch25-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="25.5" title="个体组成群体后的核算范围" id="ch25-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       </chapter>
       <chapter id="ch26" number="26" title="空间粗粒化与宏观节点" file="chp/26.tex" scope="从局部子图到宏观自由度，推导保留子空间上的储能、互连和耗散。用相同平均值但分布不同的群体说明宏观闭合失败。" goal="给出保结构与保预测两种检验，确定宏观状态必须保留的差异。" sha256="449f70161e0c42bb9db19094086e8f915b3794ec2c864f7b4b915f49acc13d01" characters="0" figures="0" review="待人工审查">
         <requires ref="ch14" kind="editorial" />
         <requires ref="ch25" kind="editorial" />
-        <section number="26.1" title="分区、投影和代表变量" id="ch26-s01" characters="0" status="待起草" />
-        <section number="26.2" title="正交约化的矩阵推导" id="ch26-s02" characters="0" status="待起草" />
-        <section number="26.3" title="切向条件与未解析残差" id="ch26-s03" characters="0" status="待起草" />
-        <section number="26.4" title="非线性投影和移动坐标" id="ch26-s04" characters="0" status="待起草" />
-        <section number="26.5" title="重整化、尺度依赖与群体反例" id="ch26-s05" characters="0" status="待起草" />
+        <section number="26.1" title="分区、投影和代表变量" id="ch26-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="26.2" title="正交约化的矩阵推导" id="ch26-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="26.3" title="切向条件与未解析残差" id="ch26-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="26.4" title="非线性投影和移动坐标" id="ch26-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="26.5" title="重整化、尺度依赖与群体反例" id="ch26-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O038" line="13141" role="补充" />
         <source ref="O044" line="15588" role="主讲" />
         <source ref="O061" line="21262" role="主讲" />
@@ -334,12 +334,12 @@
       <chapter id="ch27" number="27" title="多时间尺度与内生记忆" file="chp/27.tex" scope="由快慢系统推导冻结参数的近似条件，再精确消去一个隐藏变量，得到历史卷积与未知初态项。以振荡和分岔说明单纯取平均的风险。" goal="辨别主体保存的记忆、微观消元生成的历史依赖与传输延迟。" sha256="491402faa5b6b65bd939e4b49120199ad56bb95a5ea3c3aaf77bea05d0169820" characters="0" figures="0" review="待人工审查">
         <requires ref="ch16" kind="editorial" />
         <requires ref="ch26" kind="editorial" />
-        <section number="27.1" title="时间常数与局部谱" id="ch27-s01" characters="0" status="待起草" />
-        <section number="27.2" title="吸引慢流形和初始过渡" id="ch27-s02" characters="0" status="待起草" />
-        <section number="27.3" title="周期平均与条件分布" id="ch27-s03" characters="0" status="待起草" />
-        <section number="27.4" title="线性消元的记忆核" id="ch27-s04" characters="0" status="待起草" />
-        <section number="27.5" title="Mori–Zwanzig 投影与闭合误差" id="ch27-s05" characters="0" status="待起草" />
-        <section number="27.6" title="临界减速与尺度分离失效" id="ch27-s06" characters="0" status="待起草" />
+        <section number="27.1" title="时间常数与局部谱" id="ch27-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="27.2" title="吸引慢流形和初始过渡" id="ch27-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="27.3" title="周期平均与条件分布" id="ch27-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="27.4" title="线性消元的记忆核" id="ch27-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="27.5" title="Mori–Zwanzig 投影与闭合误差" id="ch27-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="27.6" title="临界减速与尺度分离失效" id="ch27-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O023" line="5976" role="补充" />
         <source ref="O113" line="39791" role="主讲" />
       </chapter>
@@ -347,11 +347,11 @@
         <requires ref="ch23" kind="editorial" />
         <requires ref="ch25" kind="editorial" />
         <requires ref="ch27" kind="editorial" />
-        <section number="28.1" title="层级来自何种时间差异" id="ch28-s01" characters="0" status="待起草" />
-        <section number="28.2" title="慢约束下的局部预测" id="ch28-s02" characters="0" status="待起草" />
-        <section number="28.3" title="稳定维持、及时趋达与可接续出口" id="ch28-s03" characters="0" status="待起草" />
-        <section number="28.4" title="残差上报与保护动作" id="ch28-s04" characters="0" status="待起草" />
-        <section number="28.5" title="自主时长、认知干扰和规划范围" id="ch28-s05" characters="0" status="待起草" />
+        <section number="28.1" title="层级来自何种时间差异" id="ch28-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="28.2" title="慢约束下的局部预测" id="ch28-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="28.3" title="稳定维持、及时趋达与可接续出口" id="ch28-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="28.4" title="残差上报与保护动作" id="ch28-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="28.5" title="自主时长、认知干扰和规划范围" id="ch28-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O045" line="16326" role="主讲" />
         <source ref="O100" line="36322" role="主讲" />
       </chapter>
@@ -361,12 +361,12 @@
         <requires ref="ch01" kind="editorial" />
         <requires ref="ch23" kind="editorial" />
         <requires ref="ch28" kind="editorial" />
-        <section number="29.1" title="一般复杂系统的共同机制" id="ch29-s01" characters="0" status="待起草" />
-        <section number="29.2" title="无目的自组织的对照" id="ch29-s02" characters="0" status="待起草" />
-        <section number="29.3" title="外生目标和内生维持集合" id="ch29-s03" characters="0" status="待起草" />
-        <section number="29.4" title="五元组的逐项干预" id="ch29-s04" characters="0" status="待起草" />
-        <section number="29.5" title="扰动族上的反馈收益与迁移" id="ch29-s05" characters="0" status="待起草" />
-        <section number="29.6" title="智能判定的边界案例" id="ch29-s06" characters="0" status="待起草" />
+        <section number="29.1" title="一般复杂系统的共同机制" id="ch29-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="29.2" title="无目的自组织的对照" id="ch29-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="29.3" title="外生目标和内生维持集合" id="ch29-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="29.4" title="五元组的逐项干预" id="ch29-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="29.5" title="扰动族上的反馈收益与迁移" id="ch29-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="29.6" title="智能判定的边界案例" id="ch29-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O013" line="3280" role="补充" />
         <source ref="O058" line="20502" role="主讲" />
         <source ref="O086" line="31079" role="主讲" />
@@ -376,11 +376,11 @@
       <chapter id="ch30" number="30" title="价值、情感与目标形成" file="chp/30.tex" scope="考察事实估计相同时不同内部条件如何改变行动排序。用能量储备、基准偏好和历史结果建立简化价值更新式，讨论情感状态在多尺度选择中的作用。" goal="区分外部给定、主体维持和后天修订三类目的，识别真实偏好改变和参考系变换。" sha256="eed532b42b6dcbaae43b53340847b112a5a6b4be4f9be1825bff2b7e6dd51333" characters="0" figures="0" review="待人工审查">
         <requires ref="ch12" kind="editorial" />
         <requires ref="ch29" kind="editorial" />
-        <section number="30.1" title="体验图与事实图的不对称性" id="ch30-s01" characters="0" status="待起草" />
-        <section number="30.2" title="目标的形成与对称性破缺" id="ch30-s02" characters="0" status="待起草" />
-        <section number="30.3" title="偏差驱动的价值松弛" id="ch30-s03" characters="0" status="待起草" />
-        <section number="30.4" title="短时情感、长时倾向和社会影响" id="ch30-s04" characters="0" status="待起草" />
-        <section number="30.5" title="目标漂移、迟滞和竞争" id="ch30-s05" characters="0" status="待起草" />
+        <section number="30.1" title="体验图与事实图的不对称性" id="ch30-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="30.2" title="目标的形成与对称性破缺" id="ch30-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="30.3" title="偏差驱动的价值松弛" id="ch30-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="30.4" title="短时情感、长时倾向和社会影响" id="ch30-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="30.5" title="目标漂移、迟滞和竞争" id="ch30-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O019" line="5123" role="主讲" />
         <source ref="O022" line="5861" role="主讲" />
         <source ref="O027" line="7811" role="主讲" />
@@ -391,23 +391,23 @@
       <chapter id="ch31" number="31" title="感受、注意与主动测量" file="chp/31.tex" scope="比较被动读取、选择观测对象和付出代价进行试探。通过同即时收益但不同后续辨别力的感知选项，测量系统是否主动寻求信息。" goal="将感受的功能性证据与主观体验假设分别列出，确定测量行为如何改变系统。" sha256="4b189e544f98534ebd8b0b5531350ce64af0cd2b87fa575039410a94dc59e5d2" characters="0" figures="0" review="待人工审查">
         <requires ref="ch22" kind="editorial" />
         <requires ref="ch30" kind="editorial" />
-        <section number="31.1" title="可感差异与感知阈值" id="ch31-s01" characters="0" status="待起草" />
-        <section number="31.2" title="注意竞争与传感器选择" id="ch31-s02" characters="0" status="待起草" />
-        <section number="31.3" title="估计误差、信息价值和测量成本" id="ch31-s03" characters="0" status="待起草" />
-        <section number="31.4" title="测量对后续状态的反作用" id="ch31-s04" characters="0" status="待起草" />
-        <section number="31.5" title="可报告内容与体验推断的界限" id="ch31-s05" characters="0" status="待起草" />
+        <section number="31.1" title="可感差异与感知阈值" id="ch31-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="31.2" title="注意竞争与传感器选择" id="ch31-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="31.3" title="估计误差、信息价值和测量成本" id="ch31-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="31.4" title="测量对后续状态的反作用" id="ch31-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="31.5" title="可报告内容与体验推断的界限" id="ch31-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O070" line="24162" role="补充" />
       </chapter>
       <chapter id="ch32" number="32" title="自指、身体边界与持续身份" file="chp/32.tex" scope="讨论主体如何把自己的行动、资源和不确定性纳入估计。结合原书流体自我与多重表征模型，考察成员替换、局部损伤和状态复位。" goal="给出自我模型改善行为的判据，区分载体连续、功能连续与叙事连续。" sha256="27d65646a7eb1d8643dbc68f1c52380aa27dc482b3cb152b5e6d4b9cdd3b61bb" characters="0" figures="0" review="待人工审查">
         <requires ref="ch02" kind="editorial" />
         <requires ref="ch21" kind="editorial" />
         <requires ref="ch31" kind="editorial" />
-        <section number="32.1" title="对自身状态的再次测量" id="ch32-s01" characters="0" status="待起草" />
-        <section number="32.2" title="身体归属和行动后果归因" id="ch32-s02" characters="0" status="待起草" />
-        <section number="32.3" title="流体自我的可观测代理" id="ch32-s03" characters="0" status="待起草" />
-        <section number="32.4" title="多重自我表征与冲突" id="ch32-s04" characters="0" status="待起草" />
-        <section number="32.5" title="结构替换和身份追踪" id="ch32-s05" characters="0" status="待起草" />
-        <section number="32.6" title="局部中断后的功能恢复" id="ch32-s06" characters="0" status="待起草" />
+        <section number="32.1" title="对自身状态的再次测量" id="ch32-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="32.2" title="身体归属和行动后果归因" id="ch32-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="32.3" title="流体自我的可观测代理" id="ch32-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="32.4" title="多重自我表征与冲突" id="ch32-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="32.5" title="结构替换和身份追踪" id="ch32-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="32.6" title="局部中断后的功能恢复" id="ch32-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O043" line="15104" role="主讲" />
         <source ref="O052" line="17967" role="主讲" />
         <source ref="O059" line="20786" role="主讲" />
@@ -418,11 +418,11 @@
         <requires ref="ch20" kind="editorial" />
         <requires ref="ch30" kind="editorial" />
         <requires ref="ch32" kind="editorial" />
-        <section number="33.1" title="被动响应与反事实干预" id="ch33-s01" characters="0" status="待起草" />
-        <section number="33.2" title="内调节和外部行动的选择" id="ch33-s02" characters="0" status="待起草" />
-        <section number="33.3" title="控制规则怎样成为调节对象" id="ch33-s03" characters="0" status="待起草" />
-        <section number="33.4" title="干预成本、作用权限与时延" id="ch33-s04" characters="0" status="待起草" />
-        <section number="33.5" title="自我修改的稳定范围" id="ch33-s05" characters="0" status="待起草" />
+        <section number="33.1" title="被动响应与反事实干预" id="ch33-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="33.2" title="内调节和外部行动的选择" id="ch33-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="33.3" title="控制规则怎样成为调节对象" id="ch33-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="33.4" title="干预成本、作用权限与时延" id="ch33-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="33.5" title="自我修改的稳定范围" id="ch33-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O012" line="3207" role="主讲" />
         <source ref="O028" line="8203" role="补充" />
         <source ref="O043" line="15104" role="补充" />
@@ -432,11 +432,11 @@
       <chapter id="ch34" number="34" title="长期规划与认知时域" file="chp/34.tex" scope="分析预测未来、形成行动序列和维持方向之间的差异。把一次局部行动表示为出口状态、持续时间和风险的联合分布，考察多段计划如何接续。" goal="构造固定预算下可确认的规划范围，并说明长期目标何时应重开。" sha256="1caadfaa59a918617241ba870089265e525964bafcc96a5e3676c8cbac22dde2" characters="0" figures="0" review="待人工审查">
         <requires ref="ch27" kind="editorial" />
         <requires ref="ch33" kind="editorial" />
-        <section number="34.1" title="从瞬时行动到时间抽象" id="ch34-s01" characters="0" status="待起草" />
-        <section number="34.2" title="后继状态和出口条件" id="ch34-s02" characters="0" status="待起草" />
-        <section number="34.3" title="资源与累计风险约束" id="ch34-s03" characters="0" status="待起草" />
-        <section number="34.4" title="目标修订、撤销和补救" id="ch34-s04" characters="0" status="待起草" />
-        <section number="34.5" title="长程判断的独立复测" id="ch34-s05" characters="0" status="待起草" />
+        <section number="34.1" title="从瞬时行动到时间抽象" id="ch34-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="34.2" title="后继状态和出口条件" id="ch34-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="34.3" title="资源与累计风险约束" id="ch34-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="34.4" title="目标修订、撤销和补救" id="ch34-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="34.5" title="长程判断的独立复测" id="ch34-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O064" line="21806" role="主讲" />
         <source ref="O108" line="38396" role="主讲" />
       </chapter>
@@ -444,11 +444,11 @@
         <requires ref="ch18" kind="editorial" />
         <requires ref="ch32" kind="editorial" />
         <requires ref="ch34" kind="editorial" />
-        <section number="35.1" title="时钟、事件密度与主观时长" id="ch35-s01" characters="0" status="待起草" />
-        <section number="35.2" title="离线重放与外部输入削弱" id="ch35-s02" characters="0" status="待起草" />
-        <section number="35.3" title="梦境重组和现实检验" id="ch35-s03" characters="0" status="待起草" />
-        <section number="35.4" title="感受质、报告与观察者" id="ch35-s04" characters="0" status="待起草" />
-        <section number="35.5" title="极端状态的替代解释" id="ch35-s05" characters="0" status="待起草" />
+        <section number="35.1" title="时钟、事件密度与主观时长" id="ch35-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="35.2" title="离线重放与外部输入削弱" id="ch35-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="35.3" title="梦境重组和现实检验" id="ch35-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="35.4" title="感受质、报告与观察者" id="ch35-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="35.5" title="极端状态的替代解释" id="ch35-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O011" line="2601" role="补充" />
         <source ref="O047" line="16938" role="补充" />
         <source ref="O062" line="21429" role="补充" />
@@ -462,12 +462,12 @@
         <requires ref="ch19" kind="editorial" />
         <requires ref="ch29" kind="editorial" />
         <requires ref="ch34" kind="editorial" />
-        <section number="36.1" title="模块、技能和整体能力" id="ch36-s01" characters="0" status="待起草" />
-        <section number="36.2" title="丰富度、折叠与投影（RFP）及其演化规律" id="ch36-s02" characters="0" status="待起草" />
-        <section number="36.3" title="表示复用和例外保持" id="ch36-s03" characters="0" status="待起草" />
-        <section number="36.4" title="投影的不可逆性与能力归因" id="ch36-s04" characters="0" status="待起草" />
-        <section number="36.5" title="效率、功率和功能质量" id="ch36-s05" characters="0" status="待起草" />
-        <section number="36.6" title="因果消融与涌现判定" id="ch36-s06" characters="0" status="待起草" />
+        <section number="36.1" title="模块、技能和整体能力" id="ch36-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="36.2" title="丰富度、折叠与投影（RFP）及其演化规律" id="ch36-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="36.3" title="表示复用和例外保持" id="ch36-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="36.4" title="投影的不可逆性与能力归因" id="ch36-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="36.5" title="效率、功率和功能质量" id="ch36-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="36.6" title="因果消融与涌现判定" id="ch36-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O070" line="24162" role="主讲" />
         <source ref="O074" line="25473" role="主讲" />
         <source ref="O081" line="29772" role="补充" />
@@ -479,11 +479,11 @@
         <requires ref="ch12" kind="editorial" />
         <requires ref="ch14" kind="editorial" />
         <requires ref="ch30" kind="editorial" />
-        <section number="37.1" title="四类泛函的变量与量纲" id="ch37-s01" characters="0" status="待起草" />
-        <section number="37.2" title="连续对称性与可测不变量" id="ch37-s02" characters="0" status="待起草" />
-        <section number="37.3" title="场的变分和边界贡献" id="ch37-s03" characters="0" status="待起草" />
-        <section number="37.4" title="驻值、极小与动态稳定的区别" id="ch37-s04" characters="0" status="待起草" />
-        <section number="37.5" title="开放系统中的外源和耗散" id="ch37-s05" characters="0" status="待起草" />
+        <section number="37.1" title="四类泛函的变量与量纲" id="ch37-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="37.2" title="连续对称性与可测不变量" id="ch37-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="37.3" title="场的变分和边界贡献" id="ch37-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="37.4" title="驻值、极小与动态稳定的区别" id="ch37-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="37.5" title="开放系统中的外源和耗散" id="ch37-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O012" line="3207" role="补充" />
         <source ref="O032" line="10455" role="主讲" />
         <source ref="O034" line="11564" role="补充" />
@@ -493,12 +493,12 @@
       <chapter id="ch38" number="38" title="TDE 与认知状态传播" file="chp/38.tex" scope="由标量反应扩散、波动模型过渡到旋量丛，列出 Clifford 关系与协变导数。对共轭旋量变分，检查宏观算子依赖活动时的链式项。" goal="得到目的论狄拉克形式的成立条件和可测传播差异，明确如何检验旋量假设。" sha256="8da02311f26d3b6ba7ccba7fbaf02720eca0e698cbe566aa5650feb8010b42bf" characters="0" figures="0" review="待人工审查">
         <requires ref="ch08" kind="editorial" />
         <requires ref="ch37" kind="editorial" />
-        <section number="38.1" title="从一阶活动律到传播波" id="ch38-s01" characters="0" status="待起草" />
-        <section number="38.2" title="旋量自由度与局部参考系" id="ch38-s02" characters="0" status="待起草" />
-        <section number="38.3" title="协变导数和外部源" id="ch38-s03" characters="0" status="待起草" />
-        <section number="38.4" title="共轭变分与状态传播式" id="ch38-s04" characters="0" status="待起草" />
-        <section number="38.5" title="保范数传播和实际耗散" id="ch38-s05" characters="0" status="待起草" />
-        <section number="38.6" title="与标量模型的脉冲响应比较" id="ch38-s06" characters="0" status="待起草" />
+        <section number="38.1" title="从一阶活动律到传播波" id="ch38-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="38.2" title="旋量自由度与局部参考系" id="ch38-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="38.3" title="协变导数和外部源" id="ch38-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="38.4" title="共轭变分与状态传播式" id="ch38-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="38.5" title="保范数传播和实际耗散" id="ch38-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="38.6" title="与标量模型的脉冲响应比较" id="ch38-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O020" line="5322" role="补充" />
         <source ref="O021" line="5716" role="补充" />
         <source ref="O030" line="9676" role="主讲" />
@@ -508,12 +508,12 @@
         <requires ref="ch09" kind="editorial" />
         <requires ref="ch14" kind="editorial" />
         <requires ref="ch37" kind="editorial" />
-        <section number="39.1" title="边权、刚度与完整度量" id="ch39-s01" characters="0" status="待起草" />
-        <section number="39.2" title="曲率标量与几何作用量" id="ch39-s02" characters="0" status="待起草" />
-        <section number="39.3" title="应力张量及体积元的变分" id="ch39-s03" characters="0" status="待起草" />
-        <section number="39.4" title="相容性与边界条件" id="ch39-s04" characters="0" status="待起草" />
-        <section number="39.5" title="二维退化和外部学习时间" id="ch39-s05" characters="0" status="待起草" />
-        <section number="39.6" title="几何反馈的独立预测" id="ch39-s06" characters="0" status="待起草" />
+        <section number="39.1" title="边权、刚度与完整度量" id="ch39-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="39.2" title="曲率标量与几何作用量" id="ch39-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="39.3" title="应力张量及体积元的变分" id="ch39-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="39.4" title="相容性与边界条件" id="ch39-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="39.5" title="二维退化和外部学习时间" id="ch39-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="39.6" title="几何反馈的独立预测" id="ch39-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O031" line="10298" role="主讲" />
         <source ref="O032" line="10455" role="补充" />
       </chapter>
@@ -521,11 +521,11 @@
         <requires ref="ch08" kind="editorial" />
         <requires ref="ch30" kind="editorial" />
         <requires ref="ch37" kind="editorial" />
-        <section number="40.1" title="局部对称与价值变量" id="ch40-s01" characters="0" status="待起草" />
-        <section number="40.2" title="曲率二形式和作用量" id="ch40-s02" characters="0" status="待起草" />
-        <section number="40.3" title="协变分部积分与源项" id="ch40-s03" characters="0" status="待起草" />
-        <section number="40.4" title="回路搬运及规范不变量" id="ch40-s04" characters="0" status="待起草" />
-        <section number="40.5" title="偏好逆转和纯坐标变换" id="ch40-s05" characters="0" status="待起草" />
+        <section number="40.1" title="局部对称与价值变量" id="ch40-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="40.2" title="曲率二形式和作用量" id="ch40-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="40.3" title="协变分部积分与源项" id="ch40-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="40.4" title="回路搬运及规范不变量" id="ch40-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="40.5" title="偏好逆转和纯坐标变换" id="ch40-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O019" line="5123" role="补充" />
         <source ref="O027" line="7811" role="补充" />
         <source ref="O032" line="10455" role="补充" />
@@ -534,12 +534,12 @@
         <requires ref="ch33" kind="editorial" />
         <requires ref="ch34" kind="editorial" />
         <requires ref="ch37" kind="editorial" />
-        <section number="41.1" title="即时选择与轨迹依赖" id="ch41-s01" characters="0" status="待起草" />
-        <section number="41.2" title="控制哈密顿函数和伴随变量" id="ch41-s02" characters="0" status="待起草" />
-        <section number="41.3" title="二次代价下的内点解" id="ch41-s03" characters="0" status="待起草" />
-        <section number="41.4" title="动作限制和储备约束" id="ch41-s04" characters="0" status="待起草" />
-        <section number="41.5" title="观测不全与模式跳变" id="ch41-s05" characters="0" status="待起草" />
-        <section number="41.6" title="宏观控制的功率来源" id="ch41-s06" characters="0" status="待起草" />
+        <section number="41.1" title="即时选择与轨迹依赖" id="ch41-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="41.2" title="控制哈密顿函数和伴随变量" id="ch41-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="41.3" title="二次代价下的内点解" id="ch41-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="41.4" title="动作限制和储备约束" id="ch41-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="41.5" title="观测不全与模式跳变" id="ch41-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="41.6" title="宏观控制的功率来源" id="ch41-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O028" line="8203" role="补充" />
         <source ref="O029" line="8922" role="补充" />
         <source ref="O032" line="10455" role="补充" />
@@ -551,12 +551,12 @@
         <requires ref="ch39" kind="editorial" />
         <requires ref="ch40" kind="editorial" />
         <requires ref="ch41" kind="editorial" />
-        <section number="42.1" title="耦合变量与初边值清单" id="ch42-s01" characters="0" status="待起草" />
-        <section number="42.2" title="Hodge 分解、锁相与环路记忆" id="ch42-s02" characters="0" status="待起草" />
-        <section number="42.3" title="单摆、谐振腔和稳定分支" id="ch42-s03" characters="0" status="待起草" />
-        <section number="42.4" title="难度投影、路径权重和方向不对称" id="ch42-s04" characters="0" status="待起草" />
-        <section number="42.5" title="去掉联络、可塑性或控制的退化极限" id="ch42-s05" characters="0" status="待起草" />
-        <section number="42.6" title="几何模型与最小模型的样本外比较" id="ch42-s06" characters="0" status="待起草" />
+        <section number="42.1" title="耦合变量与初边值清单" id="ch42-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="42.2" title="Hodge 分解、锁相与环路记忆" id="ch42-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="42.3" title="单摆、谐振腔和稳定分支" id="ch42-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="42.4" title="难度投影、路径权重和方向不对称" id="ch42-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="42.5" title="去掉联络、可塑性或控制的退化极限" id="ch42-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="42.6" title="几何模型与最小模型的样本外比较" id="ch42-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O032" line="10455" role="补充" />
         <source ref="O033" line="11271" role="补充" />
         <source ref="O035" line="11762" role="主讲" />
@@ -577,11 +577,11 @@
         <requires ref="ch29" kind="editorial" />
         <requires ref="ch36" kind="editorial" />
         <requires ref="ch42" kind="editorial" />
-        <section number="43.1" title="介质无关量和必须实测的量" id="ch43-s01" characters="0" status="待起草" />
-        <section number="43.2" title="天气、河床与受迫振子" id="ch43-s02" characters="0" status="待起草" />
-        <section number="43.3" title="相同相图和不同机制" id="ch43-s03" characters="0" status="待起草" />
-        <section number="43.4" title="投影后演化与演化后投影" id="ch43-s04" characters="0" status="待起草" />
-        <section number="43.5" title="一致性检验与失效范围" id="ch43-s05" characters="0" status="待起草" />
+        <section number="43.1" title="介质无关量和必须实测的量" id="ch43-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="43.2" title="天气、河床与受迫振子" id="ch43-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="43.3" title="相同相图和不同机制" id="ch43-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="43.4" title="投影后演化与演化后投影" id="ch43-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="43.5" title="一致性检验与失效范围" id="ch43-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O006" line="1556" role="补充" />
         <source ref="O009" line="2114" role="补充" />
         <source ref="O061" line="21262" role="补充" />
@@ -593,11 +593,11 @@
       <chapter id="ch44" number="44" title="细胞、发育与代际选择" file="chp/44.tex" scope="讨论单细胞的感觉调节、个体发育中的结构分化及跨代选择。把基因、蛋白构象和表型视作不同尺度的记录与实现条件。" goal="说明同一结构在发育和进化尺度上的角色变化，区分适应收益与选择效应。" sha256="66cfcd576aaca779a9219a66be3a0056c5aa609f32369215aad025f7489b3a15" characters="0" figures="0" review="待人工审查">
         <requires ref="ch21" kind="editorial" />
         <requires ref="ch43" kind="editorial" />
-        <section number="44.1" title="代谢维持与内外边界" id="ch44-s01" characters="0" status="待起草" />
-        <section number="44.2" title="调控关系和表达状态" id="ch44-s02" characters="0" status="待起草" />
-        <section number="44.3" title="从结构预测到功能验证" id="ch44-s03" characters="0" status="待起草" />
-        <section number="44.4" title="发育过程中可达集的变化" id="ch44-s04" characters="0" status="待起草" />
-        <section number="44.5" title="代际选择与个体学习的分离" id="ch44-s05" characters="0" status="待起草" />
+        <section number="44.1" title="代谢维持与内外边界" id="ch44-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="44.2" title="调控关系和表达状态" id="ch44-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="44.3" title="从结构预测到功能验证" id="ch44-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="44.4" title="发育过程中可达集的变化" id="ch44-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="44.5" title="代际选择与个体学习的分离" id="ch44-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O056" line="19577" role="补充" />
         <source ref="O076" line="25901" role="主讲" />
         <source ref="O106" line="37967" role="主讲" />
@@ -607,11 +607,11 @@
         <requires ref="ch31" kind="editorial" />
         <requires ref="ch32" kind="editorial" />
         <requires ref="ch43" kind="editorial" />
-        <section number="45.1" title="神经活动、突触与能量预算" id="ch45-s01" characters="0" status="待起草" />
-        <section number="45.2" title="位置、网格与方向表征" id="ch45-s02" characters="0" status="待起草" />
-        <section number="45.3" title="人类与鸟类的结构复用" id="ch45-s03" characters="0" status="待起草" />
-        <section number="45.4" title="章鱼的局部执行和整体目标" id="ch45-s04" characters="0" status="待起草" />
-        <section number="45.5" title="植物与菌丝网络的边界问题" id="ch45-s05" characters="0" status="待起草" />
+        <section number="45.1" title="神经活动、突触与能量预算" id="ch45-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="45.2" title="位置、网格与方向表征" id="ch45-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="45.3" title="人类与鸟类的结构复用" id="ch45-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="45.4" title="章鱼的局部执行和整体目标" id="ch45-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="45.5" title="植物与菌丝网络的边界问题" id="ch45-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O054" line="18656" role="主讲" />
         <source ref="O076" line="25901" role="补充" />
         <source ref="O091" line="32102" role="主讲" />
@@ -620,11 +620,11 @@
         <requires ref="ch24" kind="editorial" />
         <requires ref="ch25" kind="editorial" />
         <requires ref="ch43" kind="editorial" />
-        <section number="46.1" title="锁相与无目标同步" id="ch46-s01" characters="0" status="待起草" />
-        <section number="46.2" title="粒子群、局部规则与全局图样" id="ch46-s02" characters="0" status="待起草" />
-        <section number="46.3" title="信息素和环境中的持久结构" id="ch46-s03" characters="0" status="待起草" />
-        <section number="46.4" title="成员迁移与经验继承" id="ch46-s04" characters="0" status="待起草" />
-        <section number="46.5" title="集中指挥和分散反馈的反事实" id="ch46-s05" characters="0" status="待起草" />
+        <section number="46.1" title="锁相与无目标同步" id="ch46-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="46.2" title="粒子群、局部规则与全局图样" id="ch46-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="46.3" title="信息素和环境中的持久结构" id="ch46-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="46.4" title="成员迁移与经验继承" id="ch46-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="46.5" title="集中指挥和分散反馈的反事实" id="ch46-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O044" line="15588" role="补充" />
         <source ref="O073" line="24996" role="主讲" />
         <source ref="O076" line="25901" role="补充" />
@@ -635,12 +635,12 @@
         <requires ref="ch26" kind="editorial" />
         <requires ref="ch28" kind="editorial" />
         <requires ref="ch46" kind="editorial" />
-        <section number="47.1" title="分工、关系网络与集体氛围" id="ch47-s01" characters="0" status="待起草" />
-        <section number="47.2" title="市场与交通中的可观测流" id="ch47-s02" characters="0" status="待起草" />
-        <section number="47.3" title="城市规模与基础设施代价" id="ch47-s03" characters="0" status="待起草" />
-        <section number="47.4" title="互联网连接与组织相变假说" id="ch47-s04" characters="0" status="待起草" />
-        <section number="47.5" title="多主体目标冲突和共同约束" id="ch47-s05" characters="0" status="待起草" />
-        <section number="47.6" title="智能形态与演化谱系" id="ch47-s06" characters="0" status="待起草" />
+        <section number="47.1" title="分工、关系网络与集体氛围" id="ch47-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="47.2" title="市场与交通中的可观测流" id="ch47-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="47.3" title="城市规模与基础设施代价" id="ch47-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="47.4" title="互联网连接与组织相变假说" id="ch47-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="47.5" title="多主体目标冲突和共同约束" id="ch47-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="47.6" title="智能形态与演化谱系" id="ch47-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O072" line="24737" role="主讲" />
         <source ref="O073" line="24996" role="补充" />
         <source ref="O078" line="28183" role="主讲" />
@@ -652,23 +652,23 @@
       <chapter id="ch48" number="48" title="把 Transformer 变成可重复的动力学实验" file="chp/48.tex" scope="分别记录长期参数、优化器、隐层激活、上下文、缓存和解码策略。用相同文本重建缓存，并从相同检查点复制训练轨迹。" goal="建立可复位的实验单位，辨别参数冻结与有效计算路径变化。" sha256="3f846a5e000d37876d8a56454ac0791c6d9a1d2774191c0e4b8326025f1c5feb" characters="0" figures="0" review="待人工审查">
         <requires ref="ch10" kind="editorial" />
         <requires ref="ch43" kind="editorial" />
-        <section number="48.1" title="层深、生成步与训练步的三种时间" id="ch48-s01" characters="0" status="待起草" />
-        <section number="48.2" title="参数、激活和 KV 缓存" id="ch48-s02" characters="0" status="待起草" />
-        <section number="48.3" title="任务图与注意力图的区别" id="ch48-s03" characters="0" status="待起草" />
-        <section number="48.4" title="随机种子、精度和解码预算" id="ch48-s04" characters="0" status="待起草" />
-        <section number="48.5" title="隐层探针、因果干预与拓扑数据分析" id="ch48-s05" characters="0" status="待起草" />
+        <section number="48.1" title="层深、生成步与训练步的三种时间" id="ch48-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="48.2" title="参数、激活和 KV 缓存" id="ch48-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="48.3" title="任务图与注意力图的区别" id="ch48-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="48.4" title="随机种子、精度和解码预算" id="ch48-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="48.5" title="隐层探针、因果干预与拓扑数据分析" id="ch48-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O078" line="28183" role="补充" />
       </chapter>
       <chapter id="ch49" number="49" title="预训练与可复用结构的形成" file="chp/49.tex" scope="将样本分布、参数容量和计算预算同时放入训练过程，比较共享表示形成与样本记忆。复核规模律、双重下降、注意力汇与表观能力突变。" goal="检验模型性能转折由何种条件产生，分离连续损失变化、指标阈值和计算结构重组。" sha256="218eac36b4762c575d3b104652a58cf89c455e87514ca2bfc85932495f4c4826" characters="0" figures="0" review="待人工审查">
         <requires ref="ch17" kind="editorial" />
         <requires ref="ch19" kind="editorial" />
         <requires ref="ch48" kind="editorial" />
-        <section number="49.1" title="预测损失与参数更新" id="ch49-s01" characters="0" status="待起草" />
-        <section number="49.2" title="数据配比、重复和有效样本" id="ch49-s02" characters="0" status="待起草" />
-        <section number="49.3" title="共享特征与罕见例外" id="ch49-s03" characters="0" status="待起草" />
-        <section number="49.4" title="规模律和双重下降" id="ch49-s04" characters="0" status="待起草" />
-        <section number="49.5" title="注意力汇的替代解释" id="ch49-s05" characters="0" status="待起草" />
-        <section number="49.6" title="能力突变的连续指标复查" id="ch49-s06" characters="0" status="待起草" />
+        <section number="49.1" title="预测损失与参数更新" id="ch49-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="49.2" title="数据配比、重复和有效样本" id="ch49-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="49.3" title="共享特征与罕见例外" id="ch49-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="49.4" title="规模律和双重下降" id="ch49-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="49.5" title="注意力汇的替代解释" id="ch49-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="49.6" title="能力突变的连续指标复查" id="ch49-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O055" line="19001" role="补充" />
         <source ref="O078" line="28183" role="补充" />
         <source ref="O079" line="29418" role="主讲" />
@@ -679,24 +679,24 @@
       <chapter id="ch50" number="50" title="微调、强化学习与推理边界" file="chp/50.tex" scope="比较监督示范、偏好优化、可验证奖励和蒸馏如何改变可达轨迹。用训练时与测试时的完整预算区分命中率提高和新解法出现。" goal="制定区分调用概率改变与结构增长的证据标准，避免从有限采样推断绝对不可达。" sha256="5305f83f683411c91baa697f8bd44b81efe671b88bba22f48284e2f26de3a5e6" characters="0" figures="0" review="待人工审查">
         <requires ref="ch33" kind="editorial" />
         <requires ref="ch49" kind="editorial" />
-        <section number="50.1" title="监督微调改变什么" id="ch50-s01" characters="0" status="待起草" />
-        <section number="50.2" title="偏好信号与价值假设" id="ch50-s02" characters="0" status="待起草" />
-        <section number="50.3" title="奖励轨迹和信用分配" id="ch50-s03" characters="0" status="待起草" />
-        <section number="50.4" title="单次正确率与多次采样覆盖" id="ch50-s04" characters="0" status="待起草" />
-        <section number="50.5" title="蒸馏、长程探索和新轨迹判定" id="ch50-s05" characters="0" status="待起草" />
-        <section number="50.6" title="受控预算下的迁移实验" id="ch50-s06" characters="0" status="待起草" />
+        <section number="50.1" title="监督微调改变什么" id="ch50-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="50.2" title="偏好信号与价值假设" id="ch50-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="50.3" title="奖励轨迹和信用分配" id="ch50-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="50.4" title="单次正确率与多次采样覆盖" id="ch50-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="50.5" title="蒸馏、长程探索和新轨迹判定" id="ch50-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="50.6" title="受控预算下的迁移实验" id="ch50-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O078" line="28183" role="补充" />
       </chapter>
       <chapter id="ch51" number="51" title="上下文学习、推理外化与长程相干" file="chp/51.tex" scope="从归纳头与临时关系组织到中间步骤外化，比较直接回答、草稿、检索与额外计算。重写相干容量 CCT 和动态相干管理 DCM 的测量方式。" goal="检验峰值关系负载能否在长度之外预测失败，区分位置偏差、表征干扰和读出错误。" sha256="1ba995007d12b6492041cb897b212acaa53a4a4adb2c0cd066581e8ad949baea" characters="0" figures="0" review="待人工审查">
         <requires ref="ch19" kind="editorial" />
         <requires ref="ch27" kind="editorial" />
         <requires ref="ch48" kind="editorial" />
-        <section number="51.1" title="示范如何改变临时计算" id="ch51-s01" characters="0" status="待起草" />
-        <section number="51.2" title="中间结果外化与可回读状态" id="ch51-s02" characters="0" status="待起草" />
-        <section number="51.3" title="活动依赖的生命周期和峰值宽度" id="ch51-s03" characters="0" status="待起草" />
-        <section number="51.4" title="中部信息、竞争表征与注意力汇" id="ch51-s04" characters="0" status="待起草" />
-        <section number="51.5" title="相干容量的独立标定" id="ch51-s05" characters="0" status="待起草" />
-        <section number="51.6" title="推理时间与无效延长" id="ch51-s06" characters="0" status="待起草" />
+        <section number="51.1" title="示范如何改变临时计算" id="ch51-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="51.2" title="中间结果外化与可回读状态" id="ch51-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="51.3" title="活动依赖的生命周期和峰值宽度" id="ch51-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="51.4" title="中部信息、竞争表征与注意力汇" id="ch51-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="51.5" title="相干容量的独立标定" id="ch51-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="51.6" title="推理时间与无效延长" id="ch51-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O078" line="28183" role="补充" />
         <source ref="O080" line="29559" role="补充" />
       </chapter>
@@ -704,12 +704,12 @@
         <requires ref="ch18" kind="editorial" />
         <requires ref="ch49" kind="editorial" />
         <requires ref="ch50" kind="editorial" />
-        <section number="52.1" title="相似例外与无关长尾" id="ch52-s01" characters="0" status="待起草" />
-        <section number="52.2" title="读出失败和结构破坏" id="ch52-s02" characters="0" status="待起草" />
-        <section number="52.3" title="访问恢复与答案泄漏控制" id="ch52-s03" characters="0" status="待起草" />
-        <section number="52.4" title="梯度、Hessian 与更新交换子" id="ch52-s04" characters="0" status="待起草" />
-        <section number="52.5" title="带动量和自适应优化器的状态扩展" id="ch52-s05" characters="0" status="待起草" />
-        <section number="52.6" title="训练顺序与能力方向的盲测" id="ch52-s06" characters="0" status="待起草" />
+        <section number="52.1" title="相似例外与无关长尾" id="ch52-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="52.2" title="读出失败和结构破坏" id="ch52-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="52.3" title="访问恢复与答案泄漏控制" id="ch52-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="52.4" title="梯度、Hessian 与更新交换子" id="ch52-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="52.5" title="带动量和自适应优化器的状态扩展" id="ch52-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="52.6" title="训练顺序与能力方向的盲测" id="ch52-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O078" line="28183" role="补充" />
         <source ref="O083" line="30397" role="主讲" />
       </chapter>
@@ -717,12 +717,12 @@
         <requires ref="ch23" kind="editorial" />
         <requires ref="ch28" kind="editorial" />
         <requires ref="ch51" kind="editorial" />
-        <section number="53.1" title="生成错误、证据缺口与执行失配" id="ch53-s01" characters="0" status="待起草" />
-        <section number="53.2" title="检索增强及外部知识的更新" id="ch53-s02" characters="0" status="待起草" />
-        <section number="53.3" title="工具回执对后续状态的影响" id="ch53-s03" characters="0" status="待起草" />
-        <section number="53.4" title="多轮目标漂移与缓存重建" id="ch53-s04" characters="0" status="待起草" />
-        <section number="53.5" title="在线学习与环境时钟" id="ch53-s05" characters="0" status="待起草" />
-        <section number="53.6" title="主体边界变化时的公允比较" id="ch53-s06" characters="0" status="待起草" />
+        <section number="53.1" title="生成错误、证据缺口与执行失配" id="ch53-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="53.2" title="检索增强及外部知识的更新" id="ch53-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="53.3" title="工具回执对后续状态的影响" id="ch53-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="53.4" title="多轮目标漂移与缓存重建" id="ch53-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="53.5" title="在线学习与环境时钟" id="ch53-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="53.6" title="主体边界变化时的公允比较" id="ch53-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O078" line="28183" role="补充" />
         <source ref="O091" line="32102" role="补充" />
       </chapter>
@@ -732,13 +732,13 @@
         <requires ref="ch51" kind="editorial" />
         <requires ref="ch52" kind="editorial" />
         <requires ref="ch53" kind="editorial" />
-        <section number="54.1" title="独立标定与留出集" id="ch54-s01" characters="0" status="待起草" />
-        <section number="54.2" title="关系负载和滞回实验" id="ch54-s02" characters="0" status="待起草" />
-        <section number="54.3" title="抽象、遗忘与访问恢复实验" id="ch54-s03" characters="0" status="待起草" />
-        <section number="54.4" title="可塑性时钟和模型延迟实验" id="ch54-s04" characters="0" status="待起草" />
-        <section number="54.5" title="次序效应、捷径与技能沉降" id="ch54-s05" characters="0" status="待起草" />
-        <section number="54.6" title="多尺度学习与单速基线" id="ch54-s06" characters="0" status="待起草" />
-        <section number="54.7" title="失败、复现和理论更新" id="ch54-s07" characters="0" status="待起草" />
+        <section number="54.1" title="独立标定与留出集" id="ch54-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="54.2" title="关系负载和滞回实验" id="ch54-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="54.3" title="抽象、遗忘与访问恢复实验" id="ch54-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="54.4" title="可塑性时钟和模型延迟实验" id="ch54-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="54.5" title="次序效应、捷径与技能沉降" id="ch54-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="54.6" title="多尺度学习与单速基线" id="ch54-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="54.7" title="失败、复现和理论更新" id="ch54-s07" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       </chapter>
     </part>
     <part id="part10" title="工程实现、复核与开放问题" question="实现代价、故障和反例怎样反过来修订理论？" scope="从物理测量与数值离散开始，逐步进入多模态、具身、软件运行时和多主体系统。将未来架构设想与已有实验结果分列，最后回收全书可以成立的结论。" goal="让每项工程选择对应前文的一项假设和一项测量，给出从最小实验到跨主体部署的明确条件。" transition="附录保存复核条件与反例。用新实验反查原假设。若某项主张无法获得量纲、对照或独立观测，应明确保留为待解决问题。">
@@ -747,11 +747,11 @@
         <requires ref="ch17" kind="editorial" />
         <requires ref="ch26" kind="editorial" />
         <requires ref="ch27" kind="editorial" />
-        <section number="55.1" title="离散外微分和图算子" id="ch55-s01" characters="0" status="待起草" />
-        <section number="55.2" title="时间步长、刚性与稳定区间" id="ch55-s02" characters="0" status="待起草" />
-        <section number="55.3" title="边界通量和离散收支" id="ch55-s03" characters="0" status="待起草" />
-        <section number="55.4" title="网格细化与误差阶" id="ch55-s04" characters="0" status="待起草" />
-        <section number="55.5" title="三节点、电路、连续场三级复算" id="ch55-s05" characters="0" status="待起草" />
+        <section number="55.1" title="离散外微分和图算子" id="ch55-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="55.2" title="时间步长、刚性与稳定区间" id="ch55-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="55.3" title="边界通量和离散收支" id="ch55-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="55.4" title="网格细化与误差阶" id="ch55-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="55.5" title="三节点、电路、连续场三级复算" id="ch55-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O092" line="32232" role="主讲" />
         <source ref="O094" line="33066" role="主讲" />
         <source ref="O095" line="33431" role="补充" />
@@ -760,12 +760,12 @@
       <chapter id="ch56" number="56" title="形质互变模型与多模态生成" file="chp/56.tex" scope="对照形质互变 Transformer、扩散模型和混合专家结构。将布局、关系和内容分开控制，检查生成结果是否真正保留这些约束。" goal="确定结构分离、专家路由与表征复用分别带来的增益和代价。" sha256="842cbab29fcae0bee3399c7560b52f100bed8cf4f5b75a38961963e6d1165259" characters="0" figures="0" review="待人工审查">
         <requires ref="ch48" kind="editorial" />
         <requires ref="ch55" kind="editorial" />
-        <section number="56.1" title="MST 的结构分支与内容分支" id="ch56-s01" characters="0" status="待起草" />
-        <section number="56.2" title="融合注意力和对齐损失" id="ch56-s02" characters="0" status="待起草" />
-        <section number="56.3" title="文本、图像和视频的双向控制" id="ch56-s03" characters="0" status="待起草" />
-        <section number="56.4" title="扩散过程中的关系保持" id="ch56-s04" characters="0" status="待起草" />
-        <section number="56.5" title="Fluid MoE 的稀疏激活与通信成本" id="ch56-s05" characters="0" status="待起草" />
-        <section number="56.6" title="同预算消融与生成失败" id="ch56-s06" characters="0" status="待起草" />
+        <section number="56.1" title="MST 的结构分支与内容分支" id="ch56-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="56.2" title="融合注意力和对齐损失" id="ch56-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="56.3" title="文本、图像和视频的双向控制" id="ch56-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="56.4" title="扩散过程中的关系保持" id="ch56-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="56.5" title="Fluid MoE 的稀疏激活与通信成本" id="ch56-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="56.6" title="同预算消融与生成失败" id="ch56-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O010" line="2295" role="主讲" />
         <source ref="O011" line="2601" role="主讲" />
         <source ref="O084" line="30545" role="主讲" />
@@ -775,11 +775,11 @@
         <requires ref="ch23" kind="editorial" />
         <requires ref="ch53" kind="editorial" />
         <requires ref="ch55" kind="editorial" />
-        <section number="57.1" title="传感到执行的现实链条" id="ch57-s01" characters="0" status="待起草" />
-        <section number="57.2" title="VLA 的局部误差和任务误差" id="ch57-s02" characters="0" status="待起草" />
-        <section number="57.3" title="数字小脑与短时预测闭环" id="ch57-s03" characters="0" status="待起草" />
-        <section number="57.4" title="外部草稿、符号工具和 Alpha-HSF" id="ch57-s04" characters="0" status="待起草" />
-        <section number="57.5" title="阶梯、门槛与扰动恢复实验" id="ch57-s05" characters="0" status="待起草" />
+        <section number="57.1" title="传感到执行的现实链条" id="ch57-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="57.2" title="VLA 的局部误差和任务误差" id="ch57-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="57.3" title="数字小脑与短时预测闭环" id="ch57-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="57.4" title="外部草稿、符号工具和 Alpha-HSF" id="ch57-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="57.5" title="阶梯、门槛与扰动恢复实验" id="ch57-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O085" line="30751" role="主讲" />
         <source ref="O096" line="34141" role="补充" />
         <source ref="O100" line="36322" role="补充" />
@@ -788,12 +788,12 @@
         <requires ref="ch27" kind="editorial" />
         <requires ref="ch53" kind="editorial" />
         <requires ref="ch56" kind="editorial" />
-        <section number="58.1" title="动力学运行时与结构编译" id="ch58-s01" characters="0" status="待起草" />
-        <section number="58.2" title="多时间尺度更新和绝热反向传播" id="ch58-s02" characters="0" status="待起草" />
-        <section number="58.3" title="分阶段训练与持续适应" id="ch58-s03" characters="0" status="待起草" />
-        <section number="58.4" title="合成情感和内稳态约束" id="ch58-s04" characters="0" status="待起草" />
-        <section number="58.5" title="DEC 芯片、异构计算与量子实现假说" id="ch58-s05" characters="0" status="待起草" />
-        <section number="58.6" title="固定核心拓扑的 AgentOS 特例" id="ch58-s06" characters="0" status="待起草" />
+        <section number="58.1" title="动力学运行时与结构编译" id="ch58-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="58.2" title="多时间尺度更新和绝热反向传播" id="ch58-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="58.3" title="分阶段训练与持续适应" id="ch58-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="58.4" title="合成情感和内稳态约束" id="ch58-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="58.5" title="DEC 芯片、异构计算与量子实现假说" id="ch58-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="58.6" title="固定核心拓扑的 AgentOS 特例" id="ch58-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O025" line="7100" role="补充" />
         <source ref="O083" line="30397" role="补充" />
         <source ref="O092" line="32232" role="补充" />
@@ -809,11 +809,11 @@
         <requires ref="ch46" kind="editorial" />
         <requires ref="ch47" kind="editorial" />
         <requires ref="ch58" kind="editorial" />
-        <section number="59.1" title="云边协同和个体结构保留" id="ch59-s01" characters="0" status="待起草" />
-        <section number="59.2" title="跨流形通信协议与局部对齐" id="ch59-s02" characters="0" status="待起草" />
-        <section number="59.3" title="群体同步、分工与冲突" id="ch59-s03" characters="0" status="待起草" />
-        <section number="59.4" title="母机、个体经验与代际筛选" id="ch59-s04" characters="0" status="待起草" />
-        <section number="59.5" title="行星级感知与分布式组织的假设边界" id="ch59-s05" characters="0" status="待起草" />
+        <section number="59.1" title="云边协同和个体结构保留" id="ch59-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="59.2" title="跨流形通信协议与局部对齐" id="ch59-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="59.3" title="群体同步、分工与冲突" id="ch59-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="59.4" title="母机、个体经验与代际筛选" id="ch59-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="59.5" title="行星级感知与分布式组织的假设边界" id="ch59-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O101" line="36730" role="主讲" />
         <source ref="O102" line="36835" role="补充" />
         <source ref="O103" line="37059" role="主讲" />
@@ -828,12 +828,12 @@
         <requires ref="ch54" kind="editorial" />
         <requires ref="ch57" kind="editorial" />
         <requires ref="ch59" kind="editorial" />
-        <section number="60.1" title="从河床到试探者的逐项回答" id="ch60-s01" characters="0" status="待起草" />
-        <section number="60.2" title="可证明关系与构成假设" id="ch60-s02" characters="0" status="待起草" />
-        <section number="60.3" title="自我、体验和自由选择的证据边界" id="ch60-s03" characters="0" status="待起草" />
-        <section number="60.4" title="碳硅比较与形态发生假说" id="ch60-s04" characters="0" status="待起草" />
-        <section number="60.5" title="时间反演、预测和因果方向" id="ch60-s05" characters="0" status="待起草" />
-        <section number="60.6" title="哪些结果足以要求重写理论" id="ch60-s06" characters="0" status="待起草" />
+        <section number="60.1" title="从河床到试探者的逐项回答" id="ch60-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="60.2" title="可证明关系与构成假设" id="ch60-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="60.3" title="自我、体验和自由选择的证据边界" id="ch60-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="60.4" title="碳硅比较与形态发生假说" id="ch60-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="60.5" title="时间反演、预测和因果方向" id="ch60-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="60.6" title="哪些结果足以要求重写理论" id="ch60-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
         <source ref="O071" line="24435" role="补充" />
         <source ref="O103" line="37059" role="补充" />
         <source ref="O106" line="37967" role="补充" />
@@ -849,11 +849,11 @@
       <requires ref="ch08" kind="editorial" />
       <requires ref="ch09" kind="editorial" />
       <requires ref="ch11" kind="editorial" />
-      <section number="A.1" title="形质编码及原书术语对照" id="appA-s01" characters="0" status="待起草" />
-      <section number="A.2" title="中英文缩写与重名符号" id="appA-s02" characters="0" status="待起草" />
-      <section number="A.3" title="度量、纤维丛与联络" id="appA-s03" characters="0" status="待起草" />
-      <section number="A.4" title="外微分、Hodge 分解与算子伴随" id="appA-s04" characters="0" status="待起草" />
-      <section number="A.5" title="功率、热、熵与信息的单位" id="appA-s05" characters="0" status="待起草" />
+      <section number="A.1" title="形质编码及原书术语对照" id="appA-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="A.2" title="中英文缩写与重名符号" id="appA-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="A.3" title="度量、纤维丛与联络" id="appA-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="A.4" title="外微分、Hodge 分解与算子伴随" id="appA-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="A.5" title="功率、热、熵与信息的单位" id="appA-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <source ref="O004" line="1215" role="补充" />
       <source ref="O017" line="4575" role="补充" />
       <source ref="O035" line="11762" role="补充" />
@@ -867,11 +867,11 @@
       <requires ref="ch13" kind="editorial" />
       <requires ref="ch15" kind="editorial" />
       <requires ref="ch42" kind="editorial" />
-      <section number="B.1" title="覆盖数上界和无限维反例" id="appB-s01" characters="0" status="待起草" />
-      <section number="B.2" title="半正定判据与退化条件" id="appB-s02" characters="0" status="待起草" />
-      <section number="B.3" title="切锥投影和模式跳变" id="appB-s03" characters="0" status="待起草" />
-      <section number="B.4" title="边界变分与归一化" id="appB-s04" characters="0" status="待起草" />
-      <section number="B.5" title="不可闭合的宏观投影" id="appB-s05" characters="0" status="待起草" />
+      <section number="B.1" title="覆盖数上界和无限维反例" id="appB-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="B.2" title="半正定判据与退化条件" id="appB-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="B.3" title="切锥投影和模式跳变" id="appB-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="B.4" title="边界变分与归一化" id="appB-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="B.5" title="不可闭合的宏观投影" id="appB-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
     </chapter>
     <chapter id="appC" number="C" title="基础算例与复算协议" file="appendices/C.tex" scope="给出初值、参数、采样时间和误差容限，说明解析轨迹与数值轨迹如何比较。" goal="让不同实现以同一组输入重复验证全书基础结果。" sha256="ff87ceeba2894bbd12e2d4261bb63ffb858222e37a2df1cbd0de523a038f5175" characters="0" figures="0" review="待人工审查">
       <requires ref="ch13" kind="editorial" />
@@ -879,39 +879,39 @@
       <requires ref="ch17" kind="editorial" />
       <requires ref="ch27" kind="editorial" />
       <requires ref="ch29" kind="editorial" />
-      <section number="C.1" title="滑块和内能" id="appC-s01" characters="0" status="待起草" />
-      <section number="C.2" title="三节点预算竞争" id="appC-s02" characters="0" status="待起草" />
-      <section number="C.3" title="连续场的边界通量" id="appC-s03" characters="0" status="待起草" />
-      <section number="C.4" title="隐藏变量消元" id="appC-s04" characters="0" status="待起草" />
-      <section number="C.5" title="反馈回放与干预对照" id="appC-s05" characters="0" status="待起草" />
+      <section number="C.1" title="滑块和内能" id="appC-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="C.2" title="三节点预算竞争" id="appC-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="C.3" title="连续场的边界通量" id="appC-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="C.4" title="隐藏变量消元" id="appC-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="C.5" title="反馈回放与干预对照" id="appC-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
     </chapter>
     <chapter id="appD" number="D" title="预测登记与实验记录" file="appendices/D.tex" scope="保存十项 LLM 预测的版本、样本划分与失败记录格式。" goal="避免测试后移动阈值或只保留成功任务。" sha256="5a9e6a36752cccfab56be2fd97c291d127bef80c30d1c0cd153ca5178d20db4f" characters="0" figures="0" review="待人工审查">
       <requires ref="ch48" kind="editorial" />
       <requires ref="ch54" kind="editorial" />
-      <section number="D.1" title="模型、数据和检查点标识" id="appD-s01" characters="0" status="待起草" />
-      <section number="D.2" title="任务图生成与位置配平" id="appD-s02" characters="0" status="待起草" />
-      <section number="D.3" title="干预、随机种子和预算核算" id="appD-s03" characters="0" status="待起草" />
-      <section number="D.4" title="不确定性与多重比较" id="appD-s04" characters="0" status="待起草" />
-      <section number="D.5" title="失败样例和复现报告" id="appD-s05" characters="0" status="待起草" />
+      <section number="D.1" title="模型、数据和检查点标识" id="appD-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="D.2" title="任务图生成与位置配平" id="appD-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="D.3" title="干预、随机种子和预算核算" id="appD-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="D.4" title="不确定性与多重比较" id="appD-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="D.5" title="失败样例和复现报告" id="appD-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
     </chapter>
     <chapter id="appE" number="E" title="工程模型与算法细节" file="appendices/E.tex" scope="收录离散场更新、混合专家和多尺度训练的伪代码位置，区分工程启发式与已证明性质。" goal="提供实现入口与对应的正确性测试。" sha256="f564b97d4d015296f47c306e1b5ae56a0b4353be8e930cab2686c241ef14409f" characters="0" figures="0" review="待人工审查">
       <requires ref="ch55" kind="editorial" />
       <requires ref="ch56" kind="editorial" />
       <requires ref="ch58" kind="editorial" />
-      <section number="E.1" title="图和单纯复形的数据结构" id="appE-s01" characters="0" status="待起草" />
-      <section number="E.2" title="Fluid MoE 路由与专家负载" id="appE-s02" characters="0" status="待起草" />
-      <section number="E.3" title="绝热反向传播与更新时钟" id="appE-s03" characters="0" status="待起草" />
-      <section number="E.4" title="量化、截断及数值稳定性" id="appE-s04" characters="0" status="待起草" />
+      <section number="E.1" title="图和单纯复形的数据结构" id="appE-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="E.2" title="Fluid MoE 路由与专家负载" id="appE-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="E.3" title="绝热反向传播与更新时钟" id="appE-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="E.4" title="量化、截断及数值稳定性" id="appE-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <source ref="O112" line="39663" role="补充" />
       <source ref="O113" line="39791" role="补充" />
     </chapter>
     <chapter id="appF" number="F" title="文献、证据与版本沿革" file="appendices/F.tex" scope="按基础理论、实验事实、模型假说与作者推导分类整理引用，保留关键术语的版本沿革。" goal="让读者可以回到初始假设、原稿与后续修订依据。" sha256="97067e62370f501c02386f5c6e375a5e3f037d80c261ed440e8736acc0ace293" characters="0" figures="0" review="待人工审查">
       <requires ref="ch43" kind="editorial" />
       <requires ref="ch60" kind="editorial" />
-      <section number="F.1" title="动力系统与热力学文献" id="appF-s01" characters="0" status="待起草" />
-      <section number="F.2" title="几何、控制与尺度约化文献" id="appF-s02" characters="0" status="待起草" />
-      <section number="F.3" title="生物、组织和人工智能实验记录" id="appF-s03" characters="0" status="待起草" />
-      <section number="F.4" title="原书命题的版本变化与勘误" id="appF-s04" characters="0" status="待起草" />
+      <section number="F.1" title="动力系统与热力学文献" id="appF-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="F.2" title="几何、控制与尺度约化文献" id="appF-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="F.3" title="生物、组织和人工智能实验记录" id="appF-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+      <section number="F.4" title="原书命题的版本变化与勘误" id="appF-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
       <source ref="O116" line="40201" role="主讲" />
     </chapter>
   </appendices>
