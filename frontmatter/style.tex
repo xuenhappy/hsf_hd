@@ -1,0 +1,27 @@
+\newcommand{\fullpageart}[1]{%
+  \clearpage\thispagestyle{empty}%
+  \noindent\begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{figure/#1.png}};
+  \end{tikzpicture}\clearpage}
+\definecolor{ink}{HTML}{17465D}
+\definecolor{accent}{HTML}{BA522C}
+\tikzset{unit/.style={draw=ink,fill=ink!6,rounded corners=2pt,
+  inner sep=5pt,align=center},link/.style={-{Stealth},thick,ink},
+  point/.style={circle,draw=ink,fill=white,minimum size=7mm}}
+\newenvironment{diagram}[1]{\begin{figure}[htbp]\centering
+  \def\charttitle{#1}\begin{tikzpicture}[font=\small,text=ink]}
+  {\end{tikzpicture}\caption{\charttitle}\end{figure}}
+\setlength{\emergencystretch}{2em}
+
+% 卷只组织阅读层次，不改变篇号、章号。
+\renewcommand{\thepart}{第\zhnumber{\arabic{part}}篇}
+\newcommand{\volume}[1]{%
+  \clearpage\thispagestyle{empty}\phantomsection
+  \addcontentsline{toc}{part}{#1}%
+  \vspace*{\fill}\begin{center}
+    {\color{ink}\Huge\bfseries #1\par}\medskip
+    \textcolor{accent}{\rule{4cm}{1pt}}
+  \end{center}\vspace*{\fill}\clearpage}
+\newcommand{\opening}[1]{%
+  \chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}

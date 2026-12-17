@@ -18,3 +18,9 @@
 *.run.xml    
 *.bak
 .vscode/settings.json
+
+!dependencies.xml
+/build/
+!/hsf_hd.tex.bak
+
+__pycache__/
