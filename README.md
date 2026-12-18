@@ -29,11 +29,13 @@ XuEn’s Chinese book *A Generative Dynamics Framework for Intelligence* develop
 
 [Chapter 11](chp/11.tex) derives the port power balance from mechanical and electrical measurements. [Chapter 12](chp/12.tex) couples activity to structure and uses independent perturbations to distinguish interconnection, shared storage, cross-dissipation and common inputs.
 
+[Chapter 13](chp/13.tex) tracks frictional heating in a slider and separates heat, entropy production and information gain. [Chapter 14](chp/14.tex) derives boundary power and compares diffusion with wave propagation. [Chapter 15](chp/15.tex) bounds active time and tests whether apparent transitions arise from changes in stability, noise or a readout threshold.
+
 ## The three volumes
 
 The plan spans ten parts, 60 chapters and 327 main sections, plus 28 sections in six appendices. Volume I builds a model of open systems from measurable constraints. Volume II examines memory, structural change, observation and control, then tests the additional assumptions needed for four geometric equations. Volume III compares biological, collective and artificial systems. Its [ten predictions for language models](OUTLINE.md#experiments) are proposed tests with explicit failure criteria.
 
-The [full book draft](output/pdf/hsf_hd.pdf) includes the opening essays and 63 sections across Chapters 1–12. Chapters 13–60 and appendices A–F contain headings for planned material. The [editorial handoff](golas.md) indexes the project’s reference materials.
+The [full book draft](output/pdf/hsf_hd.pdf) includes the opening essays and all 80 sections of Volume I (Chapters 1–15). Editorial review is pending. Chapters 16–60 and appendices A–F contain headings for planned material. The [editorial handoff](golas.md) indexes the project’s reference materials.
 
 ## Editing and builds
 

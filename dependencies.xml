@@ -152,39 +152,39 @@
         <source ref="O005" line="1391" role="主讲" />
         <source ref="O033" line="11271" role="主讲" />
       </chapter>
-      <chapter id="ch13" number="13" title="能量、熵与非平衡维持" file="chp/13.tex" scope="从摩擦滑块引出机械能损失与内能增加，构造 GENERIC 的泊松算子和耗散算子，再引入热浴与物质通量。" goal="在同一例题上核对能量守恒、熵产生和开放边界，明确 Port-GENERIC 的适用前提。" sha256="b0de413d786e44cd2e15be6a051103c060f60485d19d12e34c4d7f21f6816e22" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch13" number="13" title="能量、熵与非平衡维持" file="chp/13.tex" scope="从摩擦滑块引出机械能损失与内能增加，构造 GENERIC 的泊松算子和耗散算子，再引入热浴与物质通量。" goal="在同一例题上核对能量守恒、熵产生和开放边界，明确 Port-GENERIC 的适用前提。" sha256="0dd4d328c6bb1f98a744e447fafd43f276eb98c3847fce06e5b2858989015ba4" characters="21095" figures="1" review="待人工审查">
         <requires ref="ch11" kind="editorial" />
-        <section number="13.1" title="机械子系统与扩大的热边界" id="ch13-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="13.2" title="能量、热熵与信息熵" id="ch13-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="13.3" title="泊松结构、Jacobi 恒等式和退化条件" id="ch13-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="13.4" title="滑块热模型的显式构造" id="ch13-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="13.5" title="开放热力学中的熵流" id="ch13-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="13.6" title="认知热机效率的量纲审计" id="ch13-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="13.1" title="机械子系统与扩大的热边界" id="ch13-s01" minParagraph="327" paragraphs="10" characters="3508" status="字数达标" />
+        <section number="13.2" title="能量、热熵与信息熵" id="ch13-s02" minParagraph="328" paragraphs="10" characters="3517" status="字数达标" />
+        <section number="13.3" title="泊松结构、Jacobi 恒等式和退化条件" id="ch13-s03" minParagraph="305" paragraphs="10" characters="3520" status="字数达标" />
+        <section number="13.4" title="滑块热模型的显式构造" id="ch13-s04" minParagraph="304" paragraphs="10" characters="3522" status="字数达标" />
+        <section number="13.5" title="开放热力学中的熵流" id="ch13-s05" minParagraph="301" paragraphs="10" characters="3516" status="字数达标" />
+        <section number="13.6" title="认知热机效率的量纲审计" id="ch13-s06" minParagraph="325" paragraphs="10" characters="3512" status="字数达标" />
         <source ref="O037" line="12314" role="主讲" />
         <source ref="O053" line="18315" role="主讲" />
         <source ref="O090" line="31982" role="主讲" />
       </chapter>
-      <chapter id="ch14" number="14" title="分布参数系统与边界做功" file="chp/14.tex" scope="从活动梯度能、局部势和介质变形代价出发变分，保留边界项。考察局部刚度的变化怎样改变传播，又怎样被活动梯度重塑。" goal="导出一对可计算的场方程，给出区分幅值驱动与梯度驱动的实验。" sha256="5f7124570169d48b4588562c97d6928ea06cab2eb8190b94c85268a280bc5496" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch14" number="14" title="分布参数系统与边界做功" file="chp/14.tex" scope="从活动梯度能、局部势和介质变形代价出发变分，保留边界项。考察局部刚度的变化怎样改变传播，又怎样被活动梯度重塑。" goal="导出一对可计算的场方程，给出区分幅值驱动与梯度驱动的实验。" sha256="8b9d6c7a812652ba0fb17fcefc60ea235b0ad236485a83f8cb3bf215e02bdc1e" characters="21083" figures="1" review="待人工审查">
         <requires ref="ch08" kind="editorial" />
         <requires ref="ch12" kind="editorial" />
-        <section number="14.1" title="有界区域中的最小耦合泛函" id="ch14-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="14.2" title="分部积分与自然边界条件" id="ch14-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="14.3" title="介质对活动传播的调节" id="ch14-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="14.4" title="活动对结构的反作用" id="ch14-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="14.5" title="边界功率和体积源" id="ch14-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="14.6" title="加入共轭动量后的波动模型" id="ch14-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="14.1" title="有界区域中的最小耦合泛函" id="ch14-s01" minParagraph="309" paragraphs="10" characters="3517" status="字数达标" />
+        <section number="14.2" title="分部积分与自然边界条件" id="ch14-s02" minParagraph="313" paragraphs="10" characters="3503" status="字数达标" />
+        <section number="14.3" title="介质对活动传播的调节" id="ch14-s03" minParagraph="308" paragraphs="10" characters="3509" status="字数达标" />
+        <section number="14.4" title="活动对结构的反作用" id="ch14-s04" minParagraph="322" paragraphs="10" characters="3512" status="字数达标" />
+        <section number="14.5" title="边界功率和体积源" id="ch14-s05" minParagraph="318" paragraphs="10" characters="3516" status="字数达标" />
+        <section number="14.6" title="加入共轭动量后的波动模型" id="ch14-s06" minParagraph="306" paragraphs="10" characters="3526" status="字数达标" />
         <source ref="O005" line="1391" role="补充" />
         <source ref="O021" line="5716" role="主讲" />
       </chapter>
-      <chapter id="ch15" number="15" title="稳定性、持续活性与相变" file="chp/15.tex" scope="比较零输入、恒定补给和周期驱动下的恢复、振荡与失稳。用能量上界限制活动时长，再用局部线性化和非线性分析识别相态。" goal="限定能从收支关系推出的结论，给出临界变化、连续退化和读出阈值的区别。" sha256="c81006c3426c60e41a564fa95d037bd0bbc055a63048dfda28b9bff668fec855" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch15" number="15" title="稳定性、持续活性与相变" file="chp/15.tex" scope="比较零输入、恒定补给和周期驱动下的恢复、振荡与失稳。用能量上界限制活动时长，再用局部线性化和非线性分析识别相态。" goal="限定能从收支关系推出的结论，给出临界变化、连续退化和读出阈值的区别。" sha256="ace93d0f1b5c2cd40b22a0276df493293460c50a6ebbd4b2babf271a9d72829b" characters="17566" figures="1" review="待人工审查">
         <requires ref="ch10" kind="editorial" />
         <requires ref="ch11" kind="editorial" />
         <requires ref="ch13" kind="editorial" />
-        <section number="15.1" title="有限储能下的活动时长上界" id="ch15-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="15.2" title="局部稳定与全局非平衡" id="ch15-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="15.3" title="零耗散子空间和持续振荡" id="ch15-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="15.4" title="分岔、滞回与临界减速" id="ch15-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="15.5" title="噪声、有限尺寸和伪相变" id="ch15-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="15.1" title="有限储能下的活动时长上界" id="ch15-s01" minParagraph="318" paragraphs="10" characters="3518" status="字数达标" />
+        <section number="15.2" title="局部稳定与全局非平衡" id="ch15-s02" minParagraph="304" paragraphs="10" characters="3516" status="字数达标" />
+        <section number="15.3" title="零耗散子空间和持续振荡" id="ch15-s03" minParagraph="309" paragraphs="10" characters="3502" status="字数达标" />
+        <section number="15.4" title="分岔、滞回与临界减速" id="ch15-s04" minParagraph="317" paragraphs="10" characters="3516" status="字数达标" />
+        <section number="15.5" title="噪声、有限尺寸和伪相变" id="ch15-s05" minParagraph="303" paragraphs="10" characters="3514" status="字数达标" />
         <source ref="O029" line="8922" role="主讲" />
         <source ref="O036" line="12124" role="主讲" />
         <source ref="O037" line="12314" role="补充" />
