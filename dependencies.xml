@@ -71,26 +71,26 @@
         <section number="6.5" title="结构生成规则进入更慢的状态空间" id="ch06-s05" minParagraph="300" paragraphs="13" characters="4186" status="字数达标" />
         <source ref="O023" line="5976" role="主讲" />
       </chapter>
-      <chapter id="ch07" number="7" title="从关系图到高阶组织" file="chp/07.tex" scope="从有向边到高阶关系，比较一个三元协作与三条两两连接。对相同活动数据构造两种拓扑，寻找能使两者行为不同的实验。" goal="给出图、超图与单纯复形的选择条件，区分连接强度、邻接关系和拓扑类型。" sha256="4bb9720271d8ee223b2542331a6292edd4c54db9cdf313756eb554b979bf3590" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch07" number="7" title="从关系图到高阶组织" file="chp/07.tex" scope="从有向边到高阶关系，比较一个三元协作与三条两两连接。对相同活动数据构造两种拓扑，寻找能使两者行为不同的实验。" goal="给出图、超图与单纯复形的选择条件，区分连接强度、邻接关系和拓扑类型。" sha256="3968f89bb2586e05a87e68d2a523ce519ffc7e5158c7caf7bdb364f15a7d754e" characters="18159" figures="1" review="待人工审查">
         <requires ref="ch05" kind="editorial" />
         <requires ref="ch06" kind="editorial" />
-        <section number="7.1" title="世界图与逻辑可达性" id="ch07-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="7.2" title="超边、单纯形与面闭包" id="ch07-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="7.3" title="高阶协同和成对耦合的对照" id="ch07-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="7.4" title="连通分支、环与空洞" id="ch07-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="7.5" title="带预算的候选连接集合" id="ch07-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="7.1" title="世界图与逻辑可达性" id="ch07-s01" minParagraph="300" paragraphs="11" characters="3563" status="字数达标" />
+        <section number="7.2" title="超边、单纯形与面闭包" id="ch07-s02" minParagraph="308" paragraphs="11" characters="3614" status="字数达标" />
+        <section number="7.3" title="高阶协同和成对耦合的对照" id="ch07-s03" minParagraph="302" paragraphs="11" characters="3560" status="字数达标" />
+        <section number="7.4" title="连通分支、环与空洞" id="ch07-s04" minParagraph="311" paragraphs="11" characters="3598" status="字数达标" />
+        <section number="7.5" title="带预算的候选连接集合" id="ch07-s05" minParagraph="312" paragraphs="11" characters="3824" status="字数达标" />
         <source ref="O002" line="629" role="补充" />
         <source ref="O016" line="4261" role="主讲" />
       </chapter>
-      <chapter id="ch08" number="8" title="局部内容的几何组织" file="chp/08.tex" scope="保留原书离散纤维丛、世界图和体验图。以多种参考系描述相同事件，分析联络、路径搬运与不可逆跨主体投影的差别。" goal="说明经典纤维丛何时足够，何时需改用异构局部空间与共同接口。" sha256="e1e2bd94accc2cf246ee2aa37fde1948fb918ecc1fc656a8970f7c3dbdbef089" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch08" number="8" title="局部内容的几何组织" file="chp/08.tex" scope="保留原书离散纤维丛、世界图和体验图。以多种参考系描述相同事件，分析联络、路径搬运与不可逆跨主体投影的差别。" goal="说明经典纤维丛何时足够，何时需改用异构局部空间与共同接口。" sha256="a3c22eb25312c9affd20fd3e1bda7cb90a2352841efd236725321a8ff0cc5022" characters="21280" figures="1" review="待人工审查">
         <requires ref="ch06" kind="editorial" />
         <requires ref="ch07" kind="editorial" />
-        <section number="8.1" title="底空间、典型纤维与总空间" id="ch08-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="8.2" title="截面和整体活动场" id="ch08-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="8.3" title="联络、平行移动与路径依赖" id="ch08-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="8.4" title="曲率、和乐与参考系检验" id="ch08-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="8.5" title="异构节点、胞腔层与限制映射" id="ch08-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="8.6" title="局部纤维和整体状态空间族的嵌套" id="ch08-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="8.1" title="底空间、典型纤维与总空间" id="ch08-s01" minParagraph="301" paragraphs="11" characters="3617" status="字数达标" />
+        <section number="8.2" title="截面和整体活动场" id="ch08-s02" minParagraph="302" paragraphs="11" characters="3512" status="字数达标" />
+        <section number="8.3" title="联络、平行移动与路径依赖" id="ch08-s03" minParagraph="308" paragraphs="11" characters="3543" status="字数达标" />
+        <section number="8.4" title="曲率、和乐与参考系检验" id="ch08-s04" minParagraph="300" paragraphs="11" characters="3538" status="字数达标" />
+        <section number="8.5" title="异构节点、胞腔层与限制映射" id="ch08-s05" minParagraph="309" paragraphs="11" characters="3515" status="字数达标" />
+        <section number="8.6" title="局部纤维和整体状态空间族的嵌套" id="ch08-s06" minParagraph="300" paragraphs="11" characters="3555" status="字数达标" />
         <source ref="O003" line="907" role="补充" />
         <source ref="O004" line="1215" role="主讲" />
         <source ref="O015" line="3913" role="补充" />
@@ -98,29 +98,29 @@
         <source ref="O020" line="5322" role="主讲" />
         <source ref="O042" line="14839" role="主讲" />
       </chapter>
-      <chapter id="ch09" number="9" title="度量从何而来" file="chp/09.tex" scope="以概率分布可分辨性引出 Fisher 信息度量，对比图路径代价与嵌入距离。把原书的一维伯努利流形改写为可复核的解析例题。" goal="给出距离和曲率的测量协议，区分坐标表现与不变量。" sha256="1ae6b794c98a2042aa92ffe6556fc913a0bfc2ecfb73bd99eba69561907ee0d6" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch09" number="9" title="度量从何而来" file="chp/09.tex" scope="以概率分布可分辨性引出 Fisher 信息度量，对比图路径代价与嵌入距离。把原书的一维伯努利流形改写为可复核的解析例题。" goal="给出距离和曲率的测量协议，区分坐标表现与不变量。" sha256="d092e292e797c46ba2d06ad2e9dcea7571d64d0f8d50a8ef0af29ce28eb34b3b" characters="17637" figures="1" review="待人工审查">
         <requires ref="ch04" kind="editorial" />
         <requires ref="ch08" kind="editorial" />
-        <section number="9.1" title="对称测度与距离公理" id="ch09-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="9.2" title="统计流形和 Fisher 度量" id="ch09-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="9.3" title="伯努利模型的弧长与端点" id="ch09-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="9.4" title="矩阵流形与对偶坐标" id="ch09-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="9.5" title="内在距离、外在嵌入及领域差异" id="ch09-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="9.1" title="对称测度与距离公理" id="ch09-s01" minParagraph="300" paragraphs="11" characters="3551" status="字数达标" />
+        <section number="9.2" title="统计流形和 Fisher 度量" id="ch09-s02" minParagraph="303" paragraphs="11" characters="3523" status="字数达标" />
+        <section number="9.3" title="伯努利模型的弧长与端点" id="ch09-s03" minParagraph="300" paragraphs="11" characters="3520" status="字数达标" />
+        <section number="9.4" title="矩阵流形与对偶坐标" id="ch09-s04" minParagraph="303" paragraphs="11" characters="3527" status="字数达标" />
+        <section number="9.5" title="内在距离、外在嵌入及领域差异" id="ch09-s05" minParagraph="307" paragraphs="10" characters="3516" status="字数达标" />
         <source ref="O008" line="1884" role="主讲" />
         <source ref="O017" line="4575" role="主讲" />
         <source ref="O018" line="4861" role="主讲" />
         <source ref="O034" line="11564" role="主讲" />
         <source ref="O051" line="17569" role="主讲" />
       </chapter>
-      <chapter id="ch10" number="10" title="跨载体认知唯象动力学的观测接口" file="chp/10.tex" scope="将原附录 CPD 前移，以状态场、观测算子、约束、历史与相态为比较起点。选取语言、视觉和群体事件，讨论一个宏观结果如何对应多种内部实现。" goal="建立全书共用的变量对照表和辨识流程，限定跨介质同构的判据。" sha256="2b4c7dea338f0fb5bb590692676c0c45a07520b1d77fa1912634e5dda9d6f642" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch10" number="10" title="跨载体认知唯象动力学的观测接口" file="chp/10.tex" scope="将原附录 CPD 前移，以状态场、观测算子、约束、历史与相态为比较起点。选取语言、视觉和群体事件，讨论一个宏观结果如何对应多种内部实现。" goal="建立全书共用的变量对照表和辨识流程，限定跨介质同构的判据。" sha256="ec967150e9c3fd10b7cbb89a94b04573e7f0a7d8af2c3a9a7a6eecfdbb94d92f" characters="18423" figures="1" review="待人工审查">
         <requires ref="ch02" kind="editorial" />
         <requires ref="ch05" kind="editorial" />
         <requires ref="ch09" kind="editorial" />
-        <section number="10.1" title="CPD 观测变量与动力学坐标" id="ch10-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="10.2" title="状态、约束与历史的观测代理" id="ch10-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="10.3" title="相态的序参量候选" id="ch10-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="10.4" title="语言、视觉和群体的同一探测协议" id="ch10-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="10.5" title="等价类、不可辨识性与全息同构假说" id="ch10-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="10.1" title="CPD 观测变量与动力学坐标" id="ch10-s01" minParagraph="312" paragraphs="11" characters="3722" status="字数达标" />
+        <section number="10.2" title="状态、约束与历史的观测代理" id="ch10-s02" minParagraph="305" paragraphs="11" characters="3585" status="字数达标" />
+        <section number="10.3" title="相态的序参量候选" id="ch10-s03" minParagraph="302" paragraphs="11" characters="3524" status="字数达标" />
+        <section number="10.4" title="语言、视觉和群体的同一探测协议" id="ch10-s04" minParagraph="307" paragraphs="11" characters="3811" status="字数达标" />
+        <section number="10.5" title="等价类、不可辨识性与全息同构假说" id="ch10-s05" minParagraph="306" paragraphs="11" characters="3781" status="字数达标" />
         <source ref="O007" line="1704" role="补充" />
         <source ref="O008" line="1884" role="补充" />
         <source ref="O009" line="2114" role="主讲" />
@@ -130,25 +130,25 @@
       </chapter>
     </part>
     <part id="part3" title="开放复杂系统的统一动力学" question="活动、耗散和边界输入如何共同决定演化？" scope="从具有可测功率端口的物理对象出发，推导活动和结构共同演化的方程。先在离散系统中核算能量，再引入热、熵和连续场的边界项。" goal="把端口哈密顿系统确立为有适用条件的共同动力学表达，给出物理能量与有效势两种解释的界限，并说明 GENERIC 扩展需要哪些额外变量。" transition="建立连续区间的主方程与收支定律。第四篇将加入可塑性、活动历史和跨模式跳变。">
-      <chapter id="ch11" number="11" title="功率、互连与耗散" file="chp/11.tex" scope="从力与速度、电压与电流两对共轭变量出发，定义储能、反对称互连、半正定耗散和端口映射，推导显含时间的功率平衡。" goal="使读者能独立核查主方程每一项的符号、量纲和能量来源。" sha256="61d800e50bc4a9c155b262ae20fa99f5bd72c37b117d34e41bc10a2237ba7c2d" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch11" number="11" title="功率、互连与耗散" file="chp/11.tex" scope="从力与速度、电压与电流两对共轭变量出发，定义储能、反对称互连、半正定耗散和端口映射，推导显含时间的功率平衡。" goal="使读者能独立核查主方程每一项的符号、量纲和能量来源。" sha256="f4bb1c808d3a177610e6f721c2aa26adab32dc92657df347f5487e2de7af5ddf" characters="21138" figures="1" review="待人工审查">
         <requires ref="ch03" kind="editorial" />
         <requires ref="ch06" kind="editorial" />
-        <section number="11.1" title="储能与共轭变量" id="ch11-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="11.2" title="内部交换为什么不改变总储能" id="ch11-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="11.3" title="不可逆项与耗散率" id="ch11-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="11.4" title="输入、共轭输出和功率方向" id="ch11-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="11.5" title="主方程与显式时间项" id="ch11-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="11.6" title="物理功率和有效损失率的分界" id="ch11-s06" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="11.1" title="储能与共轭变量" id="ch11-s01" minParagraph="302" paragraphs="11" characters="3522" status="字数达标" />
+        <section number="11.2" title="内部交换为什么不改变总储能" id="ch11-s02" minParagraph="301" paragraphs="11" characters="3525" status="字数达标" />
+        <section number="11.3" title="不可逆项与耗散率" id="ch11-s03" minParagraph="300" paragraphs="11" characters="3509" status="字数达标" />
+        <section number="11.4" title="输入、共轭输出和功率方向" id="ch11-s04" minParagraph="304" paragraphs="11" characters="3526" status="字数达标" />
+        <section number="11.5" title="主方程与显式时间项" id="ch11-s05" minParagraph="301" paragraphs="11" characters="3528" status="字数达标" />
+        <section number="11.6" title="物理功率和有效损失率的分界" id="ch11-s06" minParagraph="300" paragraphs="11" characters="3528" status="字数达标" />
         <source ref="O014" line="3426" role="补充" />
       </chapter>
-      <chapter id="ch12" number="12" title="形质互变的统一方程" file="chp/12.tex" scope="将活动与连续结构同时放入扩展状态，通过交叉互连和非分离储能两条路径推导双向作用。讨论外部共同驱动造成的伪耦合。" goal="得到可用于离散网络与场模型的分块方程，明确交叉响应对实验的约束。" sha256="dfba351c00600c8de4a7fc26ffa0e66f279024c36af3a93fe2ff79448c1dff85" characters="0" figures="0" review="待人工审查">
+      <chapter id="ch12" number="12" title="形质互变的统一方程" file="chp/12.tex" scope="将活动与连续结构同时放入扩展状态，通过交叉互连和非分离储能两条路径推导双向作用。讨论外部共同驱动造成的伪耦合。" goal="得到可用于离散网络与场模型的分块方程，明确交叉响应对实验的约束。" sha256="72daf61dc95af33b393029fdd7b7ab486c2ff07df3a60b641136a5d71aac0ab6" characters="17624" figures="1" review="待人工审查">
         <requires ref="ch05" kind="editorial" />
         <requires ref="ch11" kind="editorial" />
-        <section number="12.1" title="活动和结构的共轭量" id="ch12-s01" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="12.2" title="反对称分块与交叉功率抵消" id="ch12-s02" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="12.3" title="混合偏导产生的双向反馈" id="ch12-s03" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="12.4" title="交叉耗散的整体半正定条件" id="ch12-s04" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
-        <section number="12.5" title="独立扰动与共同驱动的辨别" id="ch12-s05" minParagraph="0" paragraphs="0" characters="0" status="待起草" />
+        <section number="12.1" title="活动和结构的共轭量" id="ch12-s01" minParagraph="303" paragraphs="11" characters="3513" status="字数达标" />
+        <section number="12.2" title="反对称分块与交叉功率抵消" id="ch12-s02" minParagraph="304" paragraphs="11" characters="3545" status="字数达标" />
+        <section number="12.3" title="混合偏导产生的双向反馈" id="ch12-s03" minParagraph="300" paragraphs="11" characters="3510" status="字数达标" />
+        <section number="12.4" title="交叉耗散的整体半正定条件" id="ch12-s04" minParagraph="305" paragraphs="11" characters="3512" status="字数达标" />
+        <section number="12.5" title="独立扰动与共同驱动的辨别" id="ch12-s05" minParagraph="301" paragraphs="11" characters="3544" status="字数达标" />
         <source ref="O005" line="1391" role="主讲" />
         <source ref="O033" line="11271" role="主讲" />
       </chapter>

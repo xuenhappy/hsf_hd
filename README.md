@@ -21,11 +21,19 @@ XuEn’s Chinese book *A Generative Dynamics Framework for Intelligence* develop
 
 [Chapter 6](chp/06.tex) constructs a disjoint union of state spaces indexed by structure. It examines changes of basis, transfer of state across modes, and the evolution of update rules.
 
+[Chapter 7](chp/07.tex) tests whether a joint response requires a higher-order relation. [Chapter 8](chp/08.tex) develops sections, parallel transport and shared observations across heterogeneous nodes.
+
+[Chapter 9](chp/09.tex) derives Fisher metrics for Bernoulli trials and Gaussian covariance matrices. [Chapter 10](chp/10.tex) compares language, vision and group decisions under a common protocol and asks which internal distinctions survive observation.
+
+## Part III · Unified dynamics of open complex systems
+
+[Chapter 11](chp/11.tex) derives the port power balance from mechanical and electrical measurements. [Chapter 12](chp/12.tex) couples activity to structure and uses independent perturbations to distinguish interconnection, shared storage, cross-dissipation and common inputs.
+
 ## The three volumes
 
 The plan spans ten parts, 60 chapters and 327 main sections, plus 28 sections in six appendices. Volume I builds a model of open systems from measurable constraints. Volume II examines memory, structural change, observation and control, then tests the additional assumptions needed for four geometric equations. Volume III compares biological, collective and artificial systems. Its [ten predictions for language models](OUTLINE.md#experiments) are proposed tests with explicit failure criteria.
 
-The [full book draft](output/pdf/hsf_hd.pdf) includes the opening essays and 31 sections across Chapters 1–6. Chapters 7–60 and appendices A–F contain headings for planned material. The [editorial handoff](golas.md) indexes the project’s reference materials.
+The [full book draft](output/pdf/hsf_hd.pdf) includes the opening essays and 63 sections across Chapters 1–12. Chapters 13–60 and appendices A–F contain headings for planned material. The [editorial handoff](golas.md) indexes the project’s reference materials.
 
 ## Editing and builds
 
