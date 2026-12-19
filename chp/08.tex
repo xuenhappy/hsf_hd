@@ -1,7 +1,7 @@
 \chapter{局部内容的几何组织}
 \label{ch08}
-% 内容　保留原书离散纤维丛、世界图和体验图。以多种参考系描述相同事件，分析联络、路径搬运与不可逆跨主体投影的差别。
-% 目标　说明经典纤维丛何时足够，何时需改用异构局部空间与共同接口。
+
+\textbf{章首语。}两处测量端能否合成一份可信的判断，除了取决于消息是否齐备，还取决于一处所说的方向在另一处指向哪里。上章通过总线上的门槛判断说明，编码相同的数可以代表不同的物理量。现在试把发送端从两个增至一圈，相邻两地都能彼此换算，沿一圈回到起点以后却可能得到另一个方向。要判断这个现象是否反映了真实的路径效应，需要把局部坐标的选择、重叠位置上的换算以及不同位置之间的实际搬运区分开来。本章先从一个不能恢复方向的速度读数出发，查明哪些局部空间可以用同一个典型纤维描述，随后考察局部读数何时给出截面，指定联络以后又如何通过闭路试验测出搬运的差别。对只能交换共同报告的异构节点，保留双方能够核对的限制映射，可以在不强求恢复原始记录的情况下研究相容性。最后把这些位置上的组织放回按结构索引的状态空间族，检验拆分或合并以后哪些比较还能延续。即使比较对象已经配齐，给它们的差异赋予一个数值仍需决定用什么操作测量，这一问题将在下一章展开。
 
 \section{底空间、典型纤维与总空间}
 \label{ch08-s01}
@@ -50,7 +50,47 @@
 \section{截面和整体活动场}
 \label{ch08-s02}
 
-给定投影 $\pi:E\to M$，在区域 $U\subseteq M$ 上为每个位置选择一个局部值，要求所选的值确实归属于该位置。把这种选择写成映射 $\sigma:U\to E$，条件恰为 $\pi\circ\sigma=\operatorname{id}_U$。在连续模型中要求映射连续，称为 $U$ 上的连续截面。取 $U=M$ 就得到整体截面，所有这样的截面组成的空间记为 $\Gamma(E)$。若运动方程要求空间导数，还须限定可微阶数或给出导数的弱意义。对有限离散位置，不加额外限制时每个逐点选择都连续，因而有 $\Gamma(E)\cong\prod_{i\in V} F_i$。一个截面在位置 $i$ 的取值常直接写作 $x_i$，位置标记由下标保留。这个乘积表示使同时读出多个位置成为一个定义良好的操作。例如在两个站各取一个平面速度，两次读出的组合是乘积空间的一个点。若取第一站速度和同一站的另一次速度作为这两个分量，即使数组维数相同，投影到位置时第二个标记仍然错误。要把不同时刻取得的量放在一起，还需给出采样时刻及其换算规则。例如扫描式仪器依次经过两个位置时，采样间隔须作为时间误差的来源保留。
+给定投影 $\pi:E\to M$，在区域 $U\subseteq M$ 上为每个位置选择一个局部值，要求所选的值确实归属于该位置。把这种选择写成映射 $\sigma:U\to E$，条件恰为 $\pi\circ\sigma=\operatorname{id}_U$。在连续模型中要求映射连续，称为 $U$ 上的连续截面。取 $U=M$ 就得到整体截面，所有这样的截面组成的空间记为 $\Gamma(E)$。若运动方程要求空间导数，还须限定可微阶数或给出导数的弱意义。对有限离散位置，不加额外限制时每个逐点选择都连续，因而有 $\Gamma(E)\cong\prod_{i\in V} F_i$。一个截面在位置 $i$ 的取值常直接写作 $x_i$，位置标记由下标保留。这个乘积表示使同时读出多个位置成为一个定义良好的操作。例如在两个站各取一个平面速度，两次读出的组合是乘积空间的一个点。若取第一站速度和同一站的另一次速度作为这两个分量，即使数组维数相同，投影到位置时第二个标记仍然错误。要把不同时刻取得的量放在一起，还需给出采样时刻及其换算规则。例如扫描式仪器依次经过两个位置时，采样间隔须作为时间误差的来源保留。图~\ref{fig:legacy-msc} 把每个格点上可取的标量画在一条竖直纤维上。选中任意一个橙点，沿它所在的纤维向下投影，都应回到为它指定的底点。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x={(1.88cm,-.22cm)},y={(.73cm,.76cm)},z={(0cm,.94cm)}]
+\def\heightat(#1,#2){2.08+.66*cos(58*(#1)+36*(#2))+.19*(#2)}
+\filldraw[fill=pale,draw=quiet] (0,0,0)--(4,0,0)--(4,3,0)--(0,3,0)--cycle;
+\foreach \i in {0,...,4}{\draw[ink!62] (\i,0,0)--(\i,3,0);}
+\foreach \j in {0,...,3}{\draw[ink!62] (0,\j,0)--(4,\j,0);}
+\foreach \j in {3,2,1,0}{\foreach \i in {0,...,4}{
+\draw[quiet!75,densely dashed] (\i,\j,0)--(\i,\j,3.65);
+\fill[ink] (\i,\j,0) circle (1.95pt);}}
+\foreach \j in {2,1,0}{\foreach \i in {0,...,3}{
+\pgfmathtruncatemacro{\tone}{27+8*\j+7*\i}
+\filldraw[fill=aqua!\tone,fill opacity=.63,draw=ink!66,thin]
+(\i,\j,{\heightat(\i,\j)})--
+({\i+1},\j,{\heightat(\i+1,\j)})--
+({\i+1},{\j+1},{\heightat(\i+1,\j+1)})--
+(\i,{\j+1},{\heightat(\i,\j+1)})--cycle;}}
+\draw[ink,very thick] (0,0,-.15)--(0,0,3.76);
+\draw[accent,line width=1.3pt,-{Stealth[length=2.7mm]}] (0,0,{\heightat(0,0)})--(0,0,.08);
+\foreach \j in {3,2,1,0}{\foreach \i in {0,...,4}{
+\filldraw[fill=accent,draw=white,thin] (\i,\j,{\heightat(\i,\j)}) circle (2.55pt);}}
+\filldraw[fill=accent,draw=white,thick] (0,0,{\heightat(0,0)}) circle (3.6pt);
+\fill[ink] (0,0,0) circle(2.6pt);
+\coordinate (Base) at (0,0,0);
+\coordinate (Chosen) at (0,0,{\heightat(0,0)});
+\coordinate (Fibre) at (0,0,3.76);
+\coordinate (Surface) at (4,3,{\heightat(4,3)});
+\end{scope}
+\draw[quiet] (Base)--++(-.95,0) node[left]{底点 $p$};
+\draw[accent] (Chosen)--++(-.95,0) node[left,text=accent]{取值 $\sigma(p)$};
+\draw[ink] (Fibre)--++(0,.32)--++(-.95,0) node[left]{纤维 $F_p$};
+\draw[quiet] (Surface)--++(.18,.59)--++(.12,0) node[right]{截面 $\sigma$};
+\node[text=accent] at (-.36,1.33){$\pi$};
+\node at (3.25,-.94){底空间 $M$};
+\end{tikzpicture}
+\caption{标量纤维在有限格点上的截面。每条竖线只画出纤维的一段，橙点是各处选定的值。上层网格仅为连接样点的示意，格点之间的连续变化还须另定。}
+\label{fig:legacy-msc}
+\end{figure}
 
 在有重叠的局部坐标中，写 $\phi_\alpha(\sigma(p))=(p,x_\alpha(p))$。同一截面的坐标函数在重叠区域必须满足 $x_\beta(p)=g_{\beta\alpha}(p)x_\alpha(p)$。反过来，若给出覆盖底空间的开集族，并在各片上给出满足这些等式的连续函数，则对每个位置任选一个包含它的开集，令 $\sigma(p)=\phi_\alpha^{-1}(p,x_\alpha(p))$。在重叠处换用另一开集，按等式与坐标变换的定义得到同一个元素，故映射单值。对总空间中的任意开集，它在每一片中的原像都开，将这些原像取并便是整体原像，因此映射连续。每个位置的值已经由局部函数给定，故满足要求的整体截面唯一。这个拼合命题给出一个判断多份资料能否视为同一活动场的精确条件。条件成立时，改变覆盖片的排列顺序不影响拼合结果。若某点属于三片且三份测量含独立误差，实际读数通常不能严格满足相容等式。这时还没有一个截面恰好产生全部读数，需要在明确的误差假设下选出与之相容的估计，并报告为恢复相容性调整了多少。
 
@@ -233,7 +273,39 @@
 \[
  x_1=y_1,\qquad x_1\cos\theta+x_2\sin\theta=y_2 .
 \]
-当 $\sin\theta\ne0$ 时，第二个分量由 $(y_2-y_1\cos\theta)/\sin\theta$ 唯一给出。若两份读数的误差均不超过 $\epsilon$，第二分量的误差上界为 $\epsilon(1+|\cos\theta|)/|\sin\theta|$。两轴接近平行时，形式上的唯一解可能极不稳定。取 $\theta=0$，若两个读数相同，则第二分量完全自由，若不同则不存在相容解。若把仪器也视为可以自由调整的顶点，所有 $x$ 都可以通过选择相应的两个读数成为整体截面的一部分，因此无论角度怎样变化，整体截面空间在这个例子中始终有两个自由度。可见固定哪些顶点会直接改变待求的问题。把无边界条件时的核维数当作固定数据之后仍未辨识的自由度，在这里会得到错误结果。把两轴夹角调到直角再复测，可以直接核对这种由几何条件引起的放大。
+当 $\sin\theta\ne0$ 时，第二个分量由 $(y_2-y_1\cos\theta)/\sin\theta$ 唯一给出。若两份读数的误差均不超过 $\epsilon$，第二分量的误差上界为 $\epsilon(1+|\cos\theta|)/|\sin\theta|$。两轴接近平行时，形式上的唯一解可能极不稳定。取 $\theta=0$，若两个读数相同，则第二分量完全自由，若不同则不存在相容解。若把仪器也视为可以自由调整的顶点，所有 $x$ 都可以通过选择相应的两个读数成为整体截面的一部分，因此无论角度怎样变化，整体截面空间在这个例子中始终有两个自由度。可见固定哪些顶点会直接改变待求的问题。把无边界条件时的核维数当作固定数据之后仍未辨识的自由度，在这里会得到错误结果。把两轴夹角调到直角再复测，可以直接核对这种由几何条件引起的放大。图~\ref{fig:plus08} 把各台仪器允许的误差画成带状区域。两条带的宽度不变，仅把第二轴转近第一轴，交集就会沿第二分量的方向拉长。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \xx/\ang in {0/90,7.2/20}{
+\begin{scope}[xshift=\xx cm]
+\begin{scope}
+\clip (-2.58,-2.49) rectangle (2.58,2.49);
+\fill[aqua!25] (-.38,-2.5) rectangle (.38,2.5);
+\fill[accent!17,rotate=\ang] (-.38,-3.7) rectangle (.38,3.7);
+\begin{scope}
+\clip (-.38,-2.5) rectangle (.38,2.5);
+\fill[ink!85,rotate=\ang] (-.38,-3.7) rectangle (.38,3.7);
+\end{scope}
+\foreach \side in {-.38,.38}{
+\draw[aqua!60!ink] (\side,-2.5)--(\side,2.5);
+\draw[accent,rotate=\ang] (\side,-3.7)--(\side,3.7);}
+\end{scope}
+\pgfmathsetmacro{\Hh}{.38*(1+cos(\ang))/sin(\ang)}
+\draw[quiet,thin,-{Stealth}] (-2.58,0)--(2.64,0) node[right]{$\delta x_1$};
+\draw[quiet,thin,-{Stealth}] (0,-2.49)--(0,2.61) node[above]{$\delta x_2$};
+\draw[white,thick] (-.12,0)--(.12,0) (0,-.12)--(0,.12);
+\draw[ink,densely dotted] (-.38,\Hh)--(1.53,\Hh) (.38,-\Hh)--(1.53,-\Hh);
+\draw[ink,{Stealth}-{Stealth}] (1.49,-\Hh)--(1.49,\Hh);
+\node at (0,-2.96){$\theta=\ang^\circ$};
+\end{scope}}
+\node[anchor=west] at (1.57,.64){$2\epsilon$};
+\node[anchor=west] at (8.75,1.1){$\approx 11.34\epsilon$};
+\end{tikzpicture}
+\caption{两台仪器的误差上限均为 $\epsilon$，深色交集给出相容的速度偏差。夹角从直角缩至二十度，第二分量的允许全宽约增至原来的 $5.67$ 倍。}
+\label{fig:plus08}
+\end{figure}
 
 \subsection*{最小残差和局部修正}
 若报告含误差，可以按每条边的分辨率给接口空间选择内积。先将各分量除以非零的参考尺度，在顶点使用普通欧氏内积，在边上用分块正定矩阵 $W$ 加权，定义

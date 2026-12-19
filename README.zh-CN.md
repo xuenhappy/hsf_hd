@@ -1,69 +1,57 @@
 # 智能的生成式动力学架构
 
-[English](README.md) · [写作目录](OUTLINE.md) · [交接说明](golas.md)
+全息语义场与层级化动力学（HSF-HD） · XuEn
 
-在有限的介质、能量和时间下，一次活动怎样改变后续活动的可达范围？哪些干预可以区分历史保持、目标调节和利用后果改变选择的能力？
+书稿以“有限约束下的状态网络演化动力学”为主线。卷一从资源限制出发，建立网络的可行演化和局部可实施性。卷二从组织改写、多尺度闭合和可观测能力出发，进入连续物理模型和有附加条件的几何场模型。卷三以跨载体干预、语言模型的十项待检验预测和可控工程实现来限定共同规律的适用范围。
 
-在《智能的生成式动力学架构》中把关系及其约束称作“形”，把在这些关系中实际承载的内容与活动称作“质”。活动可以改变结构，改变后的结构又会影响下一轮活动。全书追问谁能读到行动的后果，改变要付出多少代价，哪些经验值得保留，以及什么实验能使我们撤回一项解释。
+## 阅读
 
-## 从第一篇读起
+- `pdf/` 内含十一册分篇 PDF、附录分册和贯通全书的合订插图版。分篇保留全书的章、节编号，部分跨篇引用只显示编号。需要跨篇跳转时使用合订稿。
+- `hsf_hd.tex` 为全书入口。三卷十一篇的 65 章和附录 A–F 均有正文。364 节正文与附录 30 节按同一标准计量。
+- `part01.tex` 至 `part11.tex` 为分篇入口，`appendices.tex` 为附录入口。第一册含前言和符号说明，卷首导读放在各卷首篇。
+- `HSF_HD重构指导文件.md` 确定工程和审读规则，`outline.md` 确定卷篇章节及目标，`HSF_HD数学体系重构纲要.md` 给出推导依据与文献线索。数字式号及 N 系列是纲要索引，书稿局部公式按章编号。检索原章请用目录末尾的 O 编号和不可变底本 `hsf_hd.tex.bak`。
+- `审校记录.md` 记录本次核查范围。节级数据见 `progress.csv`，依赖、出处和稿件指纹见 `dependencies.xml`。章合计和图数在同一章的各行重复，统计时按章去重。人工签审单列。
 
-[完整目录与迁移索引](OUTLINE.md)
+## 构建
 
-1. [智能生成的基本问题](chp/01.tex) 从活动与结构的联合演化出发，推导结构终值、闭环响应与主动探测的收益条件。
-2. [从主体边界到开放环境](chp/02.tex) 把同一条觅食路径分别放在单只蚂蚁、蚁群和包含地面痕迹的系统中，追查记忆由谁保存。
-3. [有限介质上的物理预算](chp/03.tex) 比较总能量相同、峰值功率不同的执行方案，把补给、通信、占用与截止时间放到同一条时间线上核查。
-4. [有效状态空间与流形状态机](chp/04.tex) 从有限精度读数推导覆盖上界，再用两个各有十六个状态的系统说明，存得下和来得及用是两件事。
+使用 Python 3.9 或更新版本、Make、XeLaTeX 和 latexmk。需要 TikZ、AMS 数学宏包、fontspec、titlesec、fancyhdr、caption、enumitem、needspace、tabularx 等常用宏包。随包提供原 ElegantBook 类。在本次编译环境中，完整中文类依赖缺失，故使用 A4、11pt 的 book 兼容排版以及 Noto Serif CJK SC、Noto Sans CJK SC、Noto Sans Mono CJK SC 字体。完整 TeX 环境的自动选择逻辑见 `frontmatter/preamble.tex`。不同的类、字体或版本可能导致重新分页。
 
-## 第二篇　形质构成与结构空间
+在项目根目录执行以下命令。构建输出写入 `build/`。交付 PDF 单独保存在 `pdf/`，不会被 `make clean` 清除。
 
-[第 5 章](chp/05.tex)定义位置、关系、局部值域与语义子，推导选择性复位和快慢近似的误差界。
+```sh
+make progress
+make check
+python3 scripts/review.py --strict
+make draft
+python3 scripts/editions.py
+for f in part01 part02 part03 part04 part05 part06 part07 part08 part09 part10 part11 appendices
+do
+  latexmk -bibtex- -xelatex -halt-on-error -outdir=build "$f.tex" || exit 1
+done
+python3 scripts/examples.py
+python3 scripts/schedules.py
+```
 
-[第 6 章](chp/06.tex)构造结构索引下的局部活动域与不交并，讨论坐标搬运、状态继承和结构更新规律的演化。
+## 复核与维护
 
-[第 7 章](chp/07.tex)区分有向可达、联合操作和高阶协同，用端口干预检验关系图。[第 8 章](chp/08.tex)从局部纤维与截面推导路径搬运，说明异构节点如何通过共同接口比较。
-
-[第 9 章](chp/09.tex)用伯努利试验和高斯协方差矩阵推导 Fisher 度量。[第 10 章](chp/10.tex)给出语言、视觉和群体共用的探测协议，界定从报告推断内部结构的条件。
-
-## 第三篇　开放复杂系统的统一动力学
-
-[第 11 章](chp/11.tex)从机械与电路的共轭量推导端口功率平衡，区分物理储能与有效势。[第 12 章](chp/12.tex)将活动和结构写进同一方程，用独立扰动检验互连、混合储能、交叉耗散和共同驱动。
-
-[第 13 章](chp/13.tex)追踪滑块摩擦产生的热量，区分熵产生和信息增益。[第 14 章](chp/14.tex)推导场的边界功率，比较扩散和波动的传播规律。[第 15 章](chp/15.tex)给出活动时长上界，用恢复、扫描和有限尺寸实验区分失稳、噪声跳转与读出阈值。
-
-## 全书路线
-
-三卷十篇计划包含 60 章、327 节，另有附录 A–F 共 28 节。第一卷从可以测量的量出发，建立开放系统的收支与结构模型。第二卷研究记忆、重构、内外双循环和目的性控制，逐一检验引入四类几何方程所需的假设。第三卷把这些解释带到生物、群体和人工系统中比较，为大语言模型提出[十项可被否决的预测](OUTLINE.md#experiments)，并给出工程复算和失败记录的要求。这些预测是研究设计，实测结论仍待验证。
-
-[全书工作稿](output/pdf/hsf_hd.pdf) 已包含卷首和第一卷全部 15 章、80 节，尚待人工签审。第 16 章起及附录 A–F 暂列标题。写作和复核用的资料索引见[交接说明](golas.md)。
-
-## 写作与构建
-
-使用 Python 3.9+、Make、XeLaTeX、latexmk 和带有 ctex 与 TikZ 的 TeX 发行版。入口为 hsf_hd.tex。分别编辑 frontmatter/、chp/ 和 appendices/ 下的手稿。
-
-- 修改后运行 make progress，更新[进度表](progress.csv) 和 [依赖图](dependencies.xml)。
-- make check 核验结构和底本。make draft 在 build/hsf_hd.pdf 编译包含全部卷篇与附录的工作稿。
-- make pdf 通过全书完整性检查后更新根目录 PDF。make clean 清理 build/。
-
-## 贡献者
-
-- **作者**: XuEn
+- 逐篇检查可用 `python3 scripts/review.py --strict --part 10`。逐章检查示例为 `python3 scripts/review.py --strict --chapter 59` 或 `python3 scripts/review.py --strict --chapter D`。可选的 `python3 scripts/verify_pdfs.py` 需要 PyMuPDF，检查 13 份本地构建及其日志。字体环境变化可能导致重新分页。
+- `scripts/editions.py` 根据目录重建合订入口与分册入口，不改章节正文。更新正文中的引用后，先生成合订版取得各章的辅助文件，再运行一次入口脚本并重编分册。若要强制使用兼容类，可在 `frontmatter/preamble.tex` 最前面加入 `\def\UsePortable{1}`。
+- 第一卷第 15 章与 C.6、第二卷第 17 章与 C.2、第 27 章与 C.4、第 39–40 章与 C.1、C.3 可对读。C.5 对应第 29、31 章。附录 C 的六项基础计算与 D.2 的计数脚本只用 Python 标准库，复算输出见 `checks/examples.json` 和 `checks/schedules.json`。两项脚本不调用语言模型。
+- 预测 P1–P10 的登记草案与空白记录见 `experiments/`。第 59 章与附录 D 给出基线、配平、判据与未决条件。登记表中未填的运行结果为待测项。
+- `make draft` 只在构建目录生成合订 PDF。默认发布目标会写入工程根目录的 PDF，人工签审前请使用上述显式目标。本交付没有记录作者签审或向远端仓库发布。
 
 
-## 协议 License
 
-本项目遵循 LaTeX 项目公共许可证 1.3c 或更高版本。如果是衍生作品，请务必加入协议声明和模板信息（GitHub、CTAN 地址）。
+## 底稿插图的迁移与复建
 
-## 致谢
+全书 165 幅编号图，正文各章与附录各章至少两幅。另有三页篇首意象。图册选取每章一幅，共 71 幅，复用 fig:plus 开头的 TikZ 源码。图册不计入合订本图数。
 
-特别感谢以下社区和个人：
+- [落实表](figure/底稿插图落实表.csv) 按旧图索引列出新图号、印刷页码、PDF 页序、章节源文件与标签。[原评估表](figure/底稿插图迁移表.csv) 保留建议和依据。原稿索引中的路径指向历史仓库。
+- 本轮的 19 幅正文图直接保存在相应章节中，搜索 fig:legacy- 即可定位。18 幅使用 TikZ 重新绘制，另 1 幅将两张苹果图放入同一幅对照图。三页篇首由 frontmatter/plates.tex 控制。五张沿用的底稿 PNG 已放入 figure/，编译无需拉取远程图片。
+- 横版图册的问题见 figure/questions.txt，页码见 figure/guide.csv。先按前文构建合订本和分册，再运行以下命令同步图册、更新页码和核对 PDF。校验与定位脚本需要 PyMuPDF。
 
-- [sikouhjw](https://github.com/sikouhjw) 和 [syvshc](https://github.com/syvshc) 对于 GitHub 上 issue 的快速回应。
-- [ChinaTeX](https://www.chinatex.org/) 和 [LaTeX 工作室](http://www.latexstudio.net/) 对于本系列模板的宣传与推广。
-
-## 相关链接
-
-- [ElegantBook 官方主页](https://elegantlatex.org/)
-- [GitHub 仓库](https://github.com/ElegantLaTeX/ElegantBook)
-- [CTAN 页面](https://ctan.org/pkg/elegantbook)
-
+    python3 scripts/gallery.py
+    latexmk -bibtex- -xelatex -halt-on-error -outdir=build gallery.tex
+    python3 scripts/verify_pdfs.py
+    python3 scripts/check_gallery.py
+    python3 scripts/legacy.py

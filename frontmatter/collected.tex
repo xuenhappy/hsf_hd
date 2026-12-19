@@ -1,0 +1,12 @@
+% 合订版书签分卷展开，分册继续使用各自原有目录层次。
+\makeatletter
+\def\toclevel@part{0}
+\def\toclevel@chapter{1}
+\def\toclevel@section{2}
+\let\hsfvolumepage\volume
+\renewcommand{\volume}[1]{%
+  \begingroup\def\toclevel@part{-1}\hsfvolumepage{#1}\endgroup}
+\newcommand{\appendixopening}{%
+  \volume{附录　符号、证明、复算与证据}%
+  \def\toclevel@chapter{0}\def\toclevel@appendix{0}\def\toclevel@section{1}}
+\makeatother

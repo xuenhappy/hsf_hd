@@ -1,0 +1,94 @@
+% 书稿共用版式。依赖完整时可在主入口选用 ElegantBook。
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb,bm,mathtools,amsthm,mathrsfs}
+\usepackage{graphicx,booktabs,tabularx,tikz,enumitem,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing,shapes.geometric,patterns,intersections}
+\ifportable
+ \usepackage{geometry,titlesec,fancyhdr,caption,indentfirst,xcolor}
+ \usepackage[unicode,bookmarksnumbered,hypertexnames=false]{hyperref}
+ \setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC},BoldItalicFont={Noto Serif CJK SC Bold}]
+ \setsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC},BoldItalicFont={Noto Sans CJK SC Bold}]
+ \setmonofont{Noto Sans Mono CJK SC}
+ \XeTeXlinebreaklocale "zh"
+ \XeTeXlinebreakskip=0pt plus 1pt minus .4pt
+ \providecommand\kaishu{\rmfamily}
+ \providecommand\heiti{\sffamily\bfseries}
+ \providecommand\songti{\rmfamily}
+ \providecommand\zhnumber[1]{\ifcase\numexpr#1\relax 零\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\or 十一\else #1\fi}
+ \renewcommand{\contentsname}{目\quad 录}
+ \renewcommand{\figurename}{图}
+ \renewcommand{\tablename}{表}
+ \renewcommand{\proofname}{证明}
+ \renewcommand{\chaptername}{章}
+ \renewcommand{\appendixname}{附录}
+ \renewcommand{\partname}{}
+ \renewcommand{\baselinestretch}{1.38}
+\fi
+\input{frontmatter/style}
+\geometry{a4paper,left=25mm,right=25mm,top=26mm,bottom=25mm,headheight=17pt,headsep=8mm,footskip=12mm}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{accent}{HTML}{B05332}
+\definecolor{pale}{HTML}{EDF3F3}
+\definecolor{aqua}{HTML}{42B8AE}
+\definecolor{quiet}{HTML}{58747B}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={智能的生成式动力学架构 · 有限约束下的状态网络演化动力学},pdfauthor={XuEn},bookmarksdepth=2}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\allowdisplaybreaks[2]
+\newcommand{\runningpart}{全息语义场与层级化动力学}
+\newcommand{\reportline}{插图版}
+\newcommand{\hlblue}{\color{ink}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\enspace #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\fancypagestyle{hsf}{\fancyhf{}
+ \fancyhead[L]{\color{ink}\sffamily\small\leftmark}
+ \fancyhead[R]{\color{quiet}\sffamily\small\rightmark}
+ \fancyfoot[L]{\sffamily\color{quiet}\footnotesize HSF-HD\quad\reportline}
+ \fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+ \renewcommand{\headrulewidth}{.35pt}\renewcommand{\footrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}
+ \fancyfoot[L]{\sffamily\color{quiet}\footnotesize HSF-HD\quad\reportline}
+ \fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{hsf}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\raggedright}{\large\color{accent}第\hspace{.25em}\thechapter\hspace{.25em}章\quad\textcolor{ink!25}{\rule[.3em]{24mm}{.55pt}}}{7pt}{\huge}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{.8em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{15pt}
+\titlespacing{\section}{0pt}{17pt plus 2pt}{7pt}
+\titlespacing{\subsection}{0pt}{12pt plus 2pt}{4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\newcommand{\bookcover}[4]{%
+\clearpage\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+\begin{scope}[shift={(current page.south west)}]
+\fill[ink] (0,0) rectangle(210,297);
+\foreach \y in {24,36,...,132}{\draw[white,opacity=.07] (0,\y)--(210,\y);}
+\foreach \x in {0,12,...,210}{\draw[white,opacity=.055] (\x,24)--(\x,132);}
+\foreach \i in {0,...,22}{
+ \pgfmathsetmacro{\h}{32+3.15*\i}
+ \draw[aqua!85!white,opacity=.42,line width=.48pt](-2,\h) ..controls (62,\h+42) and (71,93-2.6*\i).. (110,74+1.4*\i) ..controls (148,52+2.7*\i) and (169,132-2.2*\i).. (213,140-3.7*\i);
+}
+\draw[orange!60!white,line width=1.15pt] (0,59).. controls (62,115) and (79,36).. (111,82).. controls (155,145) and (179,92).. (210,97);
+\foreach \x/\y in {111/82,0/59,210/97}{\fill[orange!55!white](\x,\y)circle(1.7);\draw[orange!55!white] (\x,\y) circle(3.4);}
+\node[anchor=west,text=white,font=\sffamily\bfseries\Large]at(20,272){HSF-HD};
+\node[anchor=east,text=aqua!25!white,font=\sffamily\small]at(190,272){全息语义场与层级化动力学};
+\draw[white!50!ink] (20,261)--(190,261);
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{29}{40}\selectfont]at(20,233){智能的生成式动力学架构};
+\node[anchor=west,text=aqua!45!white,font=\sffamily\Large]at(20,212){有限约束下的状态网络演化动力学};
+\node[anchor=west,text=orange!50!white,font=\sffamily\bfseries\large]at(20,179){#1};
+\node[anchor=west,text=white,text width=170mm,align=left,font=\sffamily\bfseries\LARGE]at(20,162){#2};
+\node[anchor=west,text=white,font=\sffamily\small]at(20,14){XuEn\quad / \quad #3};
+\node[anchor=east,text=aqua!40!white,font=\sffamily\small]at(190,14){#4};
+\end{scope}\end{tikzpicture}\clearpage}
+\newcommand{\lastcover}{\clearpage\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay]\fill[ink](current page.south west)rectangle(current page.north east);
+\node[anchor=center,text=white,align=center,font=\sffamily\huge]at(current page.center){HSF-HD\\[2ex]\large 全息语义场与层级化动力学};\end{tikzpicture}\clearpage}
+\newcommand{\volumestart}[2]{\volume{#1}\thispagestyle{plain}\markboth{#1}{}\input{frontmatter/volume#2}\clearpage}
+\input{frontmatter/plates}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.5em}
+\renewcommand{\@tocrmarg}{3.5em}
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.0em}}
+\makeatother

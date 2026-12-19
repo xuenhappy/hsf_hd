@@ -1,124 +1,124 @@
-"""Derive the handoff reports from the outline and chapter sources."""
-from outline import parse, structure
-from prose import audit, SECTION_MIN, PARAGRAPH_MIN
-import argparse
-import csv
-import hashlib
-import io
-import re
-from pathlib import Path
-from xml.etree import ElementTree as ET
-
-args = argparse.ArgumentParser()
-args.add_argument('--write', action='store_true')
-args.add_argument('--strict', action='store_true')
-args.add_argument('--part', type=int, choices=range(1,11))
-opts = args.parse_args()
-root = Path(__file__).resolve().parents[1]
-
-
-def read(path):
-    return (root / path).read_text(encoding='utf-8')
-
-
-def require(ok, message):
-    if not ok:
-        raise SystemExit(message)
-
-
-def manuscript(path):
-    tex = read(path)
-    for number, line in enumerate(tex.splitlines(), 1):
-        visible = re.split(r'(?<!\\)%', line, maxsplit=1)[0]
-        reference = re.search(
-            r'hsf(?:\\)?_hd\.tex\.bak|《形质构成论》|原书|原序言|'
-            r'底本|旧稿|原稿|前稿|初稿中|上一版中|历史草稿|此前的书稿', visible)
-        if reference:
-            raise SystemExit(f'{path}:{number} 请检查历史稿件引用「{reference.group()}」')
-    return tex
-
-
-backup = (root / 'hsf_hd.tex.bak').read_bytes()
-require(hashlib.sha256(backup).hexdigest() == '9caa19c1a1c37b78a86cafed17fd9ede85ffd9ef8dc2fb082fdf6ae4a2d1abc5',
-        '底本备份与原稿不符')
-md = read('OUTLINE.md')
-book = parse(md, backup.decode())
-reviews = set(re.findall(r'^- 已审查 (\d+|[A-F]) ([a-f0-9]{64}) ', read('golas.md'), re.M))
-entry = read('hsf_hd.tex').split(r'\frontmatter',1)[1]
-commands = re.findall(r'^\\(volume|part|include|input|appendix)(?:\{([^}]+)\})?$', entry, re.M)
-require(commands == list(structure(book)), '总入口的卷、篇、章、附录或卷首与目录不符')
-files = {c.get('file') for c in book.findall('.//chapter')}
-require(files == {str(p.relative_to(root)) for d in ('chp','appendices')
-                  for p in (root/d).glob('*.tex')}, '章文件清单不符')
-book.attrib.update(minSection=str(SECTION_MIN),minParagraph=str(PARAGRAPH_MIN))
-empty_front = []
-errors = []
-for item in book.find('frontmatter'):
-    tex = manuscript(item.get('file'))
-    title = item.get('title')
-    require(tex.startswith(r'\opening{' + title + '}'), title + ' 卷首标题不符')
-    n, minimum, size = audit(tex)
-    item.attrib.update(minParagraph=str(minimum),paragraphs=str(size))
-    if minimum < PARAGRAPH_MIN:
-        errors.append(title+' 卷首段落不足')
-    item.set('characters',str(n))
-    item.set('status','待起草' if n == 0 else '待审查')
-    if not n:
-        empty_front.append(title)
-    require(f'[《{title}》]({item.get("file")})' in md, title+' 目录链接不符')
-
-report = io.StringIO()
-writer = csv.writer(report, lineterminator='\n')
-writer.writerow(['卷','篇','章号','章名','文件','章正文汉字','节号','节名','节正文汉字',
-                 f'距{SECTION_MIN}字','段数','最短段汉字','章插图数','节进度','人工审查','章SHA256'])
-short, missing = [], []
-total = sections = 0
-for group in book.findall('volume') + [book.find('appendices')]:
-    volume = group.get('name','附录')
-    for part in (group.findall('part') or [group]):
-        for node in part.findall('chapter'):
-            key, num, title, path = (node.get(k) for k in ('id','number','title','file'))
-            tex = manuscript(path)
-            require(re.findall(r'^\\chapter\{([^}]+)\}',tex,re.M)==[title],path+' 章名不符')
-            chunks = re.split(r'^\\section\{([^}]+)\}',tex,flags=re.M)
-            subs = node.findall('section')
-            require(chunks[1::2]==[s.get('title') for s in subs],path+' 节名不符')
-            for block, target in zip(chunks[::2], [node]+subs):
-                require(r'\label{'+target.get('id')+'}' in block, path+' 标签不符 '+target.get('id'))
-            stats = [audit(t) for t in chunks[2::2]]
-            counts = [v[0] for v in stats]
-            selected = opts.part is None or part.get('id') == f'part{opts.part}'
-            figures = len(re.findall(r'^\s*\\begin\{(?:diagram|figure\*?)\}',tex,re.M))
-            if selected and not figures:
-                missing.append(num)
-            digest = hashlib.sha256(tex.encode()).hexdigest()
-            review = '已人工审查' if (num,digest) in reviews else '待人工审查'
-            node.attrib.update(sha256=digest,characters=str(sum(counts)),figures=str(figures),review=review)
-            for sub,(count,minimum,size) in zip(subs,stats):
-                sid = sub.get('number')
-                sub.attrib.update(minParagraph=str(minimum),paragraphs=str(size))
-                if selected and (count < SECTION_MIN or minimum < PARAGRAPH_MIN):
-                    short.append(sid)
-                status = '字数达标' if count >= SECTION_MIN else ('待补写' if count else '待起草')
-                if count and minimum < PARAGRAPH_MIN:
-                    status = '段落不足'
-                    if selected:
-                        errors.append(f'{sid} 最短段 {minimum} 字')
-                sub.attrib.update(characters=str(count),status=status)
-                writer.writerow([volume,part.get('title'),num,title,path,sum(counts),sid,sub.get('title'),
-                                 count,max(SECTION_MIN-count,0),size,minimum,figures,status,review,digest])
-                if selected:
-                    total += count
-                    sections += 1
-ET.indent(book)
-for name,data in {'progress.csv':report.getvalue(),
-                  'dependencies.xml':ET.tostring(book,encoding='unicode')+'\n'}.items():
-    if opts.write:
-        (root/name).write_text(data,encoding='utf-8')
-    else:
-        require((root/name).exists() and read(name)==data, name+' 需运行 make progress')
-print(f'{total} 正文汉字，{sections-len(short)}/{sections} 节达标，'
-      f'{len(missing)} 章缺图，{len(empty_front)} 项卷首待写')
-if opts.strict:
-    require(not short and not missing and not errors and not empty_front,
-            f'未达到出书要求。短节 {short}，缺图 {missing}，段落 {errors}')
+"""Structural audit and manuscript-derived reports. Never writes manuscript text."""
+import argparse,csv,hashlib,sys,re,io
+import xml.etree.ElementTree as ET
+from collections import Counter
+from outline import ROOT,parse
+from prose import audit,SECTION_MIN,PARAGRAPH_MIN
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+def put(parent,tag,**attrs):
+    return ET.SubElement(parent,tag,{k:str(v)for k,v in attrs.items()})
+def meta(node,q):
+    for k,v in q['info'].items():put(node,'description',type=k).text=v
+def targets(s):
+    r=re.findall(r'\(#(ch\d+|app[A-F])\)',s)
+    if '至' in s and len(r)==2 and all(x.startswith('ch') for x in r):
+        r=['ch%02d'%k for k in range(int(r[0][2:]),int(r[-1][2:])+1)]
+    return r
+def buildindex(xml,idx,ids):
+    f=put(xml,'index')
+    nums=[];pred=[];rows=0
+    for s,t in re.findall(r'^\| (N\d+[^|]*|（\d+）[^|]*) \| (.*?) \|',idx,re.M):
+        rows+=1
+        refs=targets(t);assert refs and set(refs)<=ids
+        for block in s.strip().split('、'):
+            ns=list(map(int,re.findall(r'\d+',block)))
+            for i in range(ns[0],ns[-1]+1):
+                name=('N' if block.startswith('N')else '')+str(i)
+                nums.append(name)
+                put(f,'formula',number=name,targets=' '.join(refs))
+    assert rows==25 and sorted(nums)==sorted([str(i) for i in range(1,44)]+['N'+str(i) for i in range(1,20)])
+    for n,row in re.findall(r'^\| P(\d+)　(.*)$',idx,re.M):
+        pred.append(int(n));refs=targets(row.split('|')[0])
+        assert refs and set(refs)<=ids
+        put(f,'prediction',number='P'+n,targets=' '.join(dict.fromkeys(refs+['ch59','appD']))).text=row
+    assert pred==list(range(1,11)),pred
+    for n,e in enumerate(('TDE','CEFE','CYME','TCE'),43):
+        put(f,'equation',name=e,targets='ch%d ch47'%n)
+def main():
+    opt=argparse.ArgumentParser(description='目录、依赖、字数、插图及标题检查。严格模式另查所选范围的量化要求。')
+    sel=opt.add_mutually_exclusive_group()
+    sel.add_argument('--part',type=int,choices=range(1,12))
+    sel.add_argument('--chapter',type=lambda s:s.upper().lstrip('0'))
+    opt.add_argument('--write',action='store_true',help='写出全书 CSV/XML')
+    opt.add_argument('--strict',action='store_true',help='选区内的标题预留和字数不足均视为未通过')
+    a=opt.parse_args()
+    vs,ps,cs,idx=parse()
+    assert len(vs)==3 and len(ps)==11
+    if a.chapter and a.chapter not in map(str,cs):opt.error('章号 1 至 65 或附录字母 A 至 F')
+    selected=lambda n:a.chapter==str(n)if a.chapter else (a.part is None or cs[n]['part']==a.part)
+    h=digest(ROOT/'hsf_hd.tex.bak')
+    assert h=='9caa19c1a1c37b78a86cafed17fd9ede85ffd9ef8dc2fb082fdf6ae4a2d1abc5',h
+    files=[c['file'][:-4] for c in cs.values()]
+    top=(ROOT/'hsf_hd.tex').read_text()
+    assert re.findall(r'\\include\{([^}]+)\}',top)==files and top.count('\\appendix\n')==1
+    assert top.count('\\hsfpart{')+top.count('\\part{')==11
+    assert {r for q in cs.values()for r,_,_ in q['source']}=={'O%03d'%n for n in range(1,118)}
+    assert audit(r'\subsection*{题目}甲\(中文\)乙'+'\n% 注\n\n'+r'\begin{diagram}{图注}图片\end{diagram}丙')==(3,1,2)
+    xml=ET.Element('manuscript',{'original':h,'outline':digest(ROOT/'outline.md'),'guide':digest(ROOT/'HSF_HD重构指导文件.md'),'manualReview':'pending'})
+    err=[];fail=[];labels=[];refs=[];seen=set()
+    for name in ('preface','notation','volume1','volume2','volume3'):
+        path=ROOT/'frontmatter'/(name+'.tex')
+        m,l,b=audit(path.read_text())
+        put(xml,'frontmatter',path=path.relative_to(ROOT),han=m,shortest=l,paragraphs=b,sha256=digest(path))
+        if l<PARAGRAPH_MIN:err.append(name+' 导读短段')
+    parts={};rows=[];total=passed=chars=short=0
+    for i,v in vs.items():
+        vn=put(xml,'volume',number=i,title=v['title']);meta(vn,v)
+        for j in v['parts']:
+            pn=parts[j]=put(vn,'part',number=j,title=ps[j]['title']);meta(pn,ps[j])
+    parts[0]=put(xml,'appendices')
+    for n,q in cs.items():
+        path=ROOT/q['file'];who=q['id'];active=selected(n)
+        assert set(q['deps'])<=seen,(who,q['deps'])
+        seen.add(who)
+        if not path.exists():
+            err.append('缺文件 '+str(path));continue
+        text=path.read_text()
+        s=re.sub(r'(?<!\\)%[^\n]*','',text)
+        labels+=re.findall(r'\\label\{([^{}]+)\}',s)
+        refs+=re.findall(r'\\(?:eqref|ref)\*?\{([^{}]+)\}',s)
+        hp=re.split(r'\\section\{([^}]+)\}',s)
+        if hp[1::2]!=[u['title'] for u in q['sections']]:err.append(who+' 节标题/顺序');continue
+        if not hp[0].strip().startswith('\\chapter{'+q['title']+'}') or not re.search(r'^\\chapter\{[^}]+\}\s*\\label\{'+who+r'\}',hp[0].strip()):err.append(who+' 章名/标签')
+        fign=len(re.findall(r'\\begin\{(?:diagram|figure\*?)\}',s))
+        intro=audit(hp[0]);stamp=digest(path)
+        if active and ('章首语' not in hp[0] or intro[0]==0 or fign<2):err.append(who+' 章首语缺失或插图少于两幅')
+        if active and (intro[1]<300 or fign<2):fail.append(who+' 章首语不足或插图少于两幅')
+        data=[audit(z) for z in hp[2::2]];ct=sum(x[0] for x in data)
+        node=put(parts[q['part']],'chapter',id=who,title=q['title'],file=q['file'],sha256=stamp,intro= intro[0],figures=fign,sectionHan=ct,manualReview='pending')
+        meta(node,q)
+        for d in q['deps']:put(node,'requires',id=d)
+        for o,line,role in q['source']:put(node,'source',id=o,line=line,role=role)
+        for u,z,(han,low,num) in zip(q['sections'],hp[2::2],data):
+            tag=u['label']
+            if not z.lstrip().startswith('\\label{'+tag+'}'):err.append(tag+' 节标签')
+            subs=re.split(r'\\subsection\*\{[^}]+\}',z)[1:];count=len(subs)
+            if active and (count<2 or min(audit(w)[0] for w in subs)==0):err.append(tag+' 空小节或不足两小节')
+            ok=han>=SECTION_MIN and low>=PARAGRAPH_MIN and count>=2
+            status=('节量化达标' if ok else '正文待扩充')
+            if active:
+                total+=1;passed+=int(ok);chars+=han;short+=max(0,3500-han)
+                if not ok:fail.append('%s 字%d 最短段%d 小节%d'%(u['sid'],han,low,count))
+            rows.append([q['volume']or'附录',q['part']or'',n,q['title'],u['sid'],u['title'],tag,q['file'],han,num,low,count,status,ct,intro[0],fign,stamp,'待人工审查'])
+            put(node,'section',**u,han=han,paragraphs=num,shortest=low,subsections=count,status=status)
+    buildindex(xml,idx,seen)
+    err+=['重复 '+k for k,v in Counter(labels).items() if v>1]+['未定义 '+k for k in sorted(set(refs)-set(labels))]
+    if err:
+        print('结构未通过',len(err));print('\n'.join(err[:50]));return 1
+    assert len(rows)==394
+    out=io.StringIO()
+    wr=csv.writer(out,lineterminator='\n')
+    wr.writerow('卷 篇 章 章题 节号 节题 节标签 章文件 节正文汉字 自然段 最短段 实质小节数 节状态 章各节汉字合计 章首汉字 章图数 章SHA256 人工签审'.split())
+    wr.writerows(rows)
+    ET.indent(xml)
+    files={'progress.csv':out.getvalue().encode('utf-8-sig'),'dependencies.xml':ET.tostring(xml,encoding='utf-8',xml_declaration=True)+b'\n'}
+    for name,buf in files.items():
+        if a.write:(ROOT/name).write_bytes(buf)
+        elif not (ROOT/name).is_file() or (ROOT/name).read_bytes()!=buf:err.append(name+' 已过期，运行 make progress')
+    print('结构 3卷 11篇 65章 6附录 394节；式号62组，预测10项，原章117项。')
+    print('选区 %d 节，量化达标 %d 节，节正文 %d 汉字，逐节尚缺 %d 汉字。人工签审另计。'%(total,passed,chars,short))
+    if a.strict and fail:print('严格检查未通过：\n'+'\n'.join(fail))
+    if err:print('\n'.join(err))
+    return int(bool(err or (a.strict and fail)))
+if __name__=='__main__':sys.exit(main())

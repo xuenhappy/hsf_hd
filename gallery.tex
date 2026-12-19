@@ -1,0 +1,2778 @@
+\input{frontmatter/preamble}
+\geometry{paperwidth=194mm,paperheight=144mm,margin=12mm,top=10mm,bottom=10mm,noheadfoot}
+\hypersetup{pdftitle={HSF-HD　图解七十一问}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newsavebox{\onepicture}
+\newcommand{\putplate}{%
+\end{lrbox}
+\begin{center}
+\ifdim\dimexpr\ht\onepicture+\dp\onepicture\relax>69mm
+\resizebox*{!}{69mm}{\usebox{\onepicture}}%
+\else
+\ifdim\wd\onepicture>166mm
+\resizebox{166mm}{!}{\usebox{\onepicture}}%
+\else
+\usebox{\onepicture}%
+\fi\fi
+\end{center}}
+\begin{document}
+\sffamily
+\color{ink}
+\pagecolor{ink}
+\null\vspace{3mm}\par
+{\large\bfseries\color{aqua!45!white} HSF-HD \quad / \quad 智能的生成式动力学架构}\par
+\vspace{8mm}
+{\fontsize{30}{38}\selectfont\bfseries\color{white}图解七十一问}\par
+\vspace{3mm}
+{\large\color{white}有限约束下的状态网络演化动力学}\par
+\vfill
+\begin{tikzpicture}[x=.98mm,y=1mm]
+\foreach \n in {0,...,15}{
+\draw[white!22!aqua,opacity=.68,line width=.45pt]
+ (0,{6+.88*\n}) .. controls (33,{55-1.7*\n}) and (63,{-14+1.45*\n}) .. (87,{12+.66*\n})
+ .. controls (112,{39+.55*\n}) and (134,{-2+1.43*\n}) .. (168,{32+.5*\n});}
+\draw[orange!60!white,line width=1.25pt] (0,10).. controls (33,42) and (63,-8).. (87,17) .. controls (112,35) and (134,11)..(168,36);
+\foreach \x/\y in {0/10,87/17,168/36} \fill[orange!60!white] (\x,\y) circle (1.43);
+\end{tikzpicture}\par
+\vfill
+{\color{white}\small XuEn \hfill 三卷十一篇与附录 \quad / \quad 页码对应合订插图版正文}\par
+\clearpage\nopagecolor
+\begingroup
+\pdfbookmark[0]{第 1 章　水流过后，河床留下了什么？}{plate01}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 1 章\quad 智能生成的基本问题\hfill\textcolor{accent}{01\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 水流过后，河床留下了什么？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale] (0,0) rectangle (12,3.9);
+\fill[accent!14] (0,0)--(0,1.8) -- (12,1.8)--(12,0)--cycle;
+\fill[aqua!42] (0,1.8) -- plot[domain=0:6,samples=60] (\x,{1.8-1.13*cos(15*\x)})--cycle;
+\fill[accent!48] (6,1.8) -- plot[domain=6:12,samples=60] (\x,{1.8-1.13*cos(15*\x)})--(12,1.8)--cycle;
+\draw[ink,thick,dashed] (0,1.8)--(12,1.8);
+\draw[accent,very thick] plot[domain=0:12,samples=90] (\x,{1.8-1.13*cos(15*\x)});
+\draw[aqua!75!ink,thick] (0,3.9)--(12,3.9);
+\foreach \x/\h/\name in {0/.67/上游,6/1.8/中点,12/2.93/下游}{
+\draw[ink,line width=1.5pt] (\x,\h)--(\x,4.45);
+\foreach \j in {0,...,5}{\draw[ink] (\x,{4.4-.19*\j})--++(.15,0);}
+\filldraw[fill=white,draw=ink,thick] (\x,\h) circle (2.4pt);
+\node[above] at (\x,4.49){\name};}
+\foreach \x in {1,7}{\draw[-{Stealth[length=3mm]},aqua!70!ink,very thick] (\x,3.42)--++(3.9,0);}
+\node at (2.2,1.39) {冲刷};
+\node at (9.8,2.22) {淤积};
+\node[anchor=west] at (.35,2.22) {原床面};
+\node[anchor=east,text=accent] at (11.9,.65) {扰动后的床面};
+\draw[quiet] (0,0)--(12,0);
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 1.2\quad \textcolor{quiet}{第 1.2 节}\hfill\textcolor{accent}{合订版正文第 9 页}}\par
+\vspace{1mm}
+{\small 由平床开始施加正的输运扰动。虚线为原床面，实线为负余弦形的床面偏移所形成的新剖面。两端通量相等且孔隙率不变时，河段总沙量不变。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 2 章　岔路口的选择取决于经历，还是地面提示？}{plate02}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 2 章\quad 从主体边界到开放环境\hfill\textcolor{accent}{02\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 岔路口的选择取决于经历，还是地面提示？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\node at (0,4.35){地面偏左};
+\node at (5,4.35){地面偏右};
+\node[left] at (-2,2.65){经历偏左};
+\node[left] at (-2,0){经历偏右};
+\foreach \x/\y/\d/\p in {0/2.65/-1/-1,5/2.65/1/1,0/0/-1/1,5/0/1/-1}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[quiet!70,line width=15pt,line cap=round,line join=round] (-1.52,.88)--(0,0)--(1.52,.88) (0,0)--(0,-.92);
+\draw[pale,line width=13.5pt,line cap=round,line join=round] (-1.52,.88)--(0,0)--(1.52,.88) (0,0)--(0,-.92);
+\foreach \j in {1,...,7}{\fill[aqua!90!ink] ({\d*.2*\j},{.116*\j}) circle (3.6pt);}
+\draw[accent,very thick,-{Stealth[length=3mm]},rounded corners=3pt] (0,-.45)--(0,0)--({1.48*\p},.86);
+\foreach \j/\rad in {-.56/.074,-.72/.067,-.9/.104}{\fill[ink] (0,\j) ellipse ({\rad} and {\rad*1.2});}
+\foreach \j in {-.65,-.73,-.81}{\draw[ink] (-.155,{\j-.05})--(0,\j)--(.155,{\j-.05});}
+\end{scope}}
+\fill[aqua!90!ink] (8,2.24) circle (3.6pt);
+\node[right] at (8.25,2.24){较强痕迹};
+\draw[accent,very thick,-{Stealth}] (7.75,1.32)--(8.25,1.32);
+\node[right] at (8.25,1.32){首次选择};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 2.4\quad \textcolor{quiet}{第 2.5 节}\hfill\textcolor{accent}{合订版正文第 41 页}}\par
+\vspace{1mm}
+{\small 经历方向与地面提示独立交换。假定两者一致就选左路、相反就选右路，四种条件等权时，两项平均效应均为零。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 3 章　两次采样都是零，中间会不会越界？}{plate03}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 3 章\quad 六类有限性与物理实施过程\hfill\textcolor{accent}{03\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 两次采样都是零，中间会不会越界？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}
+\node at (2.7,2.65){仅在整周期采样};
+\fill[pale] (0,-1) rectangle (5.4,1);
+\foreach \y/\v in {1/b,-1/-b}{\draw[quiet,dashed] (0,\y) node[left]{$\v$}--(5.4,\y);}
+\draw[ink,-{Stealth}] (0,-2.1)--(0,2.14) node[left]{$x$};
+\draw[ink,thick,-{Stealth}] (0,0)--(5.91,0) node[right]{$t$};
+\draw[accent,very thick] plot[domain=0:5.4,samples=100] (\x,{1.76*sin(360*\x/5.4)});
+\foreach \x/\v in {0/0,5.4/\Delta}{\fill[ink] (\x,0) circle (2.8pt) node[below right]{$\v$};}
+\node[text=accent] at (1.35,2.08){越界};
+\end{scope}
+\begin{scope}[xshift=7.8cm]
+\node at (2.7,2.65){已知速度上限};
+\fill[pale] (0,0)--(5.4,1.95)--(5.4,-1.95)--cycle;
+\fill[aqua!43] (0,0)--(2.7,.975)--(5.4,0)--(2.7,-.975)--cycle;
+\draw[quiet,dashed] (5.4,1.95)--(0,0)--(5.4,-1.95);
+\draw[ink!70!aqua,very thick] (0,0)--(2.7,.975)--(5.4,0)--(2.7,-.975)--cycle;
+\draw[ink,-{Stealth}] (0,-2.1)--(0,2.14) node[left]{$x$};
+\draw[ink,-{Stealth}] (0,0)--(5.91,0) node[right]{$t$};
+\draw[dotted] (2.7,.975)--(2.7,-.975);
+\fill[ink] (0,0) circle (2.8pt) node[below left]{$0$};
+\fill[ink] (5.4,0) circle (2.8pt) node[below right]{$\Delta$};
+\node[above left] at (2.7,.975){$v\Delta/2$};
+\node[above] at (5.4,1.95){$v\Delta$};
+\node[below] at (2.7,-.99){$\Delta/2$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 3.2\quad \textcolor{quiet}{第 3.3 节}\hfill\textcolor{accent}{合订版正文第 52 页}}\par
+\vspace{1mm}
+{\small 左图中零信号与正弦信号在两端给出相同读数。右图另设速度有界，两端读数均为零时，浅色三角形是只知起点的范围，深色菱形是利用两端读数得到的范围。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 4 章　怎样证明覆盖这个方形恰好要九个球？}{plate04}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 4 章\quad 有效状态空间与流形状态机\hfill\textcolor{accent}{04\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 怎样证明覆盖这个方形恰好要九个球？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+\pgfmathtruncatemacro{\shade}{12+16*mod(\i+\j,2)}
+\fill[aqua!\shade] ({1.5*\i},{1.5*\j}) rectangle ++(1.5,1.5);
+\fill[ink] ({.75+1.5*\i},{.75+1.5*\j}) circle(2.3pt);}}
+\draw[quiet,step=1.5] (0,0) grid (4.5,4.5);
+\draw[ink,thick] (0,0) rectangle (4.5,4.5);
+\draw[accent,very thick] (1.5,1.5) rectangle (3,3);
+\draw[accent,-{Stealth}] (2.25,2.25)--(3,2.25);
+\node[accent,above] at (2.63,2.25){$\varepsilon$};
+\node[above] at (2.25,4.68){九个球覆盖全域};
+\draw[quiet,{Stealth}-{Stealth}] (0,-.35)--(4.5,-.35) node[midway,fill=white] {$L=6\varepsilon$};
+\begin{scope}[xshift=7.2cm]
+\fill[pale] (0,0) rectangle (4.5,4.5);
+\draw[ink,thick] (0,0) rectangle (4.5,4.5);
+\draw[quiet,dotted] (0,2.25)--(4.5,2.25) (2.25,0)--(2.25,4.5);
+\filldraw[fill=accent!15,draw=accent,thick] (1.5,1.5) rectangle (3,3);
+\foreach \x in {0,2.25,4.5}{\foreach \y in {0,2.25,4.5}{\fill[ink] (\x,\y) circle(2.6pt);}}
+\draw[accent,{Stealth}-{Stealth}] (1.5,1.17)--(3,1.17) node[midway,below]{$2\varepsilon$};
+\draw[quiet,{Stealth}-{Stealth}] (0,-.35)--(2.25,-.35) node[midway,fill=white]{$3\varepsilon$};
+\node[above] at (2.25,4.68){九个点两两分离};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 4.2\quad \textcolor{quiet}{第 4.3 节}\hfill\textcolor{accent}{合订版正文第 78 页}}\par
+\vspace{1mm}
+{\small 最大范数下的二维方形域，取 $L=6\varepsilon$。左图各格的中心可达，右图分离点的最小距离为 $3\varepsilon$，任一半径 $\varepsilon$ 的闭球至多包含一个分离点。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 5 章　等待多久，才能单独读出结构的变化？}{plate05}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 5 章\quad 形质的操作性定义与任务语义\hfill\textcolor{accent}{05\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 等待多久，才能单独读出结构的变化？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[aqua!19] (3.6,0) rectangle (7.2,4.5);
+\draw[ink,-{Stealth}] (0,0)--(11.9,0) node[right]{等待时间};
+\draw[ink,-{Stealth}] (0,0)--(0,5.15) node[above]{相对幅值};
+\foreach \i in {0,...,6}{\draw[ink] ({1.8*\i},0)--++(0,-.1) node[below]{$\i$};}
+\draw[quiet,dashed] (0,1.125) node[left]{$1/4$} -- (10.8,1.125);
+\draw[quiet] (-.08,4.5) node[left]{$1$} -- (.08,4.5);
+\foreach \x in {3.6,7.2}{\draw[quiet,densely dotted] (\x,0)--(\x,4.5);}
+\draw[ink,very thick,domain=0:6,samples=96] plot ({1.8*\x},{4.5*exp(-ln(2)*\x)});
+\draw[accent,very thick,domain=0:6,samples=96] plot ({1.8*\x},{4.5*exp(-ln(2)*\x/2)});
+\fill[ink] (3.6,1.125) circle(2.8pt);
+\fill[accent] (7.2,1.125) circle(2.8pt);
+\draw[ink,{Stealth}-{Stealth}] (3.6,4.06)--(7.2,4.06) node[midway,above]{可用区间};
+\draw[accent] (5.4,1.59)--(7.83,2.98)--(8.38,2.98) node[right,text=accent]{结构差异};
+\draw[ink] (2.08,2.02)--(3.8,3.35)--(4.16,3.35) node[right]{活动残差上界};
+\node[anchor=west,text=quiet] at (8.05,1.52){共同相对阈值};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 5.2\quad \textcolor{quiet}{第 5.4 节}\hfill\textcolor{accent}{合订版正文第 104 页}}\par
+\vspace{1mm}
+{\small 取 $\delta/A=s_{\min}/S=1/4$。两条曲线分别在时刻二和四到达各自阈值，闭区间 $[2,4]$ 同时保证残差足够小和结构差异足够大。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 6 章　指针没有移动，为什么读数变了？}{plate06}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 6 章\quad 结构索引的状态空间族\hfill\textcolor{accent}{06\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 指针没有移动，为什么读数变了？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \xx/\ang in {0/0,5/45,10/90}{
+\begin{scope}[xshift=\xx cm]
+\filldraw[draw=ink,fill=pale,thick] (0,0) circle (1.92);
+\fill[white] (0,0) circle (1.58);
+\foreach \i in {0,10,...,350}{\draw[quiet!60] (\i:1.78)--(\i:1.9);}
+\foreach \i in {0,30,...,330}{\draw[ink] (\i:1.67)--(\i:1.9);}
+\begin{scope}[rotate=\ang]
+\draw[quiet,dashed] (-1.57,0)--(0,0) (0,-1.57)--(0,0);
+\draw[ink,-{Stealth[length=2mm]},thick] (0,0)--(1.65,0);
+\draw[aqua!65!ink,-{Stealth[length=2mm]},thick] (0,0)--(0,1.65);
+\node[fill=ink,circle,text=white,inner sep=1.7pt] at (1.92,0){$1$};
+\node[fill=aqua!65!ink,circle,text=white,inner sep=1.7pt] at (0,1.92){$2$};
+\end{scope}
+\fill[accent] (-.24,0)--(.12,.105)--(1.41,0)--(.12,-.105)--cycle;
+\filldraw[ink,fill=white,thick] (0,0) circle (.073);
+\node[above] at (0,2.35){$\theta=\ang^\circ$};
+\end{scope}}
+\node at (0,-2.43){$x=(1,0)$};
+\node at (5,-2.43){$x=(1/\sqrt{2},-1/\sqrt{2})$};
+\node at (10,-2.43){$x=(0,-1)$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 6.2\quad \textcolor{quiet}{第 6.4 节}\hfill\textcolor{accent}{合订版正文第 126 页}}\par
+\vspace{1mm}
+{\small 两条正轴随刻度盘逆时针转过直角。每个盘下写出固定单位向量在当时基底中的分量。分量差为非零量，校正基底后的向量差为零。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 7 章　两路输入的总和能替代它们的乘积吗？}{plate07}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 7 章\quad 语义关系、通信网络与物理实施\hfill\textcolor{accent}{07\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 两路输入的总和能替代它们的乘积吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}
+\fill[pale] (0,0) rectangle (4.3,4.3);
+\draw[quiet] (0,4.3)--(4.3,4.3)--(4.3,0);
+\draw[ink,-{Stealth}] (0,0)--(4.97,0) node[right]{$u$};
+\draw[ink,-{Stealth}] (0,0)--(0,4.94) node[left]{$v$};
+\draw[ink,densely dotted] (0,2.15) node[left]{$1/2$}--(2.15,2.15)--(2.15,0) node[below]{$1/2$};
+\draw[ink,very thick] (0,4.3)--(4.3,0);
+\node[rotate=-45,above] at (1.04,3.26){$u+v=1$};
+\fill[ink] (0,4.3) circle(2.4pt) node[left]{$1$};
+\fill[ink] (4.3,0) circle(2.4pt) node[below]{$1$};
+\fill[accent] (2.15,2.15) circle(3pt) node[right=4pt,text=accent]{均分};
+\node[below left] at (0,0){$0$};
+\node at (2.15,-.96){输入平面};
+\end{scope}
+\begin{scope}[xshift=7.23cm]
+\draw[ink,-{Stealth}] (0,-.25)--(0,4.94) node[left]{$F$};
+\draw[ink,-{Stealth}] (-.1,0)--(6.16,0) node[right]{$u$};
+\fill[aqua!14] (0,0) -- plot[domain=0:1,samples=80] ({5.5*\x},{14*\x*(1-\x)}) --cycle;
+\draw[quiet,dashed] (0,3.5) node[left]{$1/4$}--(2.75,3.5)--(2.75,0) node[below]{$1/2$};
+\draw[accent,very thick] plot[domain=0:1,samples=80] ({5.5*\x},{14*\x*(1-\x)});
+\draw[ink!70!aqua,line width=1.7pt] (0,0)--(5.5,0);
+\fill[accent] (2.75,3.5) circle(3pt) node[above=3pt,text=accent]{$F_{\mathrm H}=u(1-u)$};
+\fill[ink] (0,0) circle (2.4pt) node[below left]{$0$};
+\fill[ink] (5.5,0) circle (2.4pt) node[below]{$1$};
+\node at (4.04,.52){$F_{\mathrm P}=0$};
+\node at (2.75,-.96){沿等和线的报告};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 7.2\quad \textcolor{quiet}{第 7.3 节}\hfill\textcolor{accent}{合订版正文第 146 页}}\par
+\vspace{1mm}
+{\small 固定 $u+v=1$。乘积装置在均分时给出四分之一，取正部的和量装置始终给出零。任意只读取和量的装置在此线上都只能给出常数。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 8 章　两台仪器朝向接近时，漏掉了哪个方向？}{plate08}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 8 章\quad 局部内容的几何组织\hfill\textcolor{accent}{08\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 两台仪器朝向接近时，漏掉了哪个方向？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \xx/\ang in {0/90,7.2/20}{
+\begin{scope}[xshift=\xx cm]
+\begin{scope}
+\clip (-2.58,-2.49) rectangle (2.58,2.49);
+\fill[aqua!25] (-.38,-2.5) rectangle (.38,2.5);
+\fill[accent!17,rotate=\ang] (-.38,-3.7) rectangle (.38,3.7);
+\begin{scope}
+\clip (-.38,-2.5) rectangle (.38,2.5);
+\fill[ink!85,rotate=\ang] (-.38,-3.7) rectangle (.38,3.7);
+\end{scope}
+\foreach \side in {-.38,.38}{
+\draw[aqua!60!ink] (\side,-2.5)--(\side,2.5);
+\draw[accent,rotate=\ang] (\side,-3.7)--(\side,3.7);}
+\end{scope}
+\pgfmathsetmacro{\Hh}{.38*(1+cos(\ang))/sin(\ang)}
+\draw[quiet,thin,-{Stealth}] (-2.58,0)--(2.64,0) node[right]{$\delta x_1$};
+\draw[quiet,thin,-{Stealth}] (0,-2.49)--(0,2.61) node[above]{$\delta x_2$};
+\draw[white,thick] (-.12,0)--(.12,0) (0,-.12)--(0,.12);
+\draw[ink,densely dotted] (-.38,\Hh)--(1.53,\Hh) (.38,-\Hh)--(1.53,-\Hh);
+\draw[ink,{Stealth}-{Stealth}] (1.49,-\Hh)--(1.49,\Hh);
+\node at (0,-2.96){$\theta=\ang^\circ$};
+\end{scope}}
+\node[anchor=west] at (1.57,.64){$2\epsilon$};
+\node[anchor=west] at (8.75,1.1){$\approx 11.34\epsilon$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 8.3\quad \textcolor{quiet}{第 8.5 节}\hfill\textcolor{accent}{合订版正文第 175 页}}\par
+\vspace{1mm}
+{\small 两台仪器的误差上限均为 $\epsilon$，深色交集给出相容的速度偏差。夹角从直角缩至二十度，第二分量的允许全宽约增至原来的 $5.67$ 倍。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 9 章　圆柱面上的两点之间有几条最短路？}{plate09}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 9 章\quad 度量从何而来\hfill\textcolor{accent}{09\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 圆柱面上的两点之间有几条最短路？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}
+\fill[pale] (-2,4)--(-2,0) arc[start angle=180,end angle=360,x radius=2cm,y radius=.59cm]--(2,4)--cycle;
+\draw[quiet,thick] (-2,4)--(-2,0) arc[start angle=180,end angle=360,x radius=2cm,y radius=.59cm]--(2,4);
+\draw[quiet,densely dotted] (-2,0) arc[start angle=180,end angle=0,x radius=2cm,y radius=.59cm];
+\filldraw[fill=aqua!15,draw=ink,thick] (0,4) ellipse (2 and .59);
+\draw[quiet,dashed] (0,0)--(0,4);
+\draw[ink,dashed] (-2,2)--(2,2);
+\draw[accent,very thick] (-2,2) arc[start angle=180,end angle=360,x radius=2cm,y radius=.59cm];
+\draw[aqua!60!ink,very thick,dashed] (-2,2) arc[start angle=180,end angle=0,x radius=2cm,y radius=.59cm];
+\draw[ink,thick] (0,4)--(2,4) node[pos=.5,above]{$R$};
+\fill[ink] (0,4) circle(1.8pt);
+\node[below,fill=pale,inner sep=1pt] at (0,1.19){内部直径 $2R$};
+\fill[ink] (-2,2) circle (2.8pt) node[left]{$A$};
+\fill[ink] (2,2) circle (2.8pt) node[right]{$B$};
+\end{scope}
+\begin{scope}[xshift=4.27cm]
+\fill[pale] (0,0) rectangle (7.3,4);
+\draw[ink,thick] (0,0)--(7.3,0) (0,4)--(7.3,4);
+\foreach \x in {0,7.3}{
+\draw[quiet,dashed] (\x,0)--(\x,4);
+\foreach \y in {.8,3.2}{\draw[quiet,thick] ({\x-.1},{\y-.1})--(\x,{\y+.07})--({\x+.1},{\y-.1});}
+\fill[ink] (\x,2) circle (2.7pt) node[above=3pt]{$B$};}
+\draw[accent,very thick,-{Stealth}] (3.65,2)--(.11,2) node[midway,below,text=accent]{$\pi R$};
+\draw[aqua!60!ink,very thick,dashed,-{Stealth}] (3.65,2)--(7.19,2) node[midway,below]{$\pi R$};
+\fill[ink] (3.65,2) circle (2.8pt) node[above=3pt]{$A$};
+\draw[quiet,{Stealth}-{Stealth}] (0,-.44)--(7.3,-.44) node[midway,fill=white]{$2\pi R$};
+\node at (3.65,4.47){同一柱面的展开图};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 9.2\quad \textcolor{quiet}{第 9.5 节}\hfill\textcolor{accent}{合订版正文第 197 页}}\par
+\vspace{1mm}
+{\small 柱面两点等高且相隔半周。橙色实线与青色虚线表示两条不同的最短贴面路径，穿过柱内的直径不属于面上可行路径。两图为示意，比例不同。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 10 章　合成向量为零时，方向仍有规律吗？}{plate10}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 10 章\quad 跨载体观测与全息表征假说\hfill\textcolor{accent}{10\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 合成向量为零时，方向仍有规律吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \xx/\yy in {0/0,0/3.18,6.04/0,6.04/3.18}{
+\begin{scope}[shift={(\xx,\yy)}]
+\filldraw[fill=pale,draw=quiet] (0,0) circle (1.13);
+\foreach \j in {0,30,...,330}{\draw[quiet] (\j:1.03)--(\j:1.13);}
+\draw[quiet!55] (-1,0)--(1,0) (0,-1)--(0,1);
+\fill[ink] (0,0) circle(1.45pt);
+\end{scope}}
+\foreach \i in {0,180}{
+\draw[accent,very thick,-{Stealth}] (0,3.18)--++(\i:1.07);
+\draw[accent,very thick,-{Stealth}] (6.04,0)--++(\i:1.07);}
+\foreach \i in {0,90,180,270}{\draw[ink,very thick,-{Stealth}] (0,0)--(\i:1.08);}
+\draw[accent,line width=1.7pt,-{Stealth[length=3mm]}] (6.04,3.18)--(7.12,3.18);
+\node[anchor=east] at (-1.55,3.18){两组等量};
+\node[anchor=east] at (-1.55,0){四组等量};
+\node at (0,4.9){原相位 $\theta$};
+\node at (6.04,4.9){倍角 $2\theta$};
+\node[right] at (1.35,3.18){$R_1=0$};
+\node[right] at (1.35,0){$R_1=0$};
+\node[right,text=accent] at (7.39,3.18){$R_2=1$};
+\node[right] at (7.39,0){$R_2=0$};
+\node at (6.04,2.6){全重合};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 10.1\quad \textcolor{quiet}{第 10.3 节}\hfill\textcolor{accent}{合订版正文第 209 页}}\par
+\vspace{1mm}
+{\small 等量相位组的方向合成。上排取零度与一百八十度，下排每隔九十度取一组。每支箭头表示一个不同方向，倍角图中相同方向合并绘出。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 11 章　同一份载荷，为什么有时要传四轮？}{plate11}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 11 章\quad 局部更新怎样组成一次网络演化\hfill\textcolor{accent}{11\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 同一份载荷，为什么有时要传四轮？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\node[font=\bfseries\sffamily] at (2.85,4.75) {逐件附带字段};
+\node[font=\bfseries\sffamily] at (10.65,4.75) {由专线与协议补足};
+\foreach \i/\y in {1/3.45,2/2.35,3/1.25,4/.15}{
+\node[anchor=east,text=quiet] at (-.18,\y+.36){第\i 轮};
+\draw[ink,fill=pale] (0,\y) rectangle (5.7,\y+.72);}
+\foreach \x in {0,7.8}{
+\filldraw[draw=ink,fill=aqua!33] (\x,3.45) rectangle ++(5.7,.72);
+\foreach \b [count=\j from 0] in {1,0,0,1,1,0,1,0}{
+\node at (\x+.35625+.7125*\j,3.81) {$\b$};
+\draw[ink!40] (\x+.7125*\j,3.45)--++(0,.72);}}
+\foreach \y/\a/\b in {2.35/来源/目的地,1.25/序号/版本}{
+\draw[ink] (2.85,\y)--++(0,.72);
+\node at (1.425,\y+.36) {\a};
+\node at (4.275,\y+.36) {\b};}
+\node at (2.85,.51) {有效期限};
+\foreach \y/\t in {2.71/固定收发两端,1.61/共同轮次与版本,.51/预先约定的期限}{
+\draw[quiet,dashed,rounded corners=2pt] (7.8,\y-.36) rectangle ++(5.7,.72);
+\node[text=quiet] at (10.65,\y) {\t};
+\draw[->,accent,thick] (5.95,\y)--(7.55,\y);}
+\node[text=accent] at (2.85,-.45) {传送 $32$ 位};
+\node[text=accent] at (10.65,-.45) {传送 $8$ 位};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 11.2\quad \textcolor{quiet}{第 11.3 节}\hfill\textcolor{accent}{合订版正文第 231 页}}\par
+\vspace{1mm}
+{\small 每个实框占一轮，虚框由共同约定补足。无排队时，通用报文到第四轮才可核验，专线只需一轮。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 12 章　相差一轮的信号如何抵消？}{plate12}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 12 章\quad 时序路径与认知差异的保持\hfill\textcolor{accent}{12\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 相差一轮的信号如何抵消？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \x/\t in {0/持续阶跃,7.15/孤立脉冲}{
+\begin{scope}[shift={(\x,0)}]
+\node[font=\bfseries\sffamily] at (2.28,4.5){\t};
+\fill[pale] (-.37,-1.08) rectangle (2.05,3.98);
+\foreach \y/\n in {3/{x_k},.1/{y_k}}{
+\draw[->,quiet] (-.6,\y)--(5.15,\y) node[right] {$k$};
+\node[anchor=east] at (-.55,\y+.62) {$\n$};}
+\foreach \j in {0,1,2,3}{
+\node[below,text=quiet] at (1.4*\j,-1.12) {$\j$};
+\fill[ink] (1.4*\j,3) circle (1.7pt);
+\fill[ink] (1.4*\j,.1) circle (1.7pt);}
+\draw[ink,line width=1.4pt] (0,3)--(0,3.83);
+\fill[ink] (0,3.83) circle (2.6pt);
+\draw[accent,line width=1.4pt] (0,.1)--(0,1.06);
+\fill[accent] (0,1.06) circle (2.6pt) node[right] {$+1$};
+\ifdim\x pt=0pt\relax
+\foreach \j in {1,2,3}{
+\draw[ink,line width=1.4pt] (1.4*\j,3)--(1.4*\j,3.83);
+\fill[ink] (1.4*\j,3.83) circle (2.6pt);}
+\node at (2.33,1.94) {前两轮输出和 $=1$};
+\else
+\draw[accent,line width=1.4pt] (1.4,.1)--(1.4,-.86);
+\fill[accent] (1.4,-.86) circle (2.6pt) node[right] {$-1$};
+\node at (2.33,1.94) {前两轮输出和 $=0$};
+\fi
+\end{scope}}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 12.2\quad \textcolor{quiet}{第 12.5 节}\hfill\textcolor{accent}{合订版正文第 258 页}}\par
+\vspace{1mm}
+{\small 两支延迟相差一轮。只读 $k=2$ 的输出时两例相同，逐轮记录可见相反符号。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 13 章　连续位移能到达的地方，整步移动也能到达吗？}{plate13}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 13 章\quad 有限资源下的可达、维持与趋达\hfill\textcolor{accent}{13\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 连续位移能到达的地方，整步移动也能到达吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=4.3cm]
+\foreach \x/\lab in {-1/{-1},0/0,.5/{0.5},1/1}{
+\draw[densely dotted,quiet] (\x,-.28)--(\x,4.5);
+\node[below] at (\x,-.28) {$\lab$};}
+\foreach \y/\t in {4.2/{连续位移},3.1/{$u=+1$},2.2/{$u=0$},1.3/{$u=-1$},.3/{整数位移}}{
+\draw[quiet!60] (-1.23,\y)--(1.23,\y);
+\node[anchor=east] at (-1.24,\y){\t};}
+\draw[line width=5pt,aqua] (-1.1,4.2)--(1.1,4.2);
+\foreach \x/\y in {-1/3.1,0/2.2,1/1.3}{
+\draw[line width=5pt,ink] (\x-.1,\y)--(\x+.1,\y);
+\draw[line width=5pt,ink] (\x-.1,.3)--(\x+.1,.3);}
+\fill[accent] (.5,4.2) circle (3pt);
+\draw[accent,very thick] (.46,.13)--(.54,.47) (.46,.47)--(.54,.13);
+\draw[accent,->] (.5,3.76)--(.5,.69);
+\node[fill=white,text=accent] at (.5,2.64) {无可用刻度};
+\node[above] at (-1.1,4.35) {$-1.1$};
+\node[above] at (1.1,4.35) {$1.1$};
+\node[right] at (1.23,.3) {$x$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 13.1\quad \textcolor{quiet}{第 13.3 节}\hfill\textcolor{accent}{合订版正文第 277 页}}\par
+\vspace{1mm}
+{\small 目标半宽为 $0.2$，预留 $0.1$ 的扰动余量。连续位移能保护整段，整数位移只能保护三段，起点 $0.5$ 落在其中一处空隙内。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 14 章　一次检查怎样选出完好的执行器？}{plate14}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 14 章\quad 受限信息下的单点选择与分布式控制\hfill\textcolor{accent}{14\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 一次检查怎样选出完好的执行器？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\coordinate (A) at (3,4.55);
+\coordinate (B) at (.35,.1);
+\coordinate (C) at (5.65,.1);
+\draw[line width=3pt,aqua!85!ink] (B)--node[below=6pt,text=ink] {$U_g(z_a)$} (C);
+\draw[line width=3pt,accent] (A)--node[sloped,above=5pt,text=ink] {$U_g(z_b)$} (C);
+\draw[line width=3pt,ink] (B)--node[sloped,above=5pt,text=ink] {$U_g(z_c)$} (A);
+\foreach \v/\l in {A/a,B/b,C/c}{
+\node[circle,draw=ink,thick,fill=white,minimum size=.85cm] at (\v) {$\l$};}
+\node[align=center] at (3,1.55) {三者共用\\命令为空};
+\draw[quiet!45] (6.5,-.25)--(6.5,4.8);
+\node[font=\bfseries\sffamily] at (10.05,4.46) {只检查执行器 $a$};
+\foreach \y/\t/\l/\desc in {3.17/故障/b/{只余 $z_a$，可选 $b$ 或 $c$},1.16/完好/a/{仍有 $z_b,z_c$，均可选 $a$}}{
+\node[anchor=west] at (7,\y) {$a$ \t};
+\draw[->,ink] (9.05,\y)--(10.95,\y);
+\node[circle,fill=aqua!25,draw=ink,minimum size=.77cm] at (11.55,\y) {$\l$};
+\node[anchor=west,text=quiet] at (7,\y-.8) {\desc};}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 14.1\quad \textcolor{quiet}{第 14.1 节}\hfill\textcolor{accent}{合订版正文第 291 页}}\par
+\vspace{1mm}
+{\small 每条边的两个端点代表一种故障下的可用命令。检查 $a$ 的一位结果足以在剩余情形中选定一台完好的执行器。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 15 章　总是拒绝也能得到很高的正确率吗？}{plate15}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 15 章\quad 贯穿算例一　岔路口前的联合判断\hfill\textcolor{accent}{15\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 总是拒绝也能得到很高的正确率吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \xx/\th/\sc in {0/5/201,7.25/15/255}{
+\begin{scope}[shift={(\xx,0)}]
+\node at (2.16,4.85) {门槛 $\theta=\th$};
+\begin{scope}[x=.27cm,y=.27cm]
+\fill[pale] (0,0) rectangle (16,16);
+\ifnum\th=5
+\fill[aqua!65] (5,5) rectangle (16,16);
+\fill[accent!80] (0,5) rectangle (5,16);
+\else
+\fill[accent] (15,15) rectangle (16,16);
+\fi
+\draw[white,step=.27cm] (0,0) grid (16,16);
+\draw[ink!65] (0,0) rectangle (16,16);
+\draw[ink,thick] (0,\th)--(16,\th);
+\node[left] at (0,8) {甲};
+\node[below] at (8,0) {乙};
+\node[left] at (0,.5) {$0$};
+\node[left] at (0,15.5) {$15$};
+\node[below] at (.5,0) {$0$};
+\node[below] at (15.5,0) {$15$};
+\ifnum\th=5
+\node[fill=white,rounded corners=2pt] at (2.5,10.5) {$55$};
+\node[fill=white,rounded corners=2pt] at (10.5,10.5) {$121$};
+\node[fill=white,rounded corners=2pt] at (8,2.5) {$80$};
+\else
+\node[fill=white] at (8,8) {$255$};
+\draw[accent,->,thick] (10,12) node[left,fill=white] {唯一应放行} --(15.28,15.28);
+\fi
+\end{scope}
+\node at (2.16,-1.06) {正确 $\sc/256$};
+\end{scope}}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 15.1\quad \textcolor{quiet}{第 15.3 节}\hfill\textcolor{accent}{合订版正文第 317 页}}\par
+\vspace{1mm}
+{\small 乙的消息缺失时，按甲的报告选多数答案。橙格为误判，青格为正确放行，浅灰格为正确拒绝，门槛十五时没有一次正确放行。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 16 章　接近上限与真正触及上限有何区别？}{plate16}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 16 章\quad 弹性响应与塑性学习\hfill\textcolor{accent}{16\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 接近上限与真正触及上限有何区别？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=1.04cm,y=.59cm]
+\draw[->,quiet] (0,-.1)--(0,9.25) node[above] {$s_n$};
+\draw[->,quiet] (-.12,0)--(7.65,0) node[right] {$n$};
+\foreach \i in {0,...,7}{
+\node[below] at (\i,0) {$\i$};}
+\foreach \y in {4,7,8}{
+\draw[quiet,dashed] (0,\y) node[left] {$\y$}--(7.35,\y);}
+\draw[line width=1.4pt,ink] (0,0)--(1,4)--(2,6)--(3,7)--(4,7.5)--(5,7.75)--(6,7.875)--(7,7.9375);
+\draw[line width=1.4pt,accent] (3,7)--(7,7);
+\foreach \n/\v in {0/0,1/4,2/6,3/7,4/7.5,5/7.75,6/7.875,7/7.9375}{
+\fill[ink] (\n,\v) circle(2.2pt);}
+\foreach \n in {3,...,7}{\fill[accent] (\n,7) circle(2.3pt);}
+\draw[accent,->] (3.85,3.65) node[below,text=accent] {首次触边} --(3.06,6.75);
+\node[text=accent] at (6.13,6.22) {上限七};
+\node at (5.65,8.81) {上限八};
+\draw[quiet,thin] (3.65,6.68) rectangle (7.35,8.24);
+\end{scope}
+\draw[quiet,->] (7.69,4.51)--(8.5,4.51);
+\begin{scope}[shift={(8.85,.82)}]
+\node[font=\bfseries\sffamily] at (2.25,4.44) {上限八的余差 $8-s_n$};
+\foreach \n/\y/\l/\d in {4/3.35/3/2,5/2.35/1.5/4,6/1.35/.75/8,7/.35/.375/16}{
+\node[left] at (.25,\y) {$\n$};
+\fill[ink] (.45,\y-.19) rectangle ++(\l,.38);
+\node[right] at (.48+\l,\y) {$1/\d$};}
+\node[text=quiet] at (2.15,-.48) {左列为轮次};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 16.2\quad \textcolor{quiet}{第 16.4 节}\hfill\textcolor{accent}{合订版正文第 346 页}}\par
+\vspace{1mm}
+{\small 上限七时第三轮恰好触边。上限八等于未截断的固定点，放大末段后仍可见每轮余差减半。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 17 章　连接预算用尽以后，如何挪出一份资源？}{plate17}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 17 章\quad 贯穿算例二　有限连接预算下的结构记忆\hfill\textcolor{accent}{17\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 连接预算用尽以后，如何挪出一份资源？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=1.48cm,y=1.48cm]
+\fill[aqua!15] (-1.55,1.55)--(-1.55,-2.52)--(2.52,-2.52)--cycle;
+\draw[->,quiet] (-1.55,0)--(3.12,0) node[right] {$d_1$};
+\draw[->,quiet] (0,-2.56)--(0,1.58) node[above] {$d_2$};
+\draw[thick,ink!60] (-1.55,1.55)--(2.52,-2.52);
+\node[text=quiet] at (-.73,-1.92){可行};
+\node[text=quiet] at (1.64,1.06){超出预算};
+\draw[accent,-{Stealth[length=3mm]},line width=1.35pt] (0,0)--(2,-1);
+\draw[ink,-{Stealth[length=3mm]},line width=1.35pt] (0,0)--(1.5,-1.5);
+\draw[quiet,dashed,thick] (2,-1)--(1.5,-1.5);
+\draw[quiet] (1.61,-1.61)--(1.72,-1.5)--(1.61,-1.39);
+\node[above right,text=accent] at (2,-1) {$v$};
+\node[below left] at (1.5,-1.5) {$d$};
+\node[above right] at (0,0) {$0$};
+\end{scope}
+\begin{scope}[shift={(6,-.54)}]
+\node[anchor=west,font=\sffamily\bfseries] at (0,2.35){两条边的速度};
+\foreach \y/\t/\r/\s/\col in {1.28/申请/{(2,-1)}/{+1}/accent,0/扣除/{(0.5,0.5)}/{+1}/quiet,-1.28/投影/{(1.5,-1.5)}/{0}/ink}{
+\node[anchor=west,text=\col] at (0,\y) {\t};
+\node[text=\col] at (2.52,\y) {$\r$};
+\node[text=\col] at (4.77,\y) {$\s$};}
+\draw[ink!45] (0,-.62)--(5.29,-.62);
+\node[text=quiet] at (4.77,2.35){总量};
+\node[anchor=west] at (0,-2.37){边界满足 $d_1+d_2=0$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 17.1\quad \textcolor{quiet}{第 17.3 节}\hfill\textcolor{accent}{合订版正文第 364 页}}\par
+\vspace{1mm}
+{\small 仅总预算饱和且成本相同时，允许速度位于阴影半平面。申请点离边界最近的点实现等量转让。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 18 章　少读一位，能否还原原来的消息？}{plate18}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 18 章\quad 记忆的形成、重建与遗忘\hfill\textcolor{accent}{18\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 少读一位，能否还原原来的消息？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[thick]
+\foreach \y in {0,3.25}{
+\draw[quiet!60] (0,\y)--(4.2,\y)--(6.35,\y+1.86)--(2.15,\y+1.86)--cycle;}
+\foreach \x/\y/\pr/\a/\b in {0/0/00/ink/accent,4.2/0/10/accent/ink,2.15/1.86/01/accent/ink,6.35/1.86/11/ink/accent}{
+\draw[aqua!80!ink,very thick] (\x,\y)--++(0,3.25);
+\node[fill=\a,text=white,rounded corners=2pt,inner sep=3.8pt] at (\x,\y){$\pr 0$};
+\node[fill=\b,text=white,rounded corners=2pt,inner sep=3.8pt] at (\x,\y+3.25){$\pr 1$};}
+\end{scope}
+\begin{scope}[shift={(8.1,0)}]
+\node[anchor=west,font=\bfseries\sffamily] at (0,4.91) {只给提示 $10$};
+\fill[ink] (.2,3.82) circle (3pt);
+\node[anchor=west] at (.47,3.82) {旧表取 $101$，补 $1$};
+\fill[accent] (.2,2.77) circle (3pt);
+\node[anchor=west] at (.47,2.77) {新表取 $100$，补 $0$};
+\draw[quiet!40] (0,2.07)--(4.76,2.07);
+\node[anchor=west] at (0,1.35) {两张表等可能};
+\node[anchor=west] at (0,.48) {不知表别时正确率至多 $1/2$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 18.1\quad \textcolor{quiet}{第 18.2 节}\hfill\textcolor{accent}{合订版正文第 384 页}}\par
+\vspace{1mm}
+{\small 横向与斜向分别改变第一位和第二位，竖向改变第三位。每条竖棱上恰有一个偶校验词和一个奇校验词。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 19 章　重建误差相同，应该援助哪一侧？}{plate19}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 19 章\quad 几何折叠、抽象与可解边界\hfill\textcolor{accent}{19\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 重建误差相同，应该援助哪一侧？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \x/\a/\b/\head/\note in {0/5/3/{记录一 $(5,3)$}/右侧较低,5/4/4/{重建 $(4,4)$}/两侧相等,10/3/5/{记录二 $(3,5)$}/左侧较低}{
+\begin{scope}[shift={(\x,0)}]
+\node at (1.55,4.34) {\head};
+\foreach \j in {1,...,\a}{
+\filldraw[fill=ink!85,draw=white] (.31,.71*\j-.71) rectangle ++(1.03,.71);}
+\foreach \j in {1,...,\b}{
+\filldraw[fill=aqua!82,draw=white] (1.76,.71*\j-.71) rectangle ++(1.03,.71);}
+\draw[thick,ink] (0,0)--(3.1,0);
+\node[below] at (.82,-.07) {左};
+\node[below] at (2.28,-.07) {右};
+\node[text=quiet] at (1.55,-1.15) {\note};
+\end{scope}}
+\draw[accent,dashed,thick] (-.09,2.84)--(13.2,2.84);
+\draw[->,accent,very thick] (3.12,1.46)--(4.89,1.46);
+\draw[->,accent,very thick] (9.98,1.46)--(8.21,1.46);
+\node[text=accent] at (4,2.03) {均分};
+\node[text=accent] at (9.1,2.03) {均分};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 19.3\quad \textcolor{quiet}{第 19.4 节}\hfill\textcolor{accent}{合订版正文第 417 页}}\par
+\vspace{1mm}
+{\small 两组数据均按平均值重建，平方误差之和都为二，却再也看不出哪侧更需要援助。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 20 章　压差减半时，还剩多少差异储能？}{plate20}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 20 章\quad 拓扑重构与跨模式继承\hfill\textcolor{accent}{20\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 压差减半时，还剩多少差异储能？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[line width=1.1pt,draw=ink]
+\draw (0,2.16)--(0,4.04)--(1.56,4.04) (3.02,4.04)--(4.57,4.04)--(4.57,2.16);
+\draw[draw=accent,fill=accent!10] (1.56,3.8) rectangle (3.02,4.28);
+\node[above,text=accent] at (2.29,4.3) {$R$};
+\draw (0,1.82)--(0,.53)--(4.57,.53)--(4.57,1.82);
+\foreach \x in {0,4.57}{
+\draw (\x-.45,2.16)--(\x+.45,2.16) (\x-.45,1.82)--(\x+.45,1.82);}
+\node[right] at (.5,2) {$C$};
+\node[left] at (4.07,2) {$C$};
+\node[above] at (0,4.3) {$3\,\mathrm V$};
+\node[above] at (4.57,4.3) {$1\,\mathrm V$};
+\draw[->,accent] (1.47,3.19)--(3.08,3.19) node[midway,below] {$I$};
+\fill[ink] (2.29,.53) circle(2pt);
+\node[below] at (2.29,.37) {共用负端};
+\end{scope}
+\begin{scope}[shift={(7,0)},x=3.25cm,y=2cm]
+\draw[->,quiet] (0,.12)--(1.96,.12) node[below left] {$t/(RC)$};
+\draw[->,quiet] (0,.12)--(0,2.63);
+\node[above] at (0,2.63) {电压（伏）};
+\foreach \y/\v in {.36/1,1.36/2,2.36/3}{
+\draw[dotted,quiet] (0,\y) node[left] {$\v$}--(1.92,\y);}
+\draw[ink,very thick,domain=0:1.85,samples=55] plot (\x,{1.36+exp(-2*\x)});
+\draw[aqua!80!ink,very thick,domain=0:1.85,samples=55] plot (\x,{1.36-exp(-2*\x)});
+\draw[accent,dashed,thick] (.34657,.12)--(.34657,2.39);
+\foreach \y in {.86,1.86}{\fill[accent] (.34657,\y) circle (2pt);}
+\node[below] at (.34657,.09) {$\ln(2)/2$};
+\node[text=accent] at (1.16,2.12) {此时 $D(t)/D(\infty)=3/4$};
+\node[text=quiet] at (1.32,.63) {电压趋于 $2$ 伏};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 20.2\quad \textcolor{quiet}{第 20.5 节}\hfill\textcolor{accent}{合订版正文第 442 页}}\par
+\vspace{1mm}
+{\small 两电容相等。右图虚线处压差减半，差异储能只余初值的四分之一。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 21 章　留任者都退步了，为什么总体成绩提高了？}{plate21}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 21 章\quad 生命周期、发育和代际可塑性\hfill\textcolor{accent}{21\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 留任者都退步了，为什么总体成绩提高了？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=1cm,y=6.5cm]
+\node[font=\bfseries\sffamily] at (2.16,1.03) {两期成员};
+\foreach \x/\t in {0/前期,4.15/后期}{
+\draw[quiet!50] (\x,.25)--(\x,.95);
+\node[below] at (\x,.24) {\t};}
+\foreach \a/\b in {.7/.6,.9/.8}{
+\draw[accent,thick,-{Stealth[length=2.3mm]}] (.1,\a)--(4.02,\b);
+\fill[accent] (0,\a) circle (2.6pt);
+\fill[accent] (4.15,\b) circle (2.6pt);
+\node[left] at (0,\a) {$0\a$};
+\node[right] at (4.15,\b) {$0\b$};}
+\foreach \y in {.3,.5}{
+\draw[quiet,thick] (-.085,\y-.013)--(.085,\y+.013) (-.085,\y+.013)--(.085,\y-.013);
+\node[left] at (-.04,\y) {$0\y$};
+\node[right,text=quiet] at (.13,\y){退出};}
+\foreach \x in {4.03,4.27}{\fill[aqua!80!ink] (\x,.9) circle(2.5pt);}
+\node[left] at (3.9,.91){新人两名};
+\node[right] at (4.32,.91){$0.9$};
+\draw[ink,dashed,thick] (0,.6)--(4.15,.8);
+\node[left] at (0,.6) {$0.6$};
+\node[text=accent] at (1.24,.76) {留任};
+\end{scope}
+\begin{scope}[shift={(6.68,1.3)},x=1.31cm,y=9cm]
+\node[font=\bfseries\sffamily] at (2.08,.6) {总体均值的分解};
+\foreach \x/\v/\w/\t/\r/\c in {0/0/.2/前期/{0.6}/ink,1/.1/.2/留任/{-0.1}/accent,2/.1/.3/退出/{+0.2}/aqua,3/.3/.4/加入/{+0.1}/aqua,4/0/.4/后期/{0.8}/ink}{
+\fill[\c] (\x-.32,\v) rectangle (\x+.32,\w);
+\node[above] at (\x,\w) {$\r$};
+\node[below] at (\x,-.02) {\t};}
+\foreach \x/\y in {0/.2,1/.1,2/.3,3/.4}{
+\draw[quiet,densely dotted] (\x+.32,\y)--(\x+.68,\y);}
+\draw[quiet] (-.4,0)--(4.4,0);
+\node[below] at (2,-.092) {柱底基准为 $0.4$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 21.2\quad \textcolor{quiet}{第 21.4 节}\hfill\textcolor{accent}{合订版正文第 461 页}}\par
+\vspace{1mm}
+{\small 按人等权时，留任者各下降十个百分点，退出与加入合计抬高三十个百分点。虚线只连接两期总体均值。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 22 章　时钟挪动八分之一秒，能分开哪两种振动？}{plate22}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 22 章\quad TDCI 与现实信息的内部形成\hfill\textcolor{accent}{22\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 时钟挪动八分之一秒，能分开哪两种振动？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=4.2cm,y=1.75cm]
+\fill[pale] (0,-1.08) rectangle (2,1.08);
+\foreach \q in {0,0.5,1,1.5,2}{
+  \draw[quiet!40] (\q,1.08)--(\q,-1.08) node[below,text=ink]{\q};}
+\draw[quiet!60](0,0)--(2,0);
+\foreach \q in {-1,0,1}\node[left] at (0,\q){$\q$};
+\draw[ink,very thick,domain=0:2,samples=170]plot (\x,{cos(180*\x)});
+\draw[aqua!85!ink,line width=1.35pt,densely dashed,domain=0:2,samples=210]plot (\x,{cos(540*\x)});
+\foreach \q/\h in {0/1,.5/0,1/-1,1.5/0,2/1}\fill[ink] (\q,\h) circle(2.7pt);
+\draw[accent,dashed,thick] (.125,-1.08)--(.125,1.2);
+\foreach \h in {.92388,.38268}\fill[accent] (.125,\h) circle(2.4pt);
+\draw[ink,very thick] (0,1.35)--(.15,1.35)node[right]{每秒半周};
+\draw[aqua!85!ink,very thick,densely dashed](1.1,1.35)--(1.25,1.35)node[right,text=ink]{每秒一点五周};
+\node at (1,-1.56){原时钟采样时刻（秒）};
+\end{scope}
+\fill[accent!6,rounded corners=4pt](9.15,-1.9)rectangle(13.15,1.9);
+\node[accent]at(11.15,2.35){延后 $1/8$ 秒};
+\draw[quiet!40](9.7,-1.5)--(9.7,1.5);
+\foreach \v/\h/\c in {0.924/1.272/ink,0.383/-.351/aqua!85!ink}{
+ \draw[\c,very thick](9.7,\h)--(11.5,\h)node[right,text=ink]{$\v$};
+ \fill[accent](9.7,\h)circle(2.4pt);}
+\draw[accent,{Stealth}-{Stealth}] (10.55,-.32)--(10.55,1.24)node[midway,right]{差约 $0.54$};
+\node[quiet]at(11.15,-1.22){首个附加读数};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 22.3\quad \textcolor{quiet}{第 22.2 节}\hfill\textcolor{accent}{合订版正文第 476 页}}\par
+\vspace{1mm}
+{\small 同一时钟下的混叠。两种余弦在半秒格点上完全相同，平移后的第一次采样已能区分这两个候选。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 23 章　提升速度越快，为什么允许的推力越小？}{plate23}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 23 章\quad TECI 与现实因果作用\hfill\textcolor{accent}{23\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 提升速度越快，为什么允许的推力越小？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale](-.1,-.12)rectangle(3.9,4.75);
+\foreach \z in {.4,2.25}\draw[quiet!60,line width=3pt](\z,.2)--(\z,4.3);
+\draw[ink,line width=2pt](.15,4.3)--(2.5,4.3);
+\draw[ink,thick,fill=white](1.33,3.93)circle(.37);
+\fill[ink](1.33,3.93)circle(.09);
+\draw[ink,-Stealth] (1.33,3.68) arc[start angle=-90,end angle=-290,radius=.25];
+\draw[ink,thick](.96,3.93)--(.96,2.28);
+\draw[ink,fill=aqua!35] (.4,1.15)rectangle(2.25,2.28);
+\node at(1.32,1.72){$m$};
+\draw[accent,-Stealth,very thick](1.32,1.94)--(1.32,3.35)node[right]{$F$};
+\draw[ink,-Stealth,very thick](1.32,1.46)--(1.32,.38)node[right]{$mg$};
+\draw[-Stealth,aqua!65!ink,very thick](2.88,1.17)--(2.88,3.53)node[midway,right]{$v$};
+\node at(1.9,-.58){沿导轨上升};
+\begin{scope}[shift={(5.55,.2)},x=2.3cm,y=3.45cm]
+\fill[aqua!18](0,0)--(0,1)--(1,1)--plot[domain=1:3,samples=80](\x,{1/\x})--(3,0)--cycle;
+\draw[-Stealth](0,0)--(3.35,0)node[below]{$v/v_\ast$};
+\draw[-Stealth](0,0)--(0,1.3)node[left]{$F/F_{\max}$};
+\draw[quiet,densely dashed](0,.5)node[left]{$1/2$}--(2,.5)--(2,0)node[below]{$2$};
+\draw[quiet,densely dashed](1,0)node[below]{$1$}--(1,1);
+\draw[ink,very thick](0,1)node[left]{$1$}--(1,1);
+\draw[accent,very thick,domain=1:3,samples=80]plot(\x,{1/\x});
+\fill[ink](1,1)circle(2.6pt);\fill[accent](2,.5)circle(2.6pt);
+\node at(.5,1.13){推力上限};
+\node[accent] at(2.2,.82){功率上限};
+\node at(1.45,.24){可用推力};
+\node at(1.5,-.25){$v_\ast=\eta P_{\max}/F_{\max}$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 23.2\quad \textcolor{quiet}{第 23.3 节}\hfill\textcolor{accent}{合订版正文第 498 页}}\par
+\vspace{1mm}
+{\small 上升时的推力包络。给定效率上界与峰值功率，阴影以上的工作点不可达，阴影内还须满足负载和制动条件。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 24 章　绕一圈回到原点，读数能合得上吗？}{plate24}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 24 章\quad 双循环的几何对齐与局部通信\hfill\textcolor{accent}{24\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 绕一圈回到原点，读数能合得上吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\node at(2.7,4.65){一次换向};
+\node at(10.1,4.65){三次同向平移};
+\draw[quiet!40](6.4,-.15)--(6.4,4.8);
+\foreach \a/\b in {0/1,7.4/2}{
+ \begin{scope}[shift={(\a,0)}]
+ \foreach \j/\k in {0/1,1/2,2/3,3/1}{
+ \draw[quiet!55] (1.8*\j,.35)--(1.8*\j,4);
+ \node at(1.8*\j,0){$x_{\k}$};}
+ \end{scope}}
+\draw[ink,thick](0,2.15)--(5.4,2.15)node[right]{$0$};
+\draw[ink,very thick](0,3.45)--(3.6,3.45);
+\draw[accent,very thick](3.6,3.45)--(5.4,.85);
+\foreach \j in {0,1.8,3.6}\fill[ink](\j,3.45)circle(2.6pt)node[above]{$a$};
+\fill[accent](5.4,.85)circle(2.6pt)node[right]{$-a$};
+\draw[accent,densely dashed](3.68,3.45)--(5.4,3.45);
+\node[accent]at(4.75,3.87){换向};
+\node[quiet]at(1.8,1.62){零线保持不动};
+\begin{scope}[shift={(7.4,0)}]
+\draw[ink,very thick](0,.75)--(5.4,3.6);
+\draw[quiet,dashed](0,.75)--(5.4,.75);
+\foreach \j/\h in {0/.75,1.8/1.7,3.6/2.65,5.4/3.6}\fill[ink](\j,\h)circle(2.6pt);
+\foreach \j/\h in {.9/1.225,2.7/2.175,4.5/3.125}\node[above left,accent]at(\j,\h){$+1$};
+\draw[accent,{Stealth}-{Stealth},thick](5.65,.75)--(5.65,3.6)node[midway,right]{$3$};
+\end{scope}
+\node at(2.7,-.65){闭合条件 $a=-a$};
+\node at(10.1,-.65){闭合条件 $a=a+3$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 24.1\quad \textcolor{quiet}{第 24.4 节}\hfill\textcolor{accent}{合订版正文第 521 页}}\par
+\vspace{1mm}
+{\small 从第一个节点出发，依次按各边的零残差要求传递读数。末列回到同一节点，左例仅有零解，右例不存在精确解。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 25 章　物料已经流过，为什么账上还没记到？}{plate25}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 25 章\quad 子系统组合与空间层级\hfill\textcolor{accent}{25\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 物料已经流过，为什么账上还没记到？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=1.09cm]
+\foreach \x/\t in {0/0,2/0.10,4/0.20,6/0.30,8/0.40,10/0.50}{
+ \draw[quiet!35](\x,1.06)--(\x,4.48)node[above,text=ink]{$\t$};}
+\node[right]at(10.45,4.68){秒};
+\node[left]at(-.1,3.76){左侧};
+\node[left]at(-.1,1.6){右侧};
+\foreach \i in {0,2,4,6,8}{
+  \draw[ink,fill=pale](\i,3.29)rectangle(\i+2,4.23);
+  \ifnum\i=4
+   \node at(4.5,3.76){\footnotesize $0.25$};
+   \node at(5.5,3.76){\footnotesize $0.25$};
+ \else \node at(\i+1,3.76){$0.5$};\fi}
+\foreach \i in {0,5}{
+ \draw[ink,fill=aqua!15](\i,1.12)rectangle(\i+5,2.06);
+ \node at(\i+2.5,1.59){应收 $1.25$};}
+\fill[aqua!65!ink](0,2.48)rectangle(4,2.88);
+\fill[accent](4,2.48)rectangle(5,2.88);
+\fill[quiet!18](5,2.48)rectangle(10,2.88);
+\draw[accent,densely dashed,line width=1pt](5,.78)--(5,4.98)node[above]{$0.25$};
+\draw[accent,thick](4.5,2.45)--(4.5,.6)--(5.5,.23)node[right]{已流过，未入账 $0.25$};
+\node at(2,.22){已入账 $1.00$};
+\draw[aqua!70!ink,thick](2,.56)--(2,1.03);
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 25.2\quad \textcolor{quiet}{第 25.4 节}\hfill\textcolor{accent}{合订版正文第 539 页}}\par
+\vspace{1mm}
+{\small 恒定通量下的两种结算时钟。半秒累计量相同，四分之一秒时已完成的整笔记录却少于当时的实际交换量。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 26 章　最初的均值和二阶矩相同，第二步会怎样？}{plate26}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 26 章\quad 空间粗粒化与宏观节点\hfill\textcolor{accent}{26\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 最初的均值和二阶矩相同，第二步会怎样？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\node at(2.7,4.45){两组的初始意见};
+\foreach \i/\n in {3/甲,1/乙}{
+ \draw[quiet] (0,\i)--(5.4,\i);
+ \node[left]at(-.15,\i){\n};
+ \foreach \j/\h in {0/-1,2.7/0,5.4/1}\draw[quiet](\j,\i)--++(0,-.1)node[below,text=ink]{$\h$};}
+\foreach \j/\h in {0/3.23,2.7/3.23,2.7/3.66,5.4/3.23}\fill[ink](\j,\h)circle(.19);
+\foreach \j/\h in {.791/1.23,.791/1.66,4.609/1.23,4.609/1.66}\fill[accent](\j,\h)circle(.19);
+\node[quiet]at(2.7,-.15){均值 $0$，二阶矩 $1/2$};
+\draw[quiet!35](6.25,-.3)--(6.25,4.7);
+\node at(10.1,4.45){两次刺激均为 $1/2$};
+\foreach \q/\h in {2.28/乙,3.62/甲}{
+ \node[left]at(7.7,\q){\h};}
+\draw[ink,line width=2.8pt](8,3.62)--(9.1,3.62)node[above]{$7/16$};
+\draw[accent,line width=2.8pt](8,2.28)--(11.3,2.28)node[above]{$15/32$};
+\draw[quiet,dashed](10.2,1.17)--(10.2,3.95);
+\draw[quiet,-Stealth](8,1.42)--(12.85,1.42);
+\foreach \j/\h in {8/27,10.2/29,12.4/31}\draw[quiet](\j,1.52)--(\j,1.31)node[below,text=ink]{$\h/64$};
+\node at(10.2,.25){第二步均值（局部放大）};
+\node[quiet]at(10.2,-.24){虚线门槛 $29/64$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 26.3\quad \textcolor{quiet}{第 26.5 节}\hfill\textcolor{accent}{合订版正文第 562 页}}\par
+\vspace{1mm}
+{\small 四阶矩的差异传到第二步。取门槛为 $29/64$，两组在第一步的均值都为 $1/4$，第二步只有乙组越过门槛。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 27 章　离开平衡位置同样远，回程也一样快吗？}{plate27}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 27 章\quad 多时间尺度与内生记忆\hfill\textcolor{accent}{27\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 离开平衡位置同样远，回程也一样快吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\node at(2.8,4.75){偏差坐标 $e/a$};
+\fill[pale](.2,.8)rectangle(5.8,4.18);
+\draw[accent,dashed](.2,.8)--(.2,4.18);
+\draw[ink,thick](3,.8)--(3,4.18);
+\draw[quiet](.2,2.5)--(5.8,2.5);
+\foreach \p/\z in {.2/-2,1.6/-1,3/0,4.4/1}
+ \draw[quiet](\p,2.42)--(\p,2.58)node[above right,text=ink]{$\z$};
+\foreach \a/\b/\y/\clr in {1.6/2.3/3.6/accent,4.4/3.7/1.45/ink}{
+ \draw[\clr,thick,fill=white](\a,\y)circle(2.6pt);
+ \draw[\clr,-Stealth,line width=1.3pt](\a,\y)--(\b,\y);}
+\node[accent] at(1.5,.34){排斥平衡};
+\node at(4.35,.34){吸引平衡};
+\begin{scope}[shift={(7.7,.65)},x=4.25cm]
+\node at(.58,4.1){偏差减半时间 $t_{1/2}/\tau$};
+\foreach \h/\y/\v/\c in {-a/2.95/1.099/accent,+a/1.32/0.511/ink}{
+ \node[left]at(0,\y){$\h$};
+ \fill[\c](0,\y-.24)rectangle(\v,\y+.24);
+ \node[left,text=white]at(\v,\y){$\v$};}
+\draw[dashed,quiet,thick](.693,0)--(.693,2.65) (.693,3.25)--(.693,3.52);
+\node[quiet]at(.693,-.34){线性极限 $\log 2$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 27.2\quad \textcolor{quiet}{第 27.6 节}\hfill\textcolor{accent}{合订版正文第 588 页}}\par
+\vspace{1mm}
+{\small 固定 $a=\sqrt{\mu}>0$，空心点标记初始偏差。朝排斥平衡一侧扰动时，恢复一半需要 $\tau\log 3$，另一侧只需 $\tau\log(5/3)$。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 28 章　足端最高点足够高，为什么仍会绊到门槛？}{plate28}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 28 章\quad 多频闭环与跨层约束\hfill\textcolor{accent}{28\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 足端最高点足够高，为什么仍会绊到门槛？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=11.8cm,y=3.65cm]
+\fill[quiet!12](-.035,-.06)rectangle(1.04,0);
+\fill[pattern=north east lines,pattern color=quiet!45](.25,0)rectangle(.65,.7);
+\draw[ink,thick](.25,0)--(.25,.7)--(.65,.7)--(.65,0);
+\fill[accent!20](.25,.7)rectangle(.65,.8);
+\draw[accent,dashed,thick](.25,.8)--(.65,.8);
+\draw[ink,thick](-.035,0)--(1.04,0);
+\draw[aqua!65!ink,line width=1.6pt,domain=0:1,samples=110]plot(\x,{4*\x*(1-\x)});
+\draw[accent,line width=2pt,domain=.25:.27639]plot(\x,{4*\x*(1-\x)});
+\foreach \xpos/\v in {0/0,.25/0.25,.5/0.50,.65/0.65,1/1}{
+ \draw[quiet](\xpos,0)--(\xpos,-.07)node[below,text=ink]{$\v$};}
+\node[right]at(1.013,-.14){$\lambda$};
+\node[fill=white]at(.45,.32){门槛 $0.70H$};
+\draw[accent,thick](.25,.75)--(.16,1.03)node[left]{前缘 $0.75H$};
+\draw[ink,thick](.65,.91)--(.735,1.13)node[right]{后缘 $0.91H$};
+\fill[accent](.25,.75)circle(2.7pt);
+\fill[ink](.65,.91)circle(2.7pt);
+\fill[aqua!65!ink](.5,1)circle(2.7pt)node[above]{最高点 $H$};
+\draw[accent,thick](.58,.75)--(.72,.75)--(.74,.44)node[below,align=center]{预留间隙\\$0.10H$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 28.1\quad \textcolor{quiet}{第 28.3 节}\hfill\textcolor{accent}{合订版正文第 601 页}}\par
+\vspace{1mm}
+{\small 按摆动相位检查足端高度。橙色带的上沿是所需高度，轨迹只有在刚进入门槛范围时侵入了这条带。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 29 章　两个振子在什么条件下会失去锁定？}{plate29}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 29 章\quad 复杂动力学何时具有目的性\hfill\textcolor{accent}{29\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 两个振子在什么条件下会失去锁定？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \dx/\rat in {0/{1/2},7.1/{5/4}}{
+ \begin{scope}[shift={(\dx,0)}]
+ \node at(0,2.65){$\Delta\omega/(2K)=\rat$};
+ \draw[quiet!60,very thick](0,0)circle(1.86);
+ \draw[quiet!35](-2.05,0)--(2.05,0)node[right,text=quiet]{$0$};
+ \draw[quiet!35](0,-1.86)--(0,1.86);
+ \node[below,quiet]at(0,-1.89){$3\pi/2$};
+ \node[above,quiet]at(0,1.89){$\pi/2$};
+ \end{scope}}
+\foreach \a/\b in {-10/22,96/55,139/105,165/204,227/259,280/320}
+ \draw[ink,line width=1.45pt,-Stealth](\a:1.86)arc[start angle=\a,end angle=\b,radius=1.86];
+\fill[ink](30:1.86)circle(3.3pt)node[above right]{$\pi/6$};
+\draw[accent,fill=white,very thick](150:1.86)circle(3.3pt)node[above left,text=accent]{$5\pi/6$};
+\node at(0,.45){有稳定根};
+\begin{scope}[shift={(7.1,0)}]
+\foreach \a in {6,66,126,186,246,306}
+ \draw[accent,line width=1.45pt,-Stealth](\a:1.86)arc[start angle=\a,delta angle=41,radius=1.86];
+\node at(0,.45){持续滑移};
+\end{scope}
+\node at(0,-2.73){实心点吸引，空心点排斥};
+\node at(7.1,-2.73){$\dot{\delta}>0$ 遍及整圈};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 29.1\quad \textcolor{quiet}{第 29.2 节}\hfill\textcolor{accent}{合订版正文第 616 页}}\par
+\vspace{1mm}
+{\small 相位差的运动方向。箭头只标符号，频差超过耦合上限后，任何相位都不能维持锁定。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 30 章　同一个偏置，为什么能读出两个稳定值？}{plate30}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 30 章\quad 价值、情感与目标形成\hfill\textcolor{accent}{30\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 同一个偏置，为什么能读出两个稳定值？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=1.35cm,y=1.05cm]
+\fill[pale](-2,-2.32)rectangle(2,2.32);
+\draw[quiet!70,-Stealth](-3.55,0)--(3.55,0)node[right]{$h$};
+\draw[quiet!70,-Stealth](0,-2.52)--(0,2.61)node[above]{$m$};
+\draw[accent,dashed,very thick,domain=-1:1,samples=85,variable=\z]plot({\z*\z*\z-3*\z},\z);
+\foreach \a/\b in {1/2.145,-2.145/-1}{
+ \draw[ink,line width=1.45pt,domain=\a:\b,samples=105,variable=\z]plot({\z*\z*\z-3*\z},\z);}
+\foreach \a/\b in {-2.08/-1.8,2.08/1.8}
+ \draw[aqua!70!ink,line width=1.45pt,-Stealth,domain=\a:\b,samples=30,variable=\z]plot({\z*\z*\z-3*\z},\z);
+\foreach \a/\b in {-2/1,2/-1}{
+ \fill[ink](\a,\b)circle(2.8pt);
+ \draw[accent,-Stealth,thick,densely dotted](\a,\b)--(\a,{-2*\b});
+ \node[below right,inner sep=2.5pt]at(\a,0){$\a$};}
+\node[left]at(-2,1){$(-2,1)$};
+\node[right]at(2,-1){$(2,-1)$};
+\foreach \a in {-1.732,1.732}\fill[ink](0,\a)circle(2.5pt);
+\end{scope}
+\draw[ink,very thick](5.6,1.35)--(6.5,1.35)node[right]{稳定支};
+\draw[accent,dashed,very thick](5.6,.48)--(6.5,.48)node[right,text=ink]{不稳定支};
+\draw[accent,densely dotted,-Stealth,thick](5.6,-.39)--(6.5,-.39)node[right,text=ink]{转往另一支};
+\node[quiet,align=center]at(7.02,-1.6){双稳区间\\$-2<h<2$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 30.2\quad \textcolor{quiet}{第 30.5 节}\hfill\textcolor{accent}{合订版正文第 650 页}}\par
+\vspace{1mm}
+{\small $\mu=3$ 时的平衡分支。浅色区域内同一偏置允许两个稳定读数，竖直点线箭头示意越过折点后的转变方向，未给出转变所需时间。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 31 章　把门的开关显示反过来，还能提供信息吗？}{plate31}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 31 章\quad 感受、注意与主动测量\hfill\textcolor{accent}{31\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 把门的开关显示反过来，还能提供信息吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \tx/\mode/\loss in {0/如实显示/1.5,4.48/独立显示/3,8.96/反向显示/1.5}{
+ \begin{scope}[shift={(\tx,0)}]
+ \node at(1.7,4.83){\mode};
+ \foreach \a/\b in {0/显示开,1.7/显示关}{
+  \node at(\a+.85,4.12){\b};
+  \draw[quiet!55,fill=pale](\a,0)rectangle(\a+1.7,3.4);}
+ \draw[quiet!55](0,1.7)--(3.4,1.7);
+ \node at(1.7,-.54){平均损失 $\loss$};
+ \end{scope}}
+\node[left]at(-.07,2.55){门开};
+\node[left]at(-.07,.85){门关};
+\foreach \a/\b in {.85/2.55,2.55/.85,9.81/.85,11.51/2.55}{
+ \foreach \j in {-.32,.32}\fill[ink](\a+\j,\b)circle(.235);}
+\foreach \a in {5.33,7.03}\foreach \b in {.85,2.55}
+ \fill[accent](\a,\b)circle(.235);
+\fill[ink](3.13,-1.21)circle(.13);
+\node[right,quiet]at(3.32,-1.21){每个圆点代表 $1/4$ 概率};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 31.2\quad \textcolor{quiet}{第 31.4 节}\hfill\textcolor{accent}{合订版正文第 666 页}}\par
+\vspace{1mm}
+{\small 门态与显示的联合分布。知道接线规律并据此选择动作时，如实与反向显示同样有用，独立显示不能降低绕行损失。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 32 章　机械臂究竟听谁的指令？}{plate32}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 32 章\quad 自指、身体边界与持续身份\hfill\textcolor{accent}{32\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 机械臂究竟听谁的指令？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\node at(2.85,4.9){共享同一机械臂};
+\draw[quiet,thick](-.3,.25)--(6.25,.25);
+\draw[ink,fill=pale,rounded corners=3pt](.1,.85)rectangle(3.85,1.63);
+\foreach \j in {.84,3.08}{
+ \fill[ink](\j,.72)circle(.47);
+ \fill[white](\j,.72)circle(.19);}
+\fill[aqua!50](.4,1.02)rectangle(1.53,1.49);
+\node at(.97,1.25){车载};
+\draw[ink,line width=9pt,line join=round](2.44,1.6)--(3.48,3.57)--(5.6,2.72);
+\draw[aqua,line width=4pt](2.44,1.6)--(3.48,3.57)--(5.6,2.72);
+\foreach \xv/\yv in {2.44/1.6,3.48/3.57,5.6/2.72}
+ \draw[ink,thick,fill=white](\xv,\yv)circle(.17);
+\draw[ink,very thick](5.6,2.55)--(5.6,2.26)--(5.21,1.95)--(5.21,1.65) (5.6,2.26)--(5.99,1.95)--(5.99,1.65);
+\draw[accent,{Stealth}-{Stealth}](4.87,1.24)--(6.32,1.24)node[midway,below]{$y$};
+\draw[ink,thick,rounded corners=1pt](.2,3.27)rectangle(1.57,4.1);
+\node at(.89,3.69){远端};
+\draw[ink](.89,3.27)--(.89,3.05)(.46,3.05)--(1.32,3.05);
+\draw[ink,thick,-Stealth](.97,1.57)--(.97,2.12)--(2.14,2.12)node[midway,above]{$u_v$}--(2.38,1.8);
+\draw[accent,dashed,thick,-Stealth](1.6,3.73)--(3.23,3.73)node[midway,above]{$u_o$};
+\begin{scope}[shift={(10.2,2.48)}]
+\node at(0,2.42){台架上的命令偏移};
+\draw[quiet!50](-1.47,-1.47)rectangle(1.47,1.47);
+\draw[-Stealth](-2.12,0)--(2.18,0)node[right]{$u_v$};
+\draw[-Stealth](0,-1.85)--(0,1.9)node[right]{$u_o$};
+\draw[quiet,dashed,thick](-1.81,-1.81)--(1.81,1.81);
+\foreach \a in {-1.47,1.47}\foreach \b in {-1.47,1.47}\fill[ink](\a,\b)circle(3.1pt);
+\draw[accent,thick,{Stealth}-{Stealth}](-1.31,1.47)--(1.31,1.47);
+\node at(0,-2.25){虚线表示两路同步};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 32.1\quad \textcolor{quiet}{第 32.2 节}\hfill\textcolor{accent}{合订版正文第 678 页}}\par
+\vspace{1mm}
+{\small 末端驱动的分离试验。横向比较只改变车辆输入，若远端会同步补偿，就须另测闭环中的净响应。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 33 章　开门率增加相同，改变的结果有多少？}{plate33}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 33 章\quad 选择、主动干预与自我修改\hfill\textcolor{accent}{33\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 开门率增加相同，改变的结果有多少？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \z/\group/\result in {3/甲/{改动 $5$ 格},0/乙/{改动 $9$ 格}}{
+ \node[anchor=east,font=\bfseries\sffamily] at (-1.25,\z+.86){\group};
+ \foreach \dy/\op in {1.04/按下,0/放弃}{
+  \node[anchor=east] at (0,\z+\dy+.39){\op};
+  \foreach \j in {0,...,9}{
+   \begin{scope}[shift={(\j,\z+\dy)}]
+    \pgfmathtruncatemacro{\gate}{\dy>0 ? (\j<8) : (\z>0 ? (\j<3) : (\j>6))}
+    \ifnum\gate=1
+      \fill[aqua!15,rounded corners=1.5pt](.02,0) rectangle(.98,.85);
+      \draw[aqua!65!ink,line width=2.5pt](.22,.25)--(.47,.74);
+    \else
+      \fill[accent!9,rounded corners=1.5pt](.02,0) rectangle(.98,.85);
+      \draw[accent,line width=2.5pt](.22,.25)--(.84,.25);
+    \fi
+    \fill[ink](.16,.09) rectangle(.28,.36);
+   \end{scope}
+  }
+ }
+ \node[anchor=west] at (10.18,\z+.93){\result};
+}
+\foreach \j in {0,3,7,8,10}{
+ \draw[quiet] (\j,-.06)--(\j,-.16);
+ \node[below] at (\j,-.16){$\pgfmathparse{\j/10}\pgfmathprintnumber{\pgfmathresult}$};
+}
+\draw[ink,-{Stealth}] (0,-.06)--(10.72,-.06) node[right]{$w$};
+\foreach \a/\b/\y/\col in {3/8/3/aqua!60!ink,0/7/0/aqua!60!ink,8/10/0/accent}{
+ \draw[\col,line width=.9pt,rounded corners=2pt] (\a+.01,\y-.02) rectangle(\b-.01,\y+1.91);
+}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 33.1\quad \textcolor{quiet}{第 33.1 节}\hfill\textcolor{accent}{合订版正文第 696 页}}\par
+\vspace{1mm}
+{\small 每列占均匀随机数区间的十分之一。青框内按下使门开启，褐框内按下使门关闭。两组的开门率都提高五十个百分点，改变结果的比例却不同。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 34 章　最后一个掉头点应当在何时到达？}{plate34}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 34 章\quad 长期规划与认知时域\hfill\textcolor{accent}{34\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 最后一个掉头点应当在何时到达？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=.86cm,y=.032cm]
+\fill[pale] (0,0)--(10,120)--(8,120)--cycle;
+\draw[quiet!30,dashed] (0,60)--(5,60);
+\draw[quiet!30,dashed] (8,120)--(8,0) (10,120)--(10,0);
+\draw[ink,-{Stealth}] (0,0)--(12.4,0) node[right]{秒};
+\draw[ink,-{Stealth}] (0,0)--(0,145) node[above]{路程（米）};
+\foreach \k in {0,4,8,10,11}{\node[below] at (\k,0){$\k$};}
+\foreach \k in {60,120}{\node[left] at (0,\k){$\k$};}
+\draw[ink,thick] (0,0)--(8,120)node[midway,above,sloped]{$15\,\mathrm{m/s}$};
+\draw[ink,thick] (0,0)--(10,120)node[midway,below,sloped]{$12\,\mathrm{m/s}$};
+\draw[quiet,dashed] (0,120)--(12.2,120);
+\draw[aqua!70!ink,line width=4pt] (8,120)--(10,120);
+\foreach \k in {8,10}{\fill[ink](\k,120) circle (2pt);}
+\node[above] at (9,123){可掉头的到达窗口};
+\draw[accent,densely dashed] (11,0)--(11,120);
+\draw[accent,very thick] (10.83,115)--(11.17,125) (10.83,125)--(11.17,115);
+\node[right,text=accent,align=left] at (11,72){核验延长后\\才可补救};
+\end{scope}
+\begin{scope}[shift={(1.05,3.84)}]
+\draw[ink,line width=2pt] (-.16,0)--(1.64,0);
+\filldraw[fill=aqua!40,draw=ink,rounded corners=1pt] (0,.1)--(0,.57)--(.88,.57)--(1.16,.27)--(1.44,.25)--(1.44,.1)--cycle;
+\foreach \x in {.25,1.12}{\fill[ink](\x,.1)circle(.102);\fill[white](\x,.1)circle(.04);}
+\fill[white] (.69,.51)--(.86,.51)--(1.04,.31)--(.69,.31)--cycle;
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 34.2\quad \textcolor{quiet}{第 34.4 节}\hfill\textcolor{accent}{合订版正文第 727 页}}\par
+\vspace{1mm}
+{\small 忽略制动和变速时间，车辆以恒速行完一百二十米。要兼顾核验与原路线期限，到达最后掉头点的时刻只能落在第八至第十秒之间。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 35 章　十次变化会被记录成几次？}{plate35}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 35 章\quad 时间体验、梦境与主观经验\hfill\textcolor{accent}{35\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 十次变化会被记录成几次？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \y/\name/\ans in {4/均匀/$10$,2/成簇/$6$,0/集中/$1$}{
+ \node[anchor=east] at (-.2,\y+.54){\name};
+ \node[anchor=west] at (10.32,\y+.54){记为 \ans\ 次};
+ \draw[quiet!50] (0,\y+.64)--(10,\y+.64);
+ \foreach \t in {0,...,9}{\fill[pale] (\t+.03,\y) rectangle(\t+.97,\y+.47);}
+}
+\foreach \t in {0,...,10}{\draw[quiet!38,densely dotted](\t,0)--(\t,5.5);}
+\foreach \t in {0,...,9}{
+ \draw[accent,line width=1.2pt](\t+.5,4.64)--(\t+.5,5.35);
+ \fill[aqua!65!ink] (\t+.03,4) rectangle(\t+.97,4.47);
+ \draw[accent,line width=1.2pt](4.05+.1*\t,.64)--(4.05+.1*\t,1.35);
+}
+\foreach \t in {.25,.75,2.2,2.5,2.8,3.6,5.45,6.2,6.7,9.5}{
+ \draw[accent,line width=1.2pt](\t,2.64)--(\t,3.35);}
+\foreach \t in {0,2,3,5,6,9}{\fill[aqua!65!ink] (\t+.03,2) rectangle(\t+.97,2.47);}
+\fill[aqua!65!ink] (4.03,0) rectangle(4.97,.47);
+\draw[ink,{Stealth}-{Stealth}] (0,-.34)--(10,-.34) node[midway,fill=white]{同一观察时段 $T$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 35.1\quad \textcolor{quiet}{第 35.1 节}\hfill\textcolor{accent}{合订版正文第 734 页}}\par
+\vspace{1mm}
+{\small 十次变化落在十个等长时隙中。褐线标出输入，青格表示至少记录一次。中间一行为一种具体排列，六次是该次读数。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 36 章　只想翻转一个箭头，为什么会牵动一整行？}{plate36}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 36 章\quad 能力涌现、可解任务族与智能投影\hfill\textcolor{accent}{36\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 只想翻转一个箭头，为什么会牵动一整行？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \s/\mode/\name/\tot in {0/1/反转一行/5,4.8/2/再反转一列/7,9.6/3/只改交点/1}{
+ \begin{scope}[shift={(\s,0)}]
+ \node at (1.9,4.13){\name};
+ \foreach \i in {0,...,4}{
+  \foreach \j in {0,...,3}{
+   \pgfmathtruncatemacro{\flip}{\mode==1 ? (\j==2) : (\mode==2 ? abs((\j==2)-(\i==3)) : ((\j==2)*(\i==3)))}
+   \begin{scope}[shift={(\i*.78,\j*.78)}]
+    \ifnum\flip=1
+     \fill[accent!16] (0,0) rectangle(.74,.74);
+     \draw[accent,line width=1.1pt,-{Stealth[length=2.3mm]}] (.62,.37)--(.1,.37);
+    \else
+     \fill[pale] (0,0) rectangle(.74,.74);
+     \draw[quiet,line width=.9pt,-{Stealth[length=2mm]}] (.12,.37)--(.62,.37);
+    \fi
+   \end{scope}
+  }
+ }
+ \ifnum\mode<3 \draw[ink,thick] (2.71,1.93) circle(.318);\fi
+ \node at (1.94,-.63){改变 $\tot$ 格};
+ \draw[ink] (2.71,3.18)--(2.71,3.42)node[above,inner sep=1pt]{$j$};
+ \node[left] at (0,1.93){$i$};
+ \end{scope}
+}
+\draw[accent,dashed,thick] (10.38,-.02) rectangle(12.72,2.32);
+\foreach \i in {10.75,12.31}{\foreach \j in {.37,1.93}{\draw[accent,thick] (\i,\j) circle(.31);}}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 36.1\quad \textcolor{quiet}{第 36.3 节}\hfill\textcolor{accent}{合订版正文第 760 页}}\par
+\vspace{1mm}
+{\small 以全部向右的合法初表为例，向左表示翻转。反转一行和一列使七处同时改变。只改交点会让所示矩形恰有一个角向左，须另记例外。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 37 章　电压与电荷围出的两块面积各代表什么？}{plate37}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 37 章\quad 从离散收支到连续端口模型\hfill\textcolor{accent}{37\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 电压与电荷围出的两块面积各代表什么？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=6.3cm,y=2.15cm]
+\fill[aqua!20](0,0)rectangle(1,2);
+\fill[accent!18](0,0) plot[domain=0:1,samples=50] (\x,{\x+\x*\x*\x})--(1,0)--cycle;
+\draw[quiet] (0,2)--(1,2)--(1,0);
+\draw[ink,thick,domain=0:1,samples=60] plot (\x,{\x+\x*\x*\x});
+\draw[ink,-{Stealth}] (0,0)--(1.17,0)node[right]{$V$};
+\draw[ink,-{Stealth}] (0,0)--(0,2.3)node[left]{$Q$};
+\draw[aqua!60!ink,line width=4pt] (0,1.312)--(.8,1.312);
+\draw[accent,line width=4pt] (.59,0)--(.59,.795);
+\node at (.35,1.69){输入电功};
+\node at (.804,.43){余能};
+\fill[ink](1,2)circle(2pt);
+\node[left] at (0,2){$2$};
+\node[below] at (1,0){$1$};
+\node[below left] at (0,0){$0$};
+\end{scope}
+\node[anchor=west] at (7.95,4.12){$Q=V+V^3$};
+\draw[aqua!60!ink,line width=4pt] (8,3.12)--(8.7,3.12);
+\node[anchor=west]at (8.92,3.12){$\displaystyle\int_0^2 V\,dQ=\frac54$};
+\draw[accent,line width=4pt] (8.32,1.62)--(8.32,2.32);
+\node[anchor=west]at (8.92,1.97){$\displaystyle\int_0^1 Q\,dV=\frac34$};
+\draw[quiet!60](8,1.13)--(12.64,1.13);
+\node[anchor=west] at (8,.58){两块相加为 $VQ=2$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 37.1\quad \textcolor{quiet}{第 37.1 节}\hfill\textcolor{accent}{合订版正文第 779 页}}\par
+\vspace{1mm}
+{\small 取相应参考单位使两项系数均为一。无漏电、无滞回时，曲线左上方的面积为储能，右下方的面积为余能，两者在这一终点并不相等。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 38 章　慢板得到能量时，流体还在耗散吗？}{plate38}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 38 章\quad 共同势与交叉互连的两种形质作用\hfill\textcolor{accent}{38\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 慢板得到能量时，流体还在耗散吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \z/\v/\name in {0/3/上快下慢,7.13/1/同向同速}{
+ \begin{scope}[shift={(\z,0)}]
+ \node[font=\sffamily\bfseries] at (2.95,4.53){\name};
+ \fill[aqua!11] (0,.45) rectangle (5.91,3.13);
+ \foreach \y/\s in {.45/-1,3.13/1}{
+   \filldraw[fill=quiet!25,draw=ink] (0,\y)rectangle(5.91,\y+.3*\s);
+   \foreach \i in {.16,.51,...,5.76}{\draw[quiet!50](\i,\y+.03*\s)--++(.18,.24*\s);}
+ }
+ \foreach \i in {0,...,6}{
+  \draw[ink,-{Stealth[length=1.8mm]}] (1.6,{.57+.404*\i})--({2.6+(\v-1)*\i/6},{.57+.404*\i});
+ }
+ \draw[accent,dashed,thick](2.6,.57)--(1.6+\v,2.994);
+ \draw[accent,very thick,-{Stealth}] (1.6,3.85)--(1.6+\v,3.85)node[right]{$\v$};
+ \draw[accent,very thick,-{Stealth}] (1.6,-.24)--(2.6,-.24)node[right]{$1$};
+ \end{scope}
+}
+\node at (3,-1.03){两板功率 $-6$ 与 $+2$，耗散 $4$};
+\node at (10.1,-1.03){两板功率均为零，耗散 $0$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 38.2\quad \textcolor{quiet}{第 38.4 节}\hfill\textcolor{accent}{合订版正文第 811 页}}\par
+\vspace{1mm}
+{\small 以一致的参考单位取黏性系数为一。稳态线性速度分布下，左侧慢板得到正功率而整体仍耗散。右侧两板平移，介质内部没有相对剪切。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 39 章　两端温度相同，内部为什么仍有热流？}{plate39}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 39 章\quad 能量、熵与非平衡维持\hfill\textcolor{accent}{39\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 两端温度相同，内部为什么仍有热流？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale] (0,.74) rectangle(10,.04);
+\foreach \k in {0,...,99}{
+ \pgfmathtruncatemacro{\hot}{85*sin(1.8*(\k+.5))}
+ \fill[accent!\hot!pale] (.1*\k,.06)rectangle(.1*\k+.11,.72);
+}
+\draw[quiet] (0,.04)rectangle(10,.74);
+\draw[ink,-{Stealth}](0,1.3)--(0,5.18)node[above]{$T$};
+\draw[ink,-{Stealth}](0,1.3)--(10.98,1.3)node[right]{$x$};
+\draw[quiet,dashed](0,2.06)--(10,2.06);
+\node[left] at (0,2.06){$T_b$};
+\draw[accent,very thick,domain=0:10,samples=75]plot(\x,{2.06+2.57*sin(18*\x)});
+\draw[aqua!65!ink,thick,dashed,domain=0:10,samples=75]plot(\x,{2.06+1.16*sin(18*\x)});
+\foreach \x in {0,2.5,5,7.5,10}{
+ \draw[quiet!60,densely dotted](\x,.4)--(\x,{2.06+2.57*sin(18*\x)});
+ \fill[ink](\x,{2.06+2.57*sin(18*\x)})circle(2pt);
+ \fill[ink](\x,.4)circle(1.7pt);
+}
+\node[above] at (5,4.69){初始温度峰};
+\node[below,text=ink,fill=white] at (5,3.16){稍后};
+\node[right] at (10,2.06){$T_b$};
+\draw[ink,very thick,-{Stealth}] (3.67,.4)--(1,.4);
+\draw[ink,very thick,-{Stealth}] (6.33,.4)--(9,.4);
+\node[below] at (2.5,0){热流向左};
+\node[below] at (7.5,0){热流向右};
+\node[right] at (10.13,.41){导热层};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 39.2\quad \textcolor{quiet}{第 39.5 节}\hfill\textcolor{accent}{合订版正文第 835 页}}\par
+\vspace{1mm}
+{\small 均匀导热层两端维持同温，初始温度相对端温的增量呈半个正弦波形。中心峰值降低时，内部仍有正熵产生，仅测两端温差会漏掉这一项。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 40 章　透射波振幅增大，能量从哪里来？}{plate40}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 40 章\quad 分布参数系统与边界做功\hfill\textcolor{accent}{40\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 透射波振幅增大，能量从哪里来？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale] (6.2,.6)rectangle(12.4,5.23);
+\draw[quiet,dashed] (6.2,.56)--(6.2,5.23);
+\node[above]at (6.2,5.27){接缝};
+\node at (1.2,4.91){$Z_1$};
+\node at (10.98,4.91){$Z_2=Z_1/2$};
+\foreach \y/\when in {3.58/入射前,1.08/分离后}{
+ \node[left] at (-.17,\y){\when};
+ \draw[quiet] (0,\y)--(12.4,\y);
+}
+\foreach \x/\y/\h/\amp/\col in {3/3.58/1/1/ink,3/1.08/.3333/{1/3}/accent,9.4/1.08/1.3333/{4/3}/aqua!65!ink}{
+ \begin{scope}[shift={(\x,\y)}]
+  \fill[\col!12] (-1.3,0) plot[domain=-1.3:1.3,samples=65] (\x,{.5*\h*(1+cos(180*\x/1.3))})--cycle;
+  \draw[\col,very thick,domain=-1.3:1.3,samples=65] plot (\x,{.5*\h*(1+cos(180*\x/1.3))});
+  \node[above]at (0,\h){$\amp$};
+ \end{scope}
+}
+\draw[ink,thick,-{Stealth}] (4.21,4.05)--(5.52,4.05);
+\draw[accent,thick,-{Stealth}] (1.78,1.65)--(.46,1.65);
+\draw[aqua!65!ink,thick,-{Stealth}] (10.65,1.74)--(11.98,1.74);
+\foreach \i in {0,...,8}{\fill[aqua!70!ink](1.7+\i,-.08)rectangle(2.67+\i,.25);}
+\fill[accent](1.7,-.08)rectangle(2.67,.25);
+\node[left] at (1.65,.085){反射};
+\node[right] at (10.77,.085){透射};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 40.2\quad \textcolor{quiet}{第 40.6 节}\hfill\textcolor{accent}{合订版正文第 861 页}}\par
+\vspace{1mm}
+{\small 两侧波速相同、右侧阻抗减半且无耗散。透射脉冲的位移峰值为入射峰值的三分之四，能量只占九格中的八格，余下一格随反射波返回。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 41 章　阻尼器换一个位置，哪种振动会保留下来？}{plate41}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 41 章\quad 稳定性、持续活性与相变\hfill\textcolor{accent}{41\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 阻尼器换一个位置，哪种振动会保留下来？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \y/\z/\case in {3.25/4/两块之间,0/0/第一块与墙之间}{
+ \begin{scope}[shift={(0,\y)}]
+ \foreach \x/\hatch in {0/-.2,11/.2}{
+  \draw[ink,very thick](\x,-.92)--(\x,1.01);
+  \foreach \h in {-.9,-.6,...,.9}{\draw[quiet](\x,\h)--++(\hatch,.16);}
+ }
+ \foreach \x/\s in {0/k,4/k_c,8/k}{
+  \begin{scope}[shift={(\x,.46)}]
+  \draw[ink,thick,line join=round] (0,0)--(.35,0)
+    \foreach \n in {0,...,5}{--({.45+.38*\n},.16)--({.64+.38*\n},-.16)}
+    --(2.65,0)--(3,0);
+  \node[above] at (1.5,.15){$\s$};
+  \end{scope}
+ }
+ \foreach \x/\no in {3/1,7/2}{
+   \filldraw[draw=ink,fill=aqua!16,thick,rounded corners=2pt](\x,-.75)rectangle(\x+1,.84);
+   \node at (\x+.5,.03){$m$};
+   \draw[ink,thick,-{Stealth}](\x+.14,1.18)--(\x+1.38,1.18)node[above,midway]{$x_{\no}$};
+ }
+ \begin{scope}[shift={(\z,-.4)}]
+  \draw[accent,thick] (0,0)--(.76,0);
+  \draw[accent,very thick] (2.1,.235)--(.76,.235)--(.76,-.235)--(2.1,-.235);
+  \draw[accent,thick] (1.44,.192)--(1.44,-.192) (1.44,0)--(3,0);
+  \node[below,text=accent] at (1.4,-.21){$b$};
+ \end{scope}
+ \end{scope}
+}
+\node[right] at (11.38,3.69){两块之间};
+\node[right] at (11.38,2.9){$b(\dot x_1-\dot x_2)^2$};
+\node[right] at (11.38,.44){第一块接地};
+\node[right] at (11.38,-.35){$b\dot x_1^2$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 41.1\quad \textcolor{quiet}{第 41.3 节}\hfill\textcolor{accent}{合订版正文第 873 页}}\par
+\vspace{1mm}
+{\small 两块质量相同，三根弹簧均保持不变。上图的同相运动不耗散，下图在耦合刚度为正时只有静止平衡可以始终保持零耗散。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 42 章　只看半个周期后的位置，能反推初速度吗？}{plate42}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 42 章\quad 从储能函数到几何作用量\hfill\textcolor{accent}{42\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 只看半个周期后的位置，能反推初速度吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[shift={(0,2.48)}]
+ \draw[ink,-{Stealth}](-.15,0)--(7.27,0) node[right]{$t$};
+ \draw[ink,-{Stealth}](0,-2.14)--(0,2.47)node[above]{$q$};
+ \foreach \x/\n in {3.2/{\pi/(2\omega)},6.4/{\pi/\omega}}{
+  \draw[quiet,dashed](\x,-2.14)--(\x,2.18);
+  \node[below]at(\x,-2.17){$\n$};
+ }
+ \foreach \a/\col in {-2/accent,-1/accent!65,0/quiet,1/aqua,2/ink}{
+  \draw[\col,very thick,domain=0:6.4,samples=71]plot(\x,{\a*sin(180*\x/6.4)});
+  \fill[\col](3.2,\a)circle(2.45pt);
+ }
+ \fill[ink](6.4,0) circle(3pt);
+ \draw[quiet] (6.45,.07)--(7.21,1.29)node[above]{同一点};
+ \node[above]at(3.2,2.21){中途位移};
+\end{scope}
+\begin{scope}[shift={(11.2,2.48)}]
+ \draw[ink,-{Stealth}](-1.95,0)--(2.11,0)node[right]{$v_0$};
+ \draw[ink,-{Stealth}](0,-2.13)--(0,2.26);
+ \draw[quiet,thin](-1.64,2.05)--(1.64,-2.05);
+ \foreach \a/\col in {-2/accent,-1/accent!65,0/quiet,1/aqua,2/ink}{
+   \fill[\col] (.8*\a,-\a)circle(2.7pt);
+ }
+ \node[above] at (0,2.27){末端速度};
+ \node[below] at (0,-2.17){$\dot q(\pi/\omega)=-v_0$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 42.2\quad \textcolor{quiet}{第 42.4 节}\hfill\textcolor{accent}{合订版正文第 896 页}}\par
+\vspace{1mm}
+{\small 无阻尼自由振子从零位移出发。初速度各异的轨迹在半周期末再次相交，单测位置无法反演起始速度，同色点对应同一次启动。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 43 章　绕行一周后反号，哪些波数还能存在？}{plate43}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 43 章\quad TDE 与认知状态传播\hfill\textcolor{accent}{43\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 绕行一周后反号，哪些波数还能存在？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \yy/\p/\name/\res/\col in {3.55/1/周期/{+1}/ink,0/.5/反周期/{-1}/accent}{
+ \begin{scope}[shift={(0,\yy)}]
+  \draw[quiet!40,line width=9pt](0,0) circle(1.15);
+  \draw[quiet,-{Stealth[length=2mm]}] (55:1.58)arc(55:-16:1.58);
+  \foreach \q in {0,45,...,315}{
+   \begin{scope}[shift={({90-\q}:1.15)}]
+     \fill[white](0,0)circle(.287);
+     \fill[\col](0,0)circle(1.1pt);
+     \draw[\col,thick,-{Stealth[length=1.7mm,width=1.35mm]}] (0,0)--({\q*\p}:.316);
+   \end{scope}
+  }
+  \node at (0,0){\name};
+  \node at (3.33,.81){一圈前后};
+  \draw[ink,very thick,-{Stealth}] (2.87,.32)--(3.78,.32);
+  \ifdim\p pt=1pt
+    \draw[\col,very thick,-{Stealth}] (2.87,-.27)--(3.78,-.27);
+  \else
+    \draw[\col,very thick,-{Stealth}] (3.78,-.27)--(2.87,-.27);
+  \fi
+  \node at (3.33,-.83){相位因子 $\res$};
+  \draw[ink,-{Stealth}] (5,-.02)--(12.45,-.02);
+  \foreach \x in {-2,-1,0,1,2}{
+   \draw[quiet](8.67+1.38*\x,-.14)--++(0,.24);
+   \node[below]at(8.67+1.38*\x,-.16){$\x$};
+  }
+  \foreach \x in {-2,...,2}{
+    \draw[\col,line width=1.35pt](8.67+1.38*\x+1.38*\p-1.38,0)--++(0,.82);
+    \fill[\col](8.67+1.38*\x+1.38*\p-1.38,.82)circle(2.25pt);
+  }
+  \ifdim\p pt<1pt
+    \draw[\col,line width=1.35pt](12.12,0)--++(0,.82);
+    \fill[\col](12.12,.82)circle(2.25pt);
+  \fi
+  \node at (8.67,-1){允许波数 $kL/(2\pi)$};
+ \end{scope}
+}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 43.1\quad \textcolor{quiet}{第 43.2 节}\hfill\textcolor{accent}{合订版正文第 910 页}}\par
+\vspace{1mm}
+{\small 沿途无附加相移时，周期环与反周期环分别取整数和半整数谱。左侧示例取一周和半周相位变化，右侧反周期谱中没有零模。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 44 章　改变邻接方式，棋盘上的差异还看得见吗？}{plate44}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 44 章\quad CEFE 与几何结构的反作用\hfill\textcolor{accent}{44\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 改变邻接方式，棋盘上的差异还看得见吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \x/\name in {0/横竖连接,6.7/对角连接}{
+\begin{scope}[shift={(\x,0)},x=1.15cm,y=1.15cm]
+\node at (1.5,3.52){\bfseries \name};
+\foreach \i in {0,1,2,3}{
+\foreach \j in {0,1,2}{
+\ifdim\x pt=0pt
+\draw[quiet,thick](\i,\j)--(\i,\j+1) (\j,\i)--(\j+1,\i);
+\else
+\ifnum\i<3
+\ifodd\numexpr\i+\j\relax
+\draw[aqua,thick](\i,\j)--(\i+1,\j+1);
+\draw[accent,thick](\i+1,\j)--(\i,\j+1);
+\else
+\draw[accent,thick](\i,\j)--(\i+1,\j+1);
+\draw[aqua,thick](\i+1,\j)--(\i,\j+1);
+\fi\fi\fi}}
+\foreach \i in {0,1,2,3}{\foreach \j in {0,1,2,3}{
+\ifodd\numexpr\i+\j\relax
+\draw[ink,thick,fill=white](\i,\j) circle(3.8pt);
+\else
+\fill[accent](\i,\j) circle(4pt);
+\fi}}
+\end{scope}}
+\node at(1.725,-.63){每条边的差值幅度为 $2$};
+\node at(8.425,-.63){每条边的差值均为 $0$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 44.1\quad \textcolor{quiet}{第 44.1 节}\hfill\textcolor{accent}{合订版正文第 928 页}}\par
+\vspace{1mm}
+{\small 同一棋盘输入在两种单位格网上的响应。实心点取 $1$，空心点取 $-1$，交叉处不增设节点，图中省去周期回绕边。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 45 章　四次胜负能把权重比限制在多窄的范围内？}{plate45}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 45 章\quad CYME 与规范场的可检验含义\hfill\textcolor{accent}{45\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 四次胜负能把权重比限制在多窄的范围内？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[aqua!15](3,0)rectangle(7,4.6);
+\draw[quiet,densely dashed](3,0)--(3,4.6) (7,0)--(7,4.6);
+\foreach \x/\z/\y in {1/2/4.15,3/2.5/3.3,7/3.5/2.45,9/4/1.6}{
+\draw[quiet!25](0,\y)--(10,\y);
+\ifnum\x<5
+\node[left] at(-.1,\y){第二项胜};
+\draw[accent,very thick,-Stealth](\x,\y)--(10,\y);
+\else
+\node[left] at(-.1,\y){第一项胜};
+\draw[ink,very thick,-Stealth](\x,\y)--(0,\y);
+\fi
+\draw[ink,fill=white](\x,\y)circle(3pt);
+\draw[quiet](\x,0)--(\x,-.1)node[below]{$\z$};}
+\draw[-Stealth,ink](0,0)--(10.4,0)node[right]{$w_2/w_1$};
+\node[left]at(-.1,.65){共同范围};
+\draw[very thick,aqua!65!ink](3,.65)--(7,.65);
+\draw[ink,fill=white](3,.65)circle(3pt) (7,.65)circle(3pt);
+\node at(5,4.92){$2.5<w_2/w_1<3.5$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 45.2\quad \textcolor{quiet}{第 45.5 节}\hfill\textcolor{accent}{合订版正文第 964 页}}\par
+\vspace{1mm}
+{\small 正权重保持不变时，四次严格胜负各限定一个半轴。空心端点表示平局不在此次记录之内。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 46 章　改变一个动作的代价，最优分配会移到哪里？}{plate46}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 46 章\quad TCE 与有代价的主动控制\hfill\textcolor{accent}{46\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 改变一个动作的代价，最优分配会移到哪里？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \dx/\w/\a/\b/\name in {0/1/.5/.5/等权,7/3/.75/.25/第一路权重为三}{
+\begin{scope}[shift={(\dx,0)},x=3.65cm,y=3.65cm]
+\fill[aqua!20](0,0)--(1,0)--(0,1)--cycle;
+\draw[ink,-Stealth](0,0)--(1.32,0)node[right]{$u_1$};
+\draw[ink,-Stealth](0,0)--(0,1.28)node[above]{$u_2$};
+\draw[ink,thick](0,1)node[left]{$1$}--(1,0) node[below]{$1$};
+\draw[quiet,dotted](0,1)--(1,1)--(1,0);
+\pgfmathsetmacro{\rY}{sqrt(\w/(1+\w))}
+\pgfmathsetmacro{\rX}{sqrt(1/(1+\w))}
+\draw[accent,very thick,domain=180:290,samples=62]plot({1+\rX*cos(\x)},{1+\rY*sin(\x)});
+\draw[ink,dashed](1,1)--(\a,\b);
+\fill[ink](1,1)circle(2pt)node[above]{$(1,1)$};
+\fill[accent](\a,\b)circle(2.5pt);
+\ifnum\w=1
+\node at(.28,.32){$(\frac12,\frac12)$};
+\else
+\node at(.39,.14){$(\frac34,\frac14)$};
+\fi
+\node at(.65,-.26){\bfseries \name};
+\end{scope}}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 46.2\quad \textcolor{quiet}{第 46.4 节}\hfill\textcolor{accent}{合订版正文第 979 页}}\par
+\vspace{1mm}
+{\small 同一无约束候选与两种二次代价。阴影为共享预算允许的动作，橙色圆弧和椭圆弧分别与预算边界相切。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 47 章　把圆拉成等周长的椭圆，绕行时间会变吗？}{plate47}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 47 章\quad 四式闭合、解析特例与失效边界\hfill\textcolor{accent}{47\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 把圆拉成等周长的椭圆，绕行时间会变吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \dx/\a/\b/\name in {0/2.10/2.10/圆形路径,7.1/2.8/1.2503742/椭圆路径}{
+\begin{scope}[shift={(\dx,0)}]
+\draw[quiet!14,line width=9pt](0,0)ellipse[x radius=\a cm,y radius=\b cm];
+\draw[ink,thick](0,0)ellipse[x radius=\a cm,y radius=\b cm];
+\draw[aqua!70!ink,line width=2pt](\a,0)arc[start angle=0,end angle=90,x radius=\a cm,y radius=\b cm];
+\draw[accent,line width=2pt](-\a,0)arc[start angle=180,end angle=270,x radius=\a cm,y radius=\b cm];
+\foreach \t in {0,90,180,270}{\filldraw[draw=ink,fill=white,thick]({\a*cos(\t)},{\b*sin(\t)}) circle(3pt);}
+\node at(0,.28){\bfseries \name};
+\node at(0,-.32){每段 $L/4$};
+\draw[ink,-Stealth,thick]({\a*cos(32)},{\b*sin(32)})arc[start angle=32,end angle=52,x radius=\a cm,y radius=\b cm];
+\node at(0,-2.7){一周用时 $L/c$};
+\end{scope}}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 47.3\quad \textcolor{quiet}{第 47.3 节}\hfill\textcolor{accent}{合订版正文第 999 页}}\par
+\vspace{1mm}
+{\small 用周长均为 $L$ 的闭合导波路径比较绕行时间，圆点标记四个对称分点。波限于中心线时，改变偏心率不改变周期频率间隔。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 48 章　只看两区的水量总和，能否算出内部交换？}{plate48}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 48 章\quad 共同干预与跨载体动力学的检验\hfill\textcolor{accent}{48\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 只看两区的水量总和，能否算出内部交换？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale](0,0)rectangle(8,4.7);
+\fill[aqua!23](0,0)rectangle(8,1.15);
+\fill[accent!14](0,.08)--(0,.88)--(1.2,1.27)--(2,1.05)--(4.8,.4)--(6.5,.68)--(8,.65)--(8,0)--(0,0)--cycle;
+\draw[aqua!80!ink,thick](2,1.05)--(8,1.05);
+\draw[ink,thick,fill=white](1.55,3.14)..controls(.55,3.4)and(1,4.3)..(2.25,4.08)
+..controls(2.7,4.87)and(4.15,4.6)..(4.38,4.07)
+..controls(5.24,4.67)and(6,4.15)..(6.03,3.91)
+..controls(7.4,4.09)and(7.5,3.15)..(6.38,3.14)--cycle;
+\node at(4,3.72){邻近空气 $a$};
+\node at(4,.41){地表水量 $w$};
+\draw[quiet,dashed,thick](0,0)rectangle(8,4.7);
+\foreach \x in {1.6,2,2.4}\draw[aqua!70!ink,thick,-Stealth](\x,3.04)--(\x,1.32);
+\node[right]at(2.5,2.2){降水 $pa$};
+\foreach \x in {5.65,6.05,6.45}\draw[accent,thick,-Stealth](\x,1.2)..controls(\x-.4,1.9)and(\x+.38,2.3)..(\x,3.04);
+\node[left]at(5.45,1.84){蒸发 $kw$};
+\draw[ink,very thick,-Stealth](-1.95,3.66)--(1.14,3.66);
+\node at(-1.15,4.07){$b(t)$};
+\foreach \y/\f in {3.6/sa,.77/rw}{
+\draw[ink,very thick,-Stealth](7.46,\y)--(10,\y);
+\node at(9,\y+.35){$\f$};}
+\node at(4,-.5){两区合计变化率 $\ b(t)-rw-sa$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 48.1\quad \textcolor{quiet}{第 48.2 节}\hfill\textcolor{accent}{合订版正文第 1021 页}}\par
+\vspace{1mm}
+{\small 两区水量的核算边界。虚线只被三股外部通量穿过，内部两股交换的大小不能从合计变化率单独求出。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 49 章　均值变化相同，成员经历了同样的变化吗？}{plate49}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 49 章\quad 细胞、发育与代际选择\hfill\textcolor{accent}{49\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 均值变化相同，成员经历了同样的变化吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \dx/\case/\name in {0/0/仅后两人可追踪,6.9/1/四人各增加两分}{
+\begin{scope}[shift={(\dx,0)},y=.46cm]
+\foreach \j in {1,3,5,7,9}{
+\draw[quiet!23](-.5,\j)--(4.2,\j);
+\node[left]at(-.5,\j){$\j$};}
+\foreach \j in {1,3,5,7}{
+\fill[ink](0,\j)circle(2.55pt);
+\ifnum\case=1
+\draw[ink,thick](0,\j)--(3.8,\j+2);
+\fill[ink](3.8,\j+2)circle(2.55pt);
+\else
+\ifnum\j>4
+\draw[ink,thick](0,\j)--(3.8,\j);
+\fill[ink](3.8,\j)circle(2.55pt);
+\else
+\draw[quiet,densely dashed](0,\j)--(1.2,\j)node[right]{未追踪};
+\fi\fi}
+\draw[accent,line width=1.6pt,dashed](0,4)--(3.8,6);
+\fill[accent](-.1,3.78)rectangle(.1,4.22) (3.7,5.78)rectangle(3.9,6.22);
+\node[accent,left]at(-.11,4){$4$};
+\node[accent,right]at(3.91,6){$6$};
+\node at(0,-.12){早期};
+\node at(3.8,-.12){晚期};
+\node at(1.9,10.24){\bfseries \name};
+\end{scope}}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 49.2\quad \textcolor{quiet}{第 49.5 节}\hfill\textcolor{accent}{合订版正文第 1049 页}}\par
+\vspace{1mm}
+{\small 同样的观测均值变化对应两种配对记录。橙色方点为各期可见成员的均值，深色圆点为个体得分，未追踪者不按零分计入。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 50 章　改变经过某处的方向，位置偏好还在吗？}{plate50}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 50 章\quad 神经系统与分布式具身智能\hfill\textcolor{accent}{50\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 改变经过某处的方向，位置偏好还在吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\draw[ink,fill=pale,thick,rounded corners=2pt](0,0)--(2.5,0)--(2.5,1.6)--(4.9,1.6)--(4.9,0)--(7.4,0)--(7.4,4.6)--(4.9,4.6)--(4.9,3)--(2.5,3)--(2.5,4.6)--(0,4.6)--cycle;
+\fill[aqua!20](2.5,1.63)rectangle(4.9,2.97);
+\draw[accent,very thick,-Stealth](.55,2.62)--(6.86,2.62);
+\draw[ink,very thick,-Stealth](6.86,2.02)--(.55,2.02);
+\node at(1.26,3.56){开阔处};
+\node at(3.7,3.5){窄道};
+\node[accent]at(6.17,3.66){东行 $8$};
+\node at(6.17,.91){西行 $2$};
+\draw[ink,-Stealth](.65,.84)--(1.84,.84)node[right]{东};
+\begin{scope}[shift={(8.25,0)}]
+\node at(2,4.45){\bfseries 停留时间占比};
+\foreach \y/\z/\v/\lab in {3/3/6.5/窄道,1.4/1/3.5/开阔处}{
+\node[anchor=west]at(-.12,\y+.62){\lab};
+\fill[accent](0,\y-.23) rectangle(\z,\y+.23);
+\fill[ink](\z,\y-.23) rectangle(4,\y+.23);
+\foreach \i in {1,2,3}\draw[white](\i,\y-.23)--(\i,\y+.23);
+\node[anchor=east]at(4.12,\y+.62){汇总 $\v$};}
+\node at(2,.34){各占一半时均为 $5$};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 50.1\quad \textcolor{quiet}{第 50.2 节}\hfill\textcolor{accent}{合订版正文第 1058 页}}\par
+\vspace{1mm}
+{\small 方向偏好造成的表观位置差。橙色为东行，深色为西行，右侧每格占当地停留时间的四分之一。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 51 章　信号还在，为什么已经读不出来？}{plate51}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 51 章\quad 群体智能与环境记忆\hfill\textcolor{accent}{51\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 信号还在，为什么已经读不出来？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\draw[pale,line width=25pt,line cap=round] (2.6,.4)--(2.6,2.4)--(.7,4.45) (2.6,2.4)--(4.5,4.45);
+\foreach \t in {0.09,0.23,0.37,0.51,0.65,0.79,0.93}{
+\fill[aqua] ({2.6-1.9*\t},{2.4+2.05*\t}) circle (2.5pt);}
+\foreach \y in {1.05,1.24,1.43}{
+\draw[ink,thick] (2.29,\y-.1)--(2.42,\y+.05)--(2.78,\y+.05)--(2.91,\y-.1);}
+\fill[ink] (2.6,.97) ellipse (.14 and .22) (2.6,1.27) circle (.115) (2.6,1.53) circle (.14);
+\draw[ink,thick] (2.39,1.84)--(2.6,1.5)--(2.81,1.84);
+\node at (.75,5.2) {左臂初值 $8$};
+\node at (4.45,5.2) {右臂恒为 $0$};
+\node at (2.6,-.35) {初次标记后停止写入};
+\draw[quiet,->] (6.4,.4)--(6.4,5.15) node[right] {两臂差值};
+\draw[quiet,->] (6.4,.4)--(14.35,.4);
+\draw[accent,dashed,thick] (6.4,.88)--(14.2,.88);
+\node[accent] at (12.6,3.76) {门槛 $\epsilon=1$};
+\draw[accent,->] (12.6,3.46)--(12.6,.92);
+\draw[aqua,very thick] (7,4.24)--(8.6,2.32)--(10.2,1.36)--(11.8,.88)--(13.4,.64);
+\foreach \k/\v in {0/8,1/4,2/2,3/1,4/0.5}{
+\filldraw[draw=aqua,fill=white,thick] ({7+1.6*\k},{.4+.48*\v}) circle (2.5pt) node[above=6pt] {$\v$};
+\node at ({7+1.6*\k},.05) {$\k$};}
+\node at (10.35,-.5) {等待轮数 $k$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 51.3\quad \textcolor{quiet}{第 51.3 节}\hfill\textcolor{accent}{合订版正文第 1081 页}}\par
+\vspace{1mm}
+{\small 每轮保留一半且读出无误差时，第三轮仍可判别，第四轮仅有残留。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 52 章　火车还在途中，十名乘客应该记在哪里？}{plate52}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 52 章\quad 组织、城市与文明尺度\hfill\textcolor{accent}{52\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 火车还在途中，十名乘客应该记在哪里？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\draw[ink,thick] (.45,3.18)--(13.75,3.18);
+\foreach \x/\st in {1.6/甲,12.6/乙}{
+\filldraw[fill=pale,draw=ink] (\x-1,3.19) rectangle (\x+1,4.28);
+\filldraw[fill=aqua,draw=ink] (\x-1.2,4.28)--(\x,4.87)--(\x+1.2,4.28)--cycle;
+\node at (\x,3.75) {\st 站};}
+\filldraw[fill=pale,draw=ink,rounded corners=6pt,thick] (3.65,3.48) rectangle (10.5,4.68);
+\foreach \x in {4.5,9.67}{\fill[ink] (\x,3.45) circle (.24);\fill[white] (\x,3.45) circle (.09);}
+\foreach \j in {0,...,9}{
+\begin{scope}[shift={({4.27+.62*\j},4.07)}]
+\draw[aqua,fill=white] (-.254,-.36) rectangle (.254,.36);
+\fill[accent] (0,.12) circle (.125) (-.18,-.31) arc[start angle=180,end angle=0,radius=.18]--cycle;
+\end{scope}}
+\draw[accent,->,thick] (5.65,5.04)--(8.5,5.04);
+\fill[pale] (3.2,.48) rectangle (10.1,1.98);
+\draw[quiet,->] (.35,2.45)--(13.8,2.45);
+\foreach \x/\t in {3.2/出发前后分界,5.5/整点,10.1/到达前后分界}{
+\draw[quiet] (\x,2.32)--(\x,2.58);}
+\draw[accent,densely dashed,thick] (5.5,3.07)--(5.5,.39);
+\node at (3.2,2.85) {发车 $-1$ 分};
+\node[accent,fill=white,inner sep=1pt] at (5.5,2.85) {整点};
+\node at (10.1,2.85) {到达 $+2$ 分};
+\foreach \x/\loc/\a/\b/\c in {1.7/发车前/10/0/0,7.7/在途/0/10/0,11.95/到达后/0/0/10}{
+\node at (\x,1.6) {\loc};
+\node at (\x,.92) {$(\a,\b,\c)$};}
+\node at (7.1,-.03) {存量按（甲站，列车，乙站）排列，单位为人};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 52.1\quad \textcolor{quiet}{第 52.2 节}\hfill\textcolor{accent}{合订版正文第 1096 页}}\par
+\vspace{1mm}
+{\small 只核算这批旅客，途中无人上下车时，整点的两站人数之和为零，计入列车后全程保持十人。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 53 章　两种读法在原题上都答对，怎样把它们分开？}{plate53}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 53 章\quad 把 Transformer 变成可重复的动力学实验\hfill\textcolor{accent}{53\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 两种读法在原题上都答对，怎样把它们分开？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\draw[quiet,->] (1,.65)--(6.15,.65) node[right] {$u$};
+\draw[quiet,->] (1,.65)--(1,5.38) node[above] {$v$};
+\fill[aqua!9] (1.53,1.12) rectangle (5.66,2.19);
+\fill[accent!8] (1.53,3.72) rectangle (5.66,4.79);
+\draw[quiet,densely dashed] (2.2,1.65)--(5,4.25);
+\foreach \x/\j in {2.2/0,5/1}{\node at (\x,.31) {$\j$};}
+\foreach \y/\j in {1.65/0,4.25/1}{
+\node at (.67,\y) {$\j$};
+\node[anchor=west] at (5.95,\y) {输出 $\j$};}
+\draw[aqua,very thick,->] (2.48,1.65)--(4.72,1.65);
+\draw[aqua,very thick,->] (4.72,4.25)--(2.48,4.25);
+\foreach \x/\y in {2.2/1.65,5/4.25}{\fill[ink] (\x,\y) circle (.16);}
+\foreach \x/\y in {2.2/4.25,5/1.65}{\draw[ink,fill=white,thick] (\x,\y) circle (.16);}
+\node at (3.6,5.35) {中转编码与目的地编码};
+\fill[ink] (8.63,4.69) circle (.13);
+\draw[ink,fill=white,thick] (8.63,3.87) circle (.13);
+\node[right] at (8.95,4.69) {原题中出现的组合};
+\node[right] at (8.95,3.87) {反转 $u$ 后的组合};
+\draw[aqua,very thick,->] (8.33,3.04)--(8.94,3.04);
+\node[right] at (8.95,3.04) {保持 $v$ 不变};
+\draw[quiet] (8.31,2.5)--(13.79,2.5);
+\node at (11.05,1.88) {沿下行由左向右读};
+\node at (11.05,1.22) {探针 $0\to1$，输出 $0\to0$};
+\node at (11.05,.5) {反转前后可分别检验};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 53.2\quad \textcolor{quiet}{第 53.5 节}\hfill\textcolor{accent}{合订版正文第 1126 页}}\par
+\vspace{1mm}
+{\small 原题只覆盖对角线时，两种读法等价。横向替换可区分二者，空心点的可达性须另验。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 54 章　单项正确率逐步提高，整题得分为什么会陡升？}{plate54}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 54 章\quad 预训练与可复用结构的形成\hfill\textcolor{accent}{54\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 单项正确率逐步提高，整题得分为什么会陡升？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\draw[quiet,->] (.7,.55)--(8.55,.55) node[right] {$p$};
+\draw[quiet,->] (.7,.55)--(.7,5.65) node[right] {期望得分};
+\foreach \v in {0,0.5,1}{
+\draw[quiet!55] (.6,{.55+4.5*\v})--(8.2,{.55+4.5*\v});
+\node[left] at (.62,{.55+4.5*\v}) {$\v$};}
+\foreach \p in {0.6,0.7,0.8,0.9,1}{\node at ({.7+18.75*(\p-.6)},.18) {$\p$};}
+\foreach \p in {0.7,0.8,0.9}{
+\draw[quiet,dashed] ({.7+18.75*(\p-.6)},.55)--({.7+18.75*(\p-.6)},{.55+4.5*\p});
+\fill[aqua] ({.7+18.75*(\p-.6)},{.55+4.5*\p}) circle (2.55pt);
+\fill[accent] ({.7+18.75*(\p-.6)},{.55+4.5*\p^12}) circle (2.55pt);}
+\draw[aqua,very thick] (.7,3.25)--(8.2,5.05);
+\draw[accent,very thick] plot[domain=.6:1,samples=81] ({.7+18.75*(\x-.6)},{.55+4.5*\x^12});
+\node[aqua] at (3.35,4.66) {逐项平均 $p$};
+\node[accent] at (4.05,2.16) [fill=white] {完整交付 $p^{12}$};
+\foreach \i in {0,...,11}{
+\begin{scope}[shift={({9.75+.96*mod(\i,4)},{4.21-.84*int(\i/4)})}]
+\ifnum\i=10
+\draw[accent,thick] (-.35,-.32) rectangle (.35,.32);
+\draw[accent,thick] (-.16,-.16)--(.16,.16) (-.16,.16)--(.16,-.16);
+\else
+\draw[aqua,fill=pale] (-.35,-.32) rectangle (.35,.32);
+\draw[aqua,very thick] (-.2,0)--(-.07,-.14)--(.2,.15);
+\fi
+\end{scope}}
+\node at (11.2,5.14) {一次交付的十二项};
+\node at (11.2,1.61) {逐项平均得 $11/12$};
+\node at (11.2,.92) {完整交付得 $0$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 54.2\quad \textcolor{quiet}{第 54.6 节}\hfill\textcolor{accent}{合订版正文第 1149 页}}\par
+\vspace{1mm}
+{\small 各项独立且正确率相同时，整题全对的概率连续上升，陡升段可以由计分方式产生。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 55 章　选了快车，就能推断时间值多少钱吗？}{plate55}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 55 章\quad 微调、强化学习与推理边界\hfill\textcolor{accent}{55\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 选了快车，就能推断时间值多少钱吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale,rounded corners=5pt] (-.6,.4) rectangle (6.8,5.25);
+\draw[aqua!65,line width=5pt] (1,0.55) .. controls (2,1.8) and (3.7,1.7) .. (3.8,3.05) .. controls (4,4.55) and (5,4.2) .. (5.25,5.1);
+\draw[accent,line width=1.2pt] (.3,2.9)--(1.8,4.25)--(4.3,4.25)--(5.9,2.9);
+\draw[ink,line width=1.2pt] (.3,2.9)--(1.1,1.8)--(2.4,1.35)--(3.9,1.35)--(5.2,1.8)--(5.9,2.9);
+\foreach \x/\y in {1.8/4.25,4.3/4.25} \fill[accent] (\x,\y) circle(3pt);
+\foreach \x/\y in {.3/2.9,1.1/1.8,2.4/1.35,3.9/1.35,5.2/1.8,5.9/2.9} \fill[ink] (\x,\y) circle(3pt);
+\node at (.33,3.78) {发车}; \node at (5.85,3.65) {交货};
+\node[above,text=accent] at (2.9,4.35) {经甲站 · 三轮};
+\node[below] at (3.1,1.24) {经乙站 · 五轮};
+\foreach \i in {0,...,8} \fill[accent] (1.83+.28*\i,3.5) rectangle ++(.22,.34);
+\foreach \i in {0,...,4} \fill[ink] (2.4+.28*\i,1.9) rectangle ++(.22,.34);
+\fill[aqua!16] (9.35,1.65) rectangle (11.45,4.23);
+\draw[quiet,-Stealth] (7.25,1.65)--(14,1.65) node[right] {$\lambda$};
+\foreach \x/\v in {7.25/0,9.35/{1/4},11.45/{1/2},13.55/{3/4}} \draw[quiet] (\x,1.65)--++(0,-.13) node[below] {$\v$};
+\draw[accent,very thick,-Stealth] (11.45,3.7)--(7.3,3.7);
+\draw[ink,very thick,-Stealth] (9.35,2.42)--(13.64,2.42);
+\draw[accent,thick,fill=white] (11.45,3.7) circle(3pt);
+\draw[ink,thick,fill=white] (9.35,2.42) circle(3pt);
+\node[above,text=accent] at (9.25,3.8) {快两轮，选快车};
+\node[above] at (11.65,2.55) {快一轮，选慢车};
+\node at (10.4,.53) {同时相容 \quad $1/4<\lambda<1/2$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 55.1\quad \textcolor{quiet}{第 55.2 节}\hfill\textcolor{accent}{合订版正文第 1156 页}}\par
+\vspace{1mm}
+{\small 快车均多耗四个能量单位。只有慢车也能按时交货时，选快车才给出折价上界。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 56 章　站名写错了，为什么仍可能找到正确的出口？}{plate56}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 56 章\quad 上下文学习、推理外化与长程相干\hfill\textcolor{accent}{56\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 站名写错了，为什么仍可能找到正确的出口？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[ink!13] (0,0) rectangle (5,5);
+\fill[aqua!60] (0,.5) rectangle (4.5,5);
+\fill[accent!70] (4.5,0) rectangle (5,.5);
+\draw[white,line width=.25pt,step=.1666667] (0,0) grid (5,5);
+\draw[thick,ink] (0,0) rectangle (5,5) (0,.5)--(5,.5) (4.5,0)--(4.5,5);
+\node[fill=white,rounded corners=2pt,align=center] at (2.25,2.75) {两段都对\\$27\times27=729$};
+\node[above] at (2.5,5.05) {四站等概率误选模型};
+\draw[quiet] (5,3.8)--(5.5,3.8) node[right] {只错第二段 \ $81$};
+\draw[quiet] (2.25,0)--(2.25,-.38) node[below] {只错第一段 \ $81$};
+\draw[accent,dashed] (5,.5)--(9.35,3.3) (5,0)--(9.35,0);
+\begin{scope}[shift={(9.35,0)}]
+\fill[accent!18] (0,0) rectangle (3.3,3.3);
+\foreach \j in {0,1,2}{
+ \fill[aqua!80!ink] (1.1*\j,1.1*\j) rectangle ++(1.1,1.1);
+ \fill[white] (.55+1.1*\j,.55+1.1*\j) circle(3pt);}
+\draw[ink,step=1.1] (0,0) grid (3.3,3.3);
+\node[above] at (1.65,3.45) {两段都错 \ $9$};
+\node[below] at (1.65,-.32) {每行有一种错误可抵消};
+\end{scope}
+\node at (10.6,5.12) {正确交付 \quad $(729+3)/900$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 56.1\quad \textcolor{quiet}{第 56.2 节}\hfill\textcolor{accent}{合订版正文第 1179 页}}\par
+\vspace{1mm}
+{\small 取两段正确率均为九成，且每段错误均匀分到其余三项。右图逐行排列三个误写站名，每行的三格代表该站可能误查的三个出口，白点标出真实出口。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 57 章　旧任务的余量相同，谁会先被新样本干扰？}{plate57}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 57 章\quad 记忆干扰、遗忘与训练路径\hfill\textcolor{accent}{57\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 旧任务的余量相同，谁会先被新样本干扰？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale] (0,0)--(4,0) arc (0:90:4)--cycle;
+\draw[quiet,thick] (4,0) arc (0:90:4);
+\draw[quiet,dashed] (3.2,2.4)--(3.2,0);
+\draw[quiet] (2.95,0)--(2.95,.25)--(3.2,.25);
+\draw[ink,very thick,-Stealth] (0,0)--(4,0) node[right] {新样本};
+\draw[aqua!70!ink,very thick,-Stealth] (0,0)--(0,4) node[above] {长尾};
+\draw[accent,very thick,-Stealth] (0,0)--(3.2,2.4) node[above right] {例外 $(0.8,0.6)$};
+\draw[quiet,|-|] (0,-.5)--(3.2,-.5) node[midway,fill=white] {投影 $0.8$};
+\node[below] at (1.95,-.95) {单位表征};
+\fill[accent!7] (6.4,.25) rectangle (8.6,4.15);
+\fill[aqua!9] (8.6,.25) rectangle (13,4.15);
+\draw[quiet,dashed] (8.6,.25)--(8.6,4.15);
+\draw[quiet,-Stealth] (6.4,.25)--(13.5,.25);
+\foreach \v in {-0.1,0,0.1,0.2,0.3} \draw[quiet] (8.6+11*\v,.25)--++(0,-.12) node[below] {$\v$};
+\draw[accent,very thick,-Stealth] (11.9,2.95)--(7.5,2.95);
+\draw[accent,thick,fill=white] (11.9,2.95) circle(3pt);
+\node[above] at (10.25,3.15) {例外 \quad $0.3-0.4$};
+\draw[aqua!60!ink,line width=1.4pt,fill=white] (11.9,1.42) circle(4pt);
+\fill[aqua!60!ink] (11.9,1.42) circle(1.8pt);
+\node[left] at (11.6,1.42) {长尾保持原值};
+\node[below] at (9.95,-.95) {有符号余量};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 57.1\quad \textcolor{quiet}{第 57.1 节}\hfill\textcolor{accent}{合订版正文第 1197 页}}\par
+\vspace{1mm}
+{\small 固定偏置使两项旧余量相同。新样本和旧样本的方向标记相反，步长为一时，只有与新样本重叠的例外越过零线。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 58 章　新通告已经生效，模型何时才能读到？}{plate58}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 58 章\quad 应用系统中的现实约束\hfill\textcolor{accent}{58\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 新通告已经生效，模型何时才能读到？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[accent!10] (8,0) rectangle (11.2,5.1);
+\foreach \i in {0,...,7}{
+ \draw[quiet!32,densely dashed] (1.6*\i,0)--++(0,4.15);
+ \node[below] at (1.6*\i,-.06) {$\i$};}
+\node[left] at (-.2,-.35) {轮次};
+\draw[quiet,-Stealth] (0,0)--(12.2,0);
+\foreach \y/\x/\t in {3.6/8/适用版本,1.1/11.2/实际读到}{
+ \node[left] at (-.2,\y) {\t};
+ \fill[quiet!22] (0,\y-.23) rectangle (\x,\y+.23);
+ \fill[aqua!70!ink] (\x,\y-.23) rectangle (12.2,\y+.23);
+ \draw[thick,ink] (\x,\y-.32)--(\x,\y+.32);}
+\node at (3.45,3.6) {旧规则适用};
+\node[white] at (10.1,3.6) {新规则适用};
+\node at (4.3,1.1) {尚未读到新段落};
+\foreach \i/\t in {0/改写,1/发布,3/入库,4/索引,6/返回,7/读到}{
+ \fill[ink] (1.6*\i,2.12) circle (2pt);
+ \node[above] at (1.6*\i,2.22) {\t};}
+\draw[quiet] (0,2.12)--(11.2,2.12);
+\draw[accent,thick,|-|] (8,4.37)--(11.2,4.37);
+\node[above,text=accent] at (9.6,4.47) {已生效，尚未读到};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 58.1\quad \textcolor{quiet}{第 58.2 节}\hfill\textcolor{accent}{合订版正文第 1222 页}}\par
+\vspace{1mm}
+{\small 新通告在第四轮进入索引，第五轮生效，第七轮才被模型读到。若没有其他信息通路，查询程序留下两轮证据缺口。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 59 章　一个更新常数能同时照顾快变和慢变信号吗？}{plate59}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 59 章\quad 从现象解释到事前预测\hfill\textcolor{accent}{59\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 一个更新常数能同时照顾快变和慢变信号吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=13cm,y=.8cm]
+\foreach \yy in {1,2,3,4,5,6} \draw[quiet!22] (.12,\yy)--(.72,\yy);
+\draw[ink,-Stealth] (.12,0)--(.76,0) node[right] {慢项误差};
+\draw[ink,-Stealth] (.12,0)--(.12,6.5) node[above] {快项误差};
+\foreach \i in {1,...,6} \draw[quiet] (.12,\i)--++(-.008,0) node[left] {$\i$};
+\foreach \i in {.2,.3,.4,.5,.6,.7} \draw[quiet] (\i,0)--++(0,-.13) node[below] {$0\i$};
+\draw[aqua!65!ink,thick,dashed] (.2,5.8)--(.2,.8)--(.66875,.8);
+\draw[ink,very thick,samples=85,smooth,domain=.2:.8,variable=\t]
+ plot ({((1-\t)^2*.05+\t^2)/(2*\t-\t^2)},{((1-\t)^2*3.2+\t^2)/(2*\t-\t^2)});
+\foreach \x/\y/\v in {.2/5.8/.2,.35/1.4/.5,.66875/.8/.8}{
+ \fill[ink] (\x,\y) circle(2.4pt);
+ \node[above right] at (\x,\y) {$\lambda=0\v$};}
+\fill[accent] (.2,.8) circle(3pt);
+\draw[accent] (.2,.8)--(.145,1.68)--(.065,1.68);
+\node[align=center,text=accent,left] at (.07,1.68) {分别写入\\$(0.2,0.8)$};
+\node[align=left,anchor=west] at (.385,4.6) {共同系数从 $0.2$ 增至 $0.8$\\两项固定误差此消彼长};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 59.2\quad \textcolor{quiet}{第 59.6 节}\hfill\textcolor{accent}{合订版正文第 1259 页}}\par
+\vspace{1mm}
+{\small 两项观测噪声方差均为一，变化方差分别为 $0.05$ 和 $3.2$。曲线只画共同常数的有效折中段，分别写入可同时达到两项最小值。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 60 章　两端电压一同升高，电阻上的耗散会改变吗？}{plate60}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 60 章\quad 从连续场到可复算的离散网络\hfill\textcolor{accent}{60\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 两端电压一同升高，电阻上的耗散会改变吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\draw[ink,thick] (0,2.6)--(0,4.2)--(1.65,4.2)
+ --(1.8,4.48)--(2.1,3.92)--(2.4,4.48)--(2.7,3.92)--(3,4.48)--(3.3,3.92)--(3.45,4.2)
+ --(5.1,4.2)--(5.1,.65)--(0,.65)--cycle;
+\foreach \x/\v/\xx in {0/3/.62,5.1/1/4.48}{
+ \draw[ink,thick,fill=white] (\x,2.4) circle(.45);
+ \node at (\x,2.6) {$+$};\node at (\x,2.2) {$-$};
+ \node at (\xx,3.42) {$\v\,\mathrm{V}$};}
+\draw[accent,very thick,-Stealth] (.1,4.2)--(1.4,4.2);
+\node[above,text=accent] at (.7,4.35) {$4\,\mathrm{A}$};
+\node[above] at (2.55,4.7) {$2\,\mathrm{S}$};
+\foreach \x in {1.95,2.55,3.15}
+ \draw[accent,thick,-Stealth] (\x,3.75) .. controls +(-.42,-.34) and +(.42,.35).. (\x,2.81);
+\node[text=accent] at (2.55,2.25) {耗散 $8\,\mathrm{W}$};
+\draw[ink,thick] (2.55,.65)--(2.55,.32) (2.15,.32)--(2.95,.32) (2.3,.17)--(2.8,.17) (2.45,.02)--(2.65,.02);
+\node at (10.45,4.95) {输入功率 \ $=$ \ 耗散 \ $+$ \ 输出功率};
+\foreach \y/\a/\b/\n in {3.35/3/1/12,1.15/4/2/16}{
+ \node[anchor=west] at (6.75,\y+.85) {两端 $\a\,\mathrm{V}$ 与 $\b\,\mathrm{V}$};
+ \foreach \i in {1,...,\n}{
+  \ifnum\i<9 \fill[accent!83] (6.84+.445*\i,\y) rectangle ++(.4,.48);
+  \else \fill[aqua!80!ink] (6.84+.445*\i,\y) rectangle ++(.4,.48);\fi}
+ \node[below] at (9.04,\y-.04) {$8\,\mathrm{W}$};}
+\node[below] at (11.7,3.31) {$4\,\mathrm{W}$};
+\node[below] at (12.6,1.11) {$8\,\mathrm{W}$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 60.2\quad \textcolor{quiet}{第 60.3 节}\hfill\textcolor{accent}{合订版正文第 1274 页}}\par
+\vspace{1mm}
+{\small 每格一瓦，橙色表示电阻耗散，青色表示低压端吸收。两端电压同升一伏而电导保持不变时，电阻上的压降和耗散保持不变。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 61 章　球在挡板后面变过颜色吗？}{plate61}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 61 章\quad 形质互变模型与多模态生成\hfill\textcolor{accent}{61\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 球在挡板后面变过颜色吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\foreach \x/\u/\t in {0/-.97/遮挡前,4.75/0/完全遮挡,9.5/.97/重现}{
+ \begin{scope}[shift={(\x,0)}]
+ \node at (2.1,5.82) {\t};
+ \fill[ink,rounded corners=2pt] (0,2.85) rectangle (4.2,5.41);
+ \foreach \i in {0,...,10}{
+  \foreach \y in {2.92,5.19} \fill[white] (.13+.37*\i,\y) rectangle ++(.21,.14);}
+ \fill[pale] (.1,3.15) rectangle (4.1,5.11);
+ \fill[quiet!26] (.1,3.15) rectangle (4.1,3.66);
+ \fill[accent] (2.1+1.28*\u,4.08) circle(.42);
+ \fill[white,opacity=.7] (1.96+1.28*\u,4.22) circle(.085);
+ \fill[aqua!57!ink] (1.49,3.47) rectangle (2.71,4.84);
+ \fill[aqua] (2.71,3.47)--(2.88,3.63)--(2.88,4.98)--(2.71,4.84)--cycle;
+ \fill[aqua!45] (1.49,4.84)--(1.66,4.98)--(2.88,4.98)--(2.71,4.84)--cycle;
+ \node[white] at (2.1,4.16) {乙};
+ \end{scope}}
+\node[left,align=right] at (4,1.87) {假设一\\全程红色};
+\node[left,align=right] at (4,.46) {假设二\\中途变色};
+\foreach \y/\c in {1.87/accent,.46/ink}{
+ \draw[quiet,dashed] (4.7,\y)--(11.6,\y);
+ \foreach \x in {5,11.3}\fill[accent] (\x,\y) circle(.36);
+ \fill[\c] (8.15,\y) circle(.36);
+ \draw[quiet,dashed,rounded corners=2pt] (7.55,\y-.55) rectangle (8.75,\y+.55);}
+\node[align=center] at (12.9,1.16) {可见结果\\相同};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 61.2\quad \textcolor{quiet}{第 61.3 节}\hfill\textcolor{accent}{合订版正文第 1296 页}}\par
+\vspace{1mm}
+{\small 甲球经过不透明挡板乙。下排虚框标出相机看不见的部分，若允许遮挡时改变颜色再复原，两段经历产生相同的可见帧。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 62 章　刹车之前的五十毫秒占了多少路程？}{plate62}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 62 章\quad 具身闭环与外部计算\hfill\textcolor{accent}{62\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 刹车之前的五十毫秒占了多少路程？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[quiet!15] (0,3.46) rectangle (12.5,3.66);
+\fill[ink!70] (0,3.66) rectangle (1.6,4.08);
+\fill[aqua!70!ink] (1.6,3.66) rectangle (9.6,4.08);
+\fill[accent] (9.6,3.66) rectangle (10,4.08);
+\fill[pale] (10,3.66) rectangle (12,4.08);
+\draw[ink,very thick] (0,3.65)--(12,3.65);
+\fill[pattern=north east lines,pattern color=quiet] (12,3.37) rectangle (12.62,5.36);
+\draw[ink,very thick] (12,3.37)--(12,5.36);
+\foreach \x in {0,1.6,9.6,10,12} \draw[ink] (\x,3.48)--(\x,4.13);
+\draw[ink,thick,fill=pale,rounded corners=2pt] (-1,4.11) rectangle (0,4.96);
+\draw[ink,thick,-Stealth] (-.25,4.58)--(1.45,4.58) node[right] {$0.8\,\mathrm{m/s}$};
+\node at (.8,3.15) {$4$ 厘米};\node at (5.6,3.15) {制动 $20$ 厘米};
+\draw[accent] (9.8,4.12)--(9.8,4.78)--(9.25,4.78) node[left] {误差 $1$ 厘米};
+\node at (11,3.15) {留 $5$ 厘米};
+\fill[ink!25] (0,0) rectangle (.8,2.04);
+\fill[aqua!38] (.8,0)--(.8,2.04)--(8.8,0)--cycle;
+\draw[ink,thick] (0,2.04)--(.8,2.04)--(8.8,0);
+\draw[ink,-Stealth] (0,0)--(0,2.65);
+\draw[ink,-Stealth] (0,0)--(10.3,0) node[right] {时间（秒）};
+\draw[quiet,dashed] (.8,2.04)--(.8,0);
+\node[left] at (0,2.04) {$0.8$};
+\node at (3.18,.77) {制动段};
+\node[right] at (8,1.64) {速度（米每秒）};
+\node[below left] at (0,0) {$0$};
+\node[below] at (.8,0) {$0.05$};
+\node[below] at (8.8,0) {$0.55$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 62.2\quad \textcolor{quiet}{第 62.1 节}\hfill\textcolor{accent}{合订版正文第 1313 页}}\par
+\vspace{1mm}
+{\small 以滑块前缘为起点，上图按距离比例分段。下图按时间比例作图，匀速等待五十毫秒后立即以恒定减速度制动，恰好用完可移动的二十四厘米。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 63 章　四组任务可以重叠，单组任务会更快吗？}{plate63}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 63 章\quad 运行时、介质和训练制度\hfill\textcolor{accent}{63\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 四组任务可以重叠，单组任务会更快吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}[x=.47cm]
+\foreach \y/\t in {4.8/输入整理,3.47/算子推进,2.14/输出核验}{
+ \fill[pale] (0,\y-.39) rectangle (25,\y+.39);
+ \node[left] at (-.45,\y) {\t};}
+\foreach \x in {0,5,...,25}{
+ \draw[dashed,quiet!52] (\x,.45)--(\x,5.35);
+ \node[below] at (\x,.38) {$\x$};}
+\foreach \i/\c/\t in {0/ink/甲,1/aqua!55!ink/乙,2/accent/丙,3/quiet/丁}{
+ \foreach \a/\b/\y in {0/2/4.8,2/7/3.47,7/10/2.14}{
+  \fill[\c,rounded corners=1pt] (5*\i+\a,\y-.37) rectangle (5*\i+\b,\y+.37);
+  \node[white] at (5*\i+.5*\a+.5*\b,\y) {\t};}
+ \draw[\c,thick,-Stealth] (5*\i+10,1.76)--(5*\i+10,.6);
+ \fill[\c] (5*\i+10,.46) circle(2.5pt);}
+\draw[ink,thick] (0,.46)--(25,.46);
+\node[left] at (-.45,.46) {毫秒};
+\draw[quiet,|-|] (0,5.66)--(10,5.66) node[midway,above] {首份输出需 $10$ 毫秒};
+\draw[accent,|-|] (15,5.66)--(20,5.66) node[midway,above] {后续间隔 $5$ 毫秒};
+\node at (4.4,1.12) {尚无可用结果};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 63.3\quad \textcolor{quiet}{第 63.5 节}\hfill\textcolor{accent}{合订版正文第 1347 页}}\par
+\vspace{1mm}
+{\small 三段各有专用设备，四组独立输入用二十五毫秒完成。每一组仍需十毫秒，若下一组必须等待上次核验，图中的重叠便无法实现。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 64 章　路线多出两千公里，还能按时收到回信吗？}{plate64}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 64 章\quad 分布式个体、群体与代际工程\hfill\textcolor{accent}{64\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 路线多出两千公里，还能按时收到回信吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale,rounded corners=4pt] (-.6,-.95) rectangle (5.5,4.55);
+\begin{scope}
+\clip (-.6,-.95) rectangle (5.5,4.55);
+\foreach \r in {1.55,3.10,4.65,6.2} \draw[quiet!25,dashed] (0,0) circle(\r);
+\end{scope}
+\draw[ink,very thick] (0,0)--(4.65,0);
+\draw[accent,very thick] (0,0)--(2.325,3.10)--(4.65,0);
+\foreach \x/\t in {0/甲,4.65/乙}{
+ \fill[ink] (\x,0) circle(3pt);
+ \node[below] at (\x,-.12) {\t};}
+\fill[accent] (2.325,3.10) circle (3pt);
+\node[above] at (2.325,3.33) {中继};
+\node[rotate=53.13,above,text=accent] at (1.16,1.55) {$2500$};
+\node[rotate=-53.13,above,text=accent] at (3.49,1.55) {$2500$};
+\node[below] at (2.325,-.06) {$3000$ 千米};
+\draw[quiet,dashed] (2.325,3.1)--(2.325,0);
+\node[fill=pale] at (2.325,1.03) {$2000$};
+\begin{scope}[shift={(6.1,.45)},x=.117cm]
+\foreach \y/\v/\c in {2.4/15/ink,.5/25/accent}{
+ \fill[\c] (0,\y) rectangle (\v,\y+.64);
+ \fill[\c!68] (\v,\y) rectangle (2*\v,\y+.64);
+ \fill[quiet!23] (2*\v,\y) rectangle (2*\v+10,\y+.64);
+ \node[white] at (.5*\v,\y+.32) {$\v$};
+ \node[white] at (1.5*\v,\y+.32) {$\v$};
+ \node at (2*\v+5,\y+.32) {$10$};}
+\node[anchor=west] at (0,3.48) {直连 \quad $40$ 毫秒};
+\node[anchor=west] at (0,1.58) {绕行 \quad $60$ 毫秒};
+\draw[dashed,thick,accent] (50,.08)--(50,3.65);
+\node at (50,3.98) {时限 $50$};
+\node at (30,-.5) {去程、回程与处理（毫秒）};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 64.2\quad \textcolor{quiet}{第 64.5 节}\hfill\textcolor{accent}{合订版正文第 1368 页}}\par
+\vspace{1mm}
+{\small 平面模型中两地相距三千千米，绕行后的单程长五千千米。按传播速度上限计算最快往返，处理耗时固定为十毫秒，只有直连仍有机会按时完成。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{第 65 章　每个位置都一样常见，怎样辨认时间的方向？}{plate65}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 第 65 章\quad 广义智能生成的证据与未决问题\hfill\textcolor{accent}{65\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 每个位置都一样常见，怎样辨认时间的方向？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\fill[pale] (0,0) circle(2.2);
+\foreach \a in {90,-30,-150}{
+ \draw[ink,line width=1.35pt,-Stealth] (\a-11:2.2) arc[start angle=\a-11,end angle=\a-109,radius=2.2];
+ \draw[accent,thick,-Stealth] (\a-102:1.66) arc[start angle=\a-102,end angle=\a-18,radius=1.66];}
+\foreach \a/\t in {90/甲,-30/乙,-150/丙}{
+ \node[circle,fill=ink,text=white,inner sep=4pt] at (\a:2.2) {\t};}
+\node at (0,.27) {顺向 $3/4$};
+\node[text=accent] at (0,-.31) {逆向 $1/4$};
+\foreach \y/\t in {1.24/顺读,-.97/倒读} {
+ \node at (3.68,\y) {\t};
+ \foreach \i in {0,...,4} \draw[quiet,fill=pale] (5+1.5*\i,\y) circle(.34);}
+\foreach \i/\a/\b in {0/甲/丙,1/乙/甲,2/丙/丙,3/甲/乙,4/丙/甲}{
+ \node at (5+1.5*\i,1.24) {\a};
+ \node at (5+1.5*\i,-.97) {\b};}
+\foreach \i/\c/\d in {0/ink/ink,1/ink/accent,2/ink/accent,3/accent/accent}{
+ \draw[\c,thick,-Stealth] (5.4+1.5*\i,1.24)--++(.7,0);
+ \draw[\d,thick,-Stealth] (5.4+1.5*\i,-.97)--++(.7,0);}
+\node at (8,2.16) {三次顺向，一次逆向};
+\node at (8,-1.92) {一次顺向，三次逆向};
+\node at (8,.12) {路径概率比 \quad $3^{3-1}=9$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 65.2\quad \textcolor{quiet}{第 65.5 节}\hfill\textcolor{accent}{合订版正文第 1387 页}}\par
+\vspace{1mm}
+{\small 均匀初态下每个时刻三个位置都等可能。深色箭头沿环顺时针移动，橙色箭头逆向移动。保留相邻次序才能识别这两条记录的概率差。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{附录 A　把区间接成圆周，哪一部分不能再写成势差？}{plateA}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 附录 A\quad 符号、量纲与几何工具\hfill\textcolor{accent}{66\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 把区间接成圆周，哪一部分不能再写成势差？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink,>=Stealth,line cap=round,line join=round]
+\foreach \x/\name in {0/两端势固定为零,5/两端势自由,10/首尾接合}{
+ \node[font=\small\sffamily\bfseries] at (\x,3.65){\name};
+ \draw[quiet!35] (\x-1.8,-.05)--(\x+1.8,-.05);}
+\foreach \x in {0,5}{
+ \draw[quiet!55,densely dotted] (\x-1.62,.72) rectangle (\x+1.62,2.95);
+ \draw[->,quiet] (\x-1.62,.5)--(\x-1.62,3.15) node[left,text=ink]{$f$};
+ \draw[->,quiet] (\x-1.86,.72)--(\x+1.94,.72) node[right]{$x$};
+ \node[below] at (\x-1.62,.68){$0$};
+ \node[below] at (\x+1.62,.68){$L$};}
+\draw[very thick,ink] (-1.62,.72)--(1.62,.72);
+\foreach \x in {-1.62,1.62} \fill[ink] (\x,.72) circle(2pt);
+\foreach \x in {-1.52,-.72,.08,.88} \draw[->,accent,very thick] (\x,2.1)--++(.63,0);
+\node[accent] at (0,2.57){$\bar b=1$};
+\draw[ink,very thick] (3.38,.72)--(6.62,2.95) node[midway,above,sloped]{$f=x$};
+\fill (3.38,.72) circle(2pt) (6.62,2.95) circle(2pt);
+\draw[accent!15,line width=9pt] (10,1.81) circle(1.25);
+\foreach \a in {0,90,180,270} \draw[accent,very thick,->] (10,1.81)++(\a:1.25) arc (\a:\a+83:1.25);
+\fill[ink] (11.25,1.81) circle(2pt) node[right]{$0\sim L$};
+\node at (10,1.81){$\oint \mathrm dx=L$};
+\node at (0,-.5){$f=0,\ \textcolor{accent}{h=\mathrm dx}$};
+\node at (5,-.5){$\mathrm df=\mathrm dx,\ h=0$};
+\node at (10,-.5){$\mathrm df=0,\ \textcolor{accent}{h=\mathrm dx}$};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 A.2\quad \textcolor{quiet}{第 A.4 节}\hfill\textcolor{accent}{合订版正文第 1410 页}}\par
+\vspace{1mm}
+{\small 常一形式 $\mathrm dx$ 在长度为 $L$ 的区间及圆周上的归属。铜色标出无法由允许的势差吸收的部分。圆周以弧长为坐标，正向沿箭头。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{附录 B　两只容器同样重，下一刻还会同样重吗？}{plateB}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 附录 B\quad 动力学证明与反例\hfill\textcolor{accent}{67\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 两只容器同样重，下一刻还会同样重吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink,>=Stealth,line cap=round,line join=round]
+\foreach \x/\title in {0/时隙开始,5/一个时隙后}{
+ \node[font=\small\sffamily\bfseries] at (\x,4.62){\title};}
+\foreach \y/\tag in {2.68/甲,.33/乙}{
+ \node at (-2.15,\y+.67){\tag};
+ \draw[->,ink,thick] (1.85,\y+.65)--(3.13,\y+.65);
+ \foreach \x in {0,5}{
+ \foreach \z in {-.86,.86}{
+ \begin{scope}[shift={(\x+\z,\y)}]
+  \fill[pale] (-.68,0) rectangle (.68,1.27);
+  \ifdim\y pt>1pt \ifdim\z pt<0pt \fill[aqua!70](-.68,0) rectangle(.68,1.22);\fi
+  \else \ifdim\z pt>0pt \ifdim\x pt<1pt \fill[aqua!70](-.68,0)rectangle(.68,1.22);
+  \else \fill[aqua!70](-.68,0)rectangle(.68,.61);\draw[densely dashed,accent](-.66,1.22)--(.66,1.22);\fi\fi\fi
+  \draw[ink,thick] (-.68,1.43)|-(.68,0)--(.68,1.43);
+  \foreach \k in {.305,.61,.915,1.22}\draw[ink](-.68,\k)--++(.13,0);
+  \ifdim\z pt>0pt \draw[quiet,thick](.68,.18)-|(.98,-.06);\fi
+ \end{scope}}}}
+\draw[->,accent,thick] (6.84,.21) ..controls (7.02,-.26) and (7.5,-.06)..(7.8,.06) node[right]{排出 $1/2$};
+\draw[quiet!45] (8.2,.72)--(8.2,4.32);
+\draw[ink,thick] (9.18,.82)--(9.18,3.99);
+\foreach \y/\n in {.82/{乙\quad $1/2$},3.99/{甲\quad $1$}}{
+ \fill[ink] (9.18,\y) circle(2.5pt) node[right=4pt]{\n};}
+\fill[accent] (9.18,2.405) circle(3pt) node[right=4pt,text=accent]{预测 $3/4$};
+\foreach \y in {.82,2.405}{\draw[accent,<->](8.72,\y+.06)--++(0,1.465) node[midway,left,inner sep=1pt]{$\frac14$};}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 B.2\quad \textcolor{quiet}{第 B.5 节}\hfill\textcolor{accent}{合订版正文第 1431 页}}\par
+\vspace{1mm}
+{\small 总重相同的两种装载。右槽每轮排出一半，左槽无排口。只读总重时，最佳单点预测是两种后继的中点。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{附录 C　哪些输入必须等到最后一位才能判断？}{plateC}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 附录 C\quad 基础算例与复算协议\hfill\textcolor{accent}{68\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 哪些输入必须等到最后一位才能判断？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink,>=Stealth,line cap=round,line join=round]
+\definecolor{sea}{HTML}{1B6470}
+\definecolor{gold}{HTML}{EABF74}
+\begin{scope}[scale=.323]
+ \fill[aqua!30] (0,0) rectangle(16,16);
+ \fill[accent!78] (4,4) rectangle (16,16);
+ \fill[gold] (6,6) rectangle (16,16);
+ \fill[sea] (8,8) rectangle (16,16);
+ \draw[white,step=1,thin] (0,0) grid(16,16);
+ \draw[quiet] (0,0)rectangle(16,16);
+ \foreach \v in {0,4,5,8,12,15}{
+  \node[below,font=\footnotesize] at (\v+.5,0){$\v$};}
+ \foreach \v in {0,4,8,9,12,15}\node[left,font=\footnotesize] at (0,\v+.5){$\v$};
+ \draw[ink,thick,densely dashed] (4,9)rectangle(6,10);
+ \node[below] at (8,-1.2){甲的输入};
+ \node[rotate=90] at (-2.68,8){乙的输入};
+\end{scope}
+\foreach \y/\n/\v/\col in {4.45/一/64/sea,3.31/二/112/aqua!30,2.17/三/36/gold,1.03/四/44/accent!78}{
+ \node[left] at (7.52,\y){第\n 轮};
+ \fill[\col] (7.62,\y-.23) rectangle ++({.039*\v},.46);
+ \node[right] at ({7.62+.039*\v},\y){$\v$ 对};}
+\draw[quiet] (7.62,.56)--(7.62,4.92);
+\node[anchor=west] at (6.1,.05){平均等待 $143/64$ 轮};
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 C.2\quad \textcolor{quiet}{第 C.6 节}\hfill\textcolor{accent}{合订版正文第 1457 页}}\par
+\vspace{1mm}
+{\small 门槛为五时全部 $16\times16$ 对输入的首次判定轮次。虚框中的两格共享前三位，末位到达后分别拒绝和通过。右侧条长正比于各轮首次判定的对数。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{附录 D　区间横跨零点，能说明两种做法等价吗？}{plateD}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 附录 D\quad 预测登记与实验记录\hfill\textcolor{accent}{69\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 区间横跨零点，能说明两种做法等价吗？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink,>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=.7cm]
+ \fill[aqua!17] (-2,.05)rectangle(2,4.23);
+ \draw[quiet,semithick](0,0)--(0,4.23);
+ \draw[accent,dashed,thick](5,0)--(5,4.23);
+ \node at (0,4.56){等价带};
+ \node[accent] at (5,4.56){$\delta=5$};
+ \foreach \l/\r/\y/\col/\txt in {2/4/3.55/ink/有改善，未达门槛,-1/10/2.24/quiet/能否达标尚待判断,-1/1/.93/ink/落入等价带}{
+  \draw[quiet!25,dotted] (-2.75,\y)--(10.4,\y);
+  \draw[\col,line width=1.5pt] (\l,\y)--(\r,\y);
+  \foreach \x in {\l,\r} \draw[\col,thick] (\x,\y-.15)--(\x,\y+.15);
+  \node[anchor=east] at (-3,\y){$\left[\l,\r\right]$};
+  \node[anchor=west] at (10.68,\y){\txt};}
+ \draw[->] (-2.8,0)--(11,0);
+ \foreach \x in {-2,0,2,5,8,10}\draw (\x,0)--++(0,-.09) node[below]{$\x$};
+ \node at (4,-.93){按预定方向计算的差异（百分点）};
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 D.2\quad \textcolor{quiet}{第 D.4 节}\hfill\textcolor{accent}{合订版正文第 1472 页}}\par
+\vspace{1mm}
+{\small 同一效应尺度上的三组假设区间。浅色带为事先约定的等价范围，虚线为最小有用差异。各行只示范判读规则，未使用模型实测数据。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{附录 E　反复乘以四分之三，为什么数值停在二分之一？}{plateE}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 附录 E\quad 工程模型与算法细节\hfill\textcolor{accent}{70\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 反复乘以四分之三，为什么数值停在二分之一？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink,>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.75cm,y=4.6cm]
+ \foreach \y/\s in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+  \draw[quiet!26] (0,\y)--(4.1,\y);\node[left] at (0,\y){$\s$};}
+ \draw[->] (0,-.01)--(0,1.09) node[above]{$x$};
+ \draw[->] (0,0)--(4.4,0)node[right]{$j$};
+ \foreach \x in {0,...,4}\node[below] at (\x,0){$\x$};
+ \draw[quiet,densely dashed,thick] plot[domain=0:4,samples=40] (\x,{exp(-\x/4)});
+ \node[anchor=west] at (2.3,.79){\textcolor{quiet}{$e^{-j/4}$}};
+ \draw[quiet,->] (2.61,.73)--(2.42,.56);
+ \draw[ink,thick] (0,1)--(1,.75)--(2,.5625) (2,.5)--(3,.375) (3,.5)--(4,.375);
+ \foreach \x/\y/\z in {2/.5625/.5,3/.375/.5,4/.375/.5}{
+ \draw[accent,very thick,-{Stealth[length=3pt]}](\x,\y)--(\x,\z);
+ \draw[accent,fill=white,thick](\x,\y)circle(2pt);}
+ \foreach \x/\y in {0/1,1/.75,2/.5,3/.5,4/.5}\fill[ink](\x,\y)circle(2pt);
+ \node[anchor=west] at (.13,.12){步序 $j$};
+\end{scope}
+\begin{scope}[shift={(9.35,.3)}]
+ \fill[pale,rounded corners=5pt] (-.56,-.24) rectangle (4.05,4.39);
+ \node at (1.75,3.94){第三、四步的舍入};
+ \draw[quiet,thick](.24,.53)--(.24,3.25);
+ \foreach \y/\v/\n in {.58/1/4,3.2/2/2}{
+  \draw[ink,thick](.1,\y)--(.42,\y) node[right]{码 $\v\quad (x=1/\n)$};}
+ \draw[accent,fill=white,thick](.24,1.89)circle(2.5pt);
+ \draw[accent,very thick,->](.24,2.02)--(.24,3.1);
+ \node[anchor=west,accent] at (.53,1.89){$1.5\quad (x=3/8)$};
+ \fill[ink](.24,3.2)circle(2.5pt);
+\end{scope}
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 E.2\quad \textcolor{quiet}{第 E.4 节}\hfill\textcolor{accent}{合订版正文第 1491 页}}\par
+\vspace{1mm}
+{\small 四位定点、四个等长步的衰减。空心点是舍入前的乘积，实心点是实际保存的状态。右侧放大一次半格处的取舍，标出相邻整数码。\par}
+\clearpage
+\endgroup
+\begingroup
+\pdfbookmark[0]{附录 F　只改两端的约束，最低振型会怎样变化？}{plateF}
+{\small\bfseries\color{quiet}HSF-HD \quad / \quad 附录 F\quad 文献、证据与版本沿革\hfill\textcolor{accent}{71\enspace / \enspace 71}}\par
+\vspace{2mm}
+{\LARGE\bfseries 只改两端的约束，最低振型会怎样变化？}\par
+\vfill
+\begin{lrbox}{\onepicture}\begin{tikzpicture}[font=\small\sffamily,text=ink,>=Stealth,line cap=round,line join=round]
+\foreach \off/\title/\fun/\lam in {0/两端固定函数值/{\sin\theta}/1,5.05/两端固定导数/{1}/0,10.1/左端定值、右端定导数/{\sin(\theta/2)}/{1/4}}{
+ \begin{scope}[shift={(\off,0)}]
+ \node[font=\small\sffamily\bfseries] at (1.89,4.07){\title};
+ \draw[quiet!45,densely dotted] (0,0) rectangle(3.78,2.04);
+ \draw[quiet,->](-.23,0)--(4.15,0);
+ \node[below] at (0,-.055){$0$};\node[below] at (3.78,-.055){$\pi$};
+ \node[below] at (1.89,-.055){$\theta$};
+ \node at (1.89,2.88){$u=\fun$};
+ \node at (1.89,-.99){$\lambda_{\min}=\lam$};
+ \end{scope}}
+\draw[ink,line width=1.35pt] plot[domain=0:3.78,samples=45] (\x,{2.04*sin(180*\x/3.78)});
+\draw[ink,line width=1.35pt](5.05,2.04)--(8.83,2.04);
+\draw[ink,line width=1.35pt] plot[domain=0:3.78,samples=45] (10.1+\x,{2.04*sin(90*\x/3.78)});
+\foreach \x in {0,3.78,10.1}\fill[ink](\x,0)circle(2.8pt);
+\foreach \x in {5.05,8.83,13.88}\draw[accent,line width=2.6pt] (\x-.29,2.04)--(\x+.29,2.04);
+\end{tikzpicture}\putplate
+\vfill
+{\color{aqua!70!ink}\hrule height .5pt}
+\vspace{2mm}
+{\small\bfseries 图 F.2\quad \textcolor{quiet}{第 F.4 节}\hfill\textcolor{accent}{合订版正文第 1508 页}}\par
+\vspace{1mm}
+{\small 同一算子在三种边界条件下的最低本征模。实心点表示函数值被固定为零，铜色短横表示斜率为零。为方便比较，各幅峰值取一。\par}
+\clearpage
+\endgroup
+\end{document}

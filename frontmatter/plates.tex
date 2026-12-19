@@ -1,0 +1,31 @@
+% 篇首图独立于 chapter 和 figure 计数，分篇使用同一版心。
+\newcommand{\partplate}[3]{%
+\par\vspace{13mm}
+\noindent\includegraphics[width=\linewidth]{figure/#1.png}\par
+\vspace{5mm}
+{\noindent\sffamily\bfseries\large\color{ink}#2\par}
+\vspace{1mm}
+{\noindent\sffamily\color{quiet}#3\par}
+\vfill
+{\noindent\sffamily\footnotesize\color{quiet}篇首意象\enspace\textcolor{accent}{/}\enspace 原稿图像，仅供引入问题。\par}}
+\newcommand{\optionalplate}[1]{%
+\ifnum#1=4\relax
+  \partplate{curl}{折叠以后，相隔很远的两点真能互通吗？}{把一张纸折起来，两点可以贴近。若信号依旧只能沿纸面传播，路程并未缩短。第 19 章分别考察空间接近、可用连接和传输代价。}%
+\fi
+\ifnum#1=7\relax
+  \partplate{thought}{把观察时间加倍，分界还在吗？}{看似稳定的图样，可能只是状态停留得足够久。第 41 章通过改变系统尺寸、扫动速率和测量时长，讨论怎样区分临界现象与慢过渡。}%
+\fi
+\ifnum#1=8\relax
+  \partplate{physound}{一道脉冲经过两处探针，能告诉我们什么？}{到达时差可以约束传播速度，幅度变化还受耗散和边界影响。第 43 章追问，在这些影响已经配平以后，还需要哪些读数才能分辨两种传播模型。}%
+\fi}
+\newcommand{\partleaf}[3]{%
+\thispagestyle{empty}%
+\ifnum#1=4\relax\vspace*{16mm}\else
+\ifnum#1=7\relax\vspace*{16mm}\else
+\ifnum#1=8\relax\vspace*{16mm}\else\vspace*{61mm}\fi\fi\fi
+\noindent{\sffamily\bfseries\large\color{accent}#2}\par
+\noindent{\color{ink}\rule{32mm}{.75pt}}\par
+\noindent{\sffamily\bfseries\huge\color{ink}#3}\par
+\optionalplate{#1}\clearpage}
+\renewcommand{\part}[1]{\clearpage\stepcounter{part}\phantomsection
+\addcontentsline{toc}{part}{\thepart　#1}\partleaf{\number\value{part}}{\thepart}{#1}}

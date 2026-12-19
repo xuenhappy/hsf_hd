@@ -1,56 +1,40 @@
-% !TEX program = xelatex
-\PassOptionsToPackage{hypertexnames=false}{hyperref}
-\documentclass[lang=cn,11pt,scheme=chinese]{elegantbook}
-\usepackage{tabularx}
-\usetikzlibrary{arrows.meta,positioning,calc}
-\input{frontmatter/style}
-\title{智能的生成式动力学架构}
-\subtitle{全息语义场与层级化动力学(HSF-HD)}
-\author{XuEn\\
-        \url{nanhangxuen@gmail.com}}
-\institute{panda lab}
-\date{\today}
-\version{1.0}
-\logo{figure/balls.pdf}
-
-
-\AtBeginDocument{\special{pdf:minorversion 7}}
+\input{frontmatter/preamble}
 \begin{document}
-\fullpageart{cover-book}
-\maketitle
 \frontmatter
+\bookcover{三卷合订插图版}{物理有限性、网络演化与广义智能}{第一卷至第三卷}{第 1–65 章　·　附录 A–F}
 \input{frontmatter/preface}
 \input{frontmatter/notation}
 \tableofcontents
 \mainmatter
-\volume{第一卷　有限物理条件下的形质构成}
-\part{广义智能的边界与物理有限性}
+\input{frontmatter/collected}
+\volumestart{第一卷　物理有限性与网络的可行演化}{1}
+\part{研究边界与六类有限性}
 \include{chp/01}
 \include{chp/02}
 \include{chp/03}
 \include{chp/04}
-\part{形质构成与结构空间}
+\part{形质构成、任务语义与异构网络}
 \include{chp/05}
 \include{chp/06}
 \include{chp/07}
 \include{chp/08}
 \include{chp/09}
 \include{chp/10}
-\part{开放复杂系统的统一动力学}
+\part{有限约束下的状态网络演化动力学}
 \include{chp/11}
 \include{chp/12}
 \include{chp/13}
 \include{chp/14}
 \include{chp/15}
-\volume{第二卷　结构演化与广义智能的生成}
-\part{结构可塑性与组织演化}
+\volumestart{第二卷　组织演化、广义智能及其条件模型}{2}
+\part{学习、结构改写与继承}
 \include{chp/16}
 \include{chp/17}
 \include{chp/18}
 \include{chp/19}
 \include{chp/20}
 \include{chp/21}
-\part{内外交互与多尺度层级生成}
+\part{内外双循环与多尺度组织}
 \include{chp/22}
 \include{chp/23}
 \include{chp/24}
@@ -58,7 +42,7 @@
 \include{chp/26}
 \include{chp/27}
 \include{chp/28}
-\part{广义智能的特化与主体生成}
+\part{广义智能的生成与能力投影}
 \include{chp/29}
 \include{chp/30}
 \include{chp/31}
@@ -67,42 +51,49 @@
 \include{chp/34}
 \include{chp/35}
 \include{chp/36}
-\part{几何场论与四大方程的条件化推导}
+\part{连续耗散与物理实现}
 \include{chp/37}
 \include{chp/38}
 \include{chp/39}
 \include{chp/40}
 \include{chp/41}
+\part{几何场论与四大方程的条件化推导}
 \include{chp/42}
-\volume{第三卷　跨载体验证与人工系统构造}
-\part{跨载体比较与智能形态的演化}
 \include{chp/43}
 \include{chp/44}
 \include{chp/45}
 \include{chp/46}
 \include{chp/47}
-\part{大语言模型的训练、推理与预测实验}
+\volumestart{第三卷　跨载体验证、预测与工程实现}{3}
+\part{跨载体共同规律与智能形态}
 \include{chp/48}
 \include{chp/49}
 \include{chp/50}
 \include{chp/51}
 \include{chp/52}
+\part{大语言模型的训练、推理与预测实验}
 \include{chp/53}
 \include{chp/54}
-\part{工程实现、复核与开放问题}
 \include{chp/55}
 \include{chp/56}
 \include{chp/57}
 \include{chp/58}
 \include{chp/59}
+\part{工程实现、反例与未决问题}
 \include{chp/60}
+\include{chp/61}
+\include{chp/62}
+\include{chp/63}
+\include{chp/64}
+\include{chp/65}
+\appendixopening
 \appendix
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}{\large\color{accent}附录\quad\thechapter}{7pt}{\huge}
 \include{appendices/A}
 \include{appendices/B}
 \include{appendices/C}
 \include{appendices/D}
 \include{appendices/E}
 \include{appendices/F}
-\backmatter
-\fullpageart{back}
+\lastcover
 \end{document}

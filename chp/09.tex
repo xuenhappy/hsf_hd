@@ -1,7 +1,7 @@
 \chapter{度量从何而来}
 \label{ch09}
-% 内容　以概率分布可分辨性引出 Fisher 信息度量，对比图路径代价与嵌入距离。把原书的一维伯努利流形改写为可复核的解析例题。
-% 目标　给出距离和曲率的测量协议，区分坐标表现与不变量。
+
+\textbf{章首语。}给两座测量站的读数选定共同坐标，沿两条路径把它们分别送到终点，这时可以追问需要多少时间才能相互转送，也可以追问从有噪声的报告中有多大把握辨明它们的来源。前一项取决于布线、权限和调度，后一项取决于采样、读出和所能制备的概率分布。即使把全部读数画在同一张平面图上，两项检验所给出的远近次序也不一定相同。上章的几何组织规定了哪些量可以相互比较，本章进一步要求每一种距离说明可执行的测量程序。先从单向通道和可逆操作检验距离公理，再以相邻分布的似然变化导出统计度量，并把二元报告的弧长一直算到确定性端点。对矩阵表示和对偶坐标，重要的检验是同一次扰动换用不同参数书写以后，所赋予的长度能否保持不变。对有实际调用代价的关系网络，还需辨认外部嵌入中出现的近邻究竟能否到达。这些区别将在下一章的跨载体比较中同时用到，因为两种材料可以有同样的分辨难度，却在取得报告的代价以及允许的干预顺序上彼此分离。
 
 \section{对称测度与距离公理}
 \label{ch09-s01}
@@ -283,7 +283,43 @@
  d_{\rm cyl}=\min_{k\in\mathbb Z}
  \sqrt{(s_2-s_1+2\pi kR)^2+(z_2-z_1)^2}.
 \]
-处于同一高度而相隔半周的两点，沿圆柱的最短距离为 $\pi R$，有两个等长的最短方向。三维直线距离却为 $2R$。若只允许贴面传递，最短时间应按前一个数计算。若可以打通内部直达通路，就须把这条新边及其建造成本加入原来的操作集合。若两点的高度不同，跨过切口所得的斜向直线也应和留在同一展开片内的直线一起比较。
+处于同一高度而相隔半周的两点，沿圆柱的最短距离为 $\pi R$，有两个等长的最短方向。三维直线距离却为 $2R$。若只允许贴面传递，最短时间应按前一个数计算。若可以打通内部直达通路，就须把这条新边及其建造成本加入原来的操作集合。若两点的高度不同，跨过切口所得的斜向直线也应和留在同一展开片内的直线一起比较。图~\ref{fig:plus09} 沿穿过 $B$ 的母线剪开柱面，边界上的两个 $B$ 是同一位置的两份标记。从 $A$ 分别走向这两份标记，展开后两段等长，折回时却经过柱面的不同侧。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,text=ink]
+\begin{scope}
+\fill[pale] (-2,4)--(-2,0) arc[start angle=180,end angle=360,x radius=2cm,y radius=.59cm]--(2,4)--cycle;
+\draw[quiet,thick] (-2,4)--(-2,0) arc[start angle=180,end angle=360,x radius=2cm,y radius=.59cm]--(2,4);
+\draw[quiet,densely dotted] (-2,0) arc[start angle=180,end angle=0,x radius=2cm,y radius=.59cm];
+\filldraw[fill=aqua!15,draw=ink,thick] (0,4) ellipse (2 and .59);
+\draw[quiet,dashed] (0,0)--(0,4);
+\draw[ink,dashed] (-2,2)--(2,2);
+\draw[accent,very thick] (-2,2) arc[start angle=180,end angle=360,x radius=2cm,y radius=.59cm];
+\draw[aqua!60!ink,very thick,dashed] (-2,2) arc[start angle=180,end angle=0,x radius=2cm,y radius=.59cm];
+\draw[ink,thick] (0,4)--(2,4) node[pos=.5,above]{$R$};
+\fill[ink] (0,4) circle(1.8pt);
+\node[below,fill=pale,inner sep=1pt] at (0,1.19){内部直径 $2R$};
+\fill[ink] (-2,2) circle (2.8pt) node[left]{$A$};
+\fill[ink] (2,2) circle (2.8pt) node[right]{$B$};
+\end{scope}
+\begin{scope}[xshift=4.27cm]
+\fill[pale] (0,0) rectangle (7.3,4);
+\draw[ink,thick] (0,0)--(7.3,0) (0,4)--(7.3,4);
+\foreach \x in {0,7.3}{
+\draw[quiet,dashed] (\x,0)--(\x,4);
+\foreach \y in {.8,3.2}{\draw[quiet,thick] ({\x-.1},{\y-.1})--(\x,{\y+.07})--({\x+.1},{\y-.1});}
+\fill[ink] (\x,2) circle (2.7pt) node[above=3pt]{$B$};}
+\draw[accent,very thick,-{Stealth}] (3.65,2)--(.11,2) node[midway,below,text=accent]{$\pi R$};
+\draw[aqua!60!ink,very thick,dashed,-{Stealth}] (3.65,2)--(7.19,2) node[midway,below]{$\pi R$};
+\fill[ink] (3.65,2) circle (2.8pt) node[above=3pt]{$A$};
+\draw[quiet,{Stealth}-{Stealth}] (0,-.44)--(7.3,-.44) node[midway,fill=white]{$2\pi R$};
+\node at (3.65,4.47){同一柱面的展开图};
+\end{scope}
+\end{tikzpicture}
+\caption{柱面两点等高且相隔半周。橙色实线与青色虚线表示两条不同的最短贴面路径，穿过柱内的直径不属于面上可行路径。两图为示意，比例不同。}
+\label{fig:plus09}
+\end{figure}
 
 圆柱沿圆周方向在三维观察下明显弯曲，沿面的局部测量却能在平面中完全复现。半径同为 $R$ 的球面则有不同的内在几何。取北极为中心，沿球面向外走测地距离 $r$，所得纬圈对应的极角为 $r/R$。为证明沿经线的长度确实最短，可将球面位置写成 $(R\sin\theta\cos\phi,R\sin\theta\sin\phi,R\cos\theta)$，对两坐标求导取内积，得线元平方 $R^2(d\theta^2+\sin^2\theta\,d\phi^2)$。任意从北极到该纬度的曲线长度至少为 $R$ 乘以极角净变化的绝对值，经线达到下界。因此 $0<r<\pi R$ 时测地圆的周长为
 \[

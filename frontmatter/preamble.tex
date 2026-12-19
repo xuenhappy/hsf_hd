@@ -1,0 +1,16 @@
+% A4 / 11pt. Full TeX Live installations use the repository's ElegantBook.
+\newif\ifportable
+\ifdefined\UsePortable\portabletrue\else
+\IfFileExists{ctex.sty}{}{\portabletrue}
+\IfFileExists{adforn.sty}{}{\portabletrue}
+\IfFileExists{TeXGyreTermesX-Regular.otf}{}{\portabletrue}
+\fi
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+\ifportable
+\documentclass[a4paper,11pt,openany,oneside]{book}
+\else
+\documentclass[lang=cn,11pt,scheme=chinese,a4paper,openany,oneside]{elegantbook}
+\fi
+\input{frontmatter/bookstyle}
+\title{智能的生成式动力学架构}
+\author{XuEn}
