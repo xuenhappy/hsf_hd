@@ -1,0 +1,40 @@
+\chapter[第三十六章　哲学终章：终局叙事与生成性原则]{哲学终章：终局叙事与生成性原则}
+\label{chp:36}
+本章只收束已经完成的模型和证据，不新增方程、工程方案或未经支持的终局主张。 本章不把标题中的对象当作先验实体，而是从空间边界、时间窗口、物理载体、环境接口和资源预算开始。前置章节交出的统一状态是 $Z_k=(G_{W,k},x_k,a_k,\xi_k,h_k,Q_k,r_k,t_k)$，本章将重新标定其中的节点、边、状态、目的和历史含义。论证顺序是先固定对象，再给出机制和方程，随后用正例与失败路径检验，最后交出可观测证据和下一章需要继承的限制。章节中的连续近似只在离散事件、物理参数和边界条件已经说明时使用。
+本章只收束已经建立的边界、状态、结构、目的、历史、资源和证据等级。模型可以说明一个系统在给定扰动和预算下是否保持结构，可以说明目的如何通过行动后果改变未来，也可以说明身份如何由可追踪的历史和功能不变量维持。模型不能把任意场变量直接等同于主观体验，不能把局部工程方案写成意识证明，也不能从有限观察窗口推出宇宙终局。终局在这里是边界内的可持续性判断，生成性是状态、结构、目的和环境共同改写后继的事实。\par
+
+本书最后交出的原则是边界优先、可实现性优先、历史可追踪、方向受后果检验、尺度必须重标定。每条原则都能回到读取、传播、计算、执行、写回和维护的物理过程。若改变载体，角色可以迁移，参数和接口必须重新测量。若扩大边界，环境变量可能成为内部历史。若缩短窗口，慢变量会暂时表现为常数。哲学判断可以在这些结果上继续展开，但不能取代它们的证据条件。\par
+
+一个系统的价值不在于它是否占据某种神秘位置，而在于它是否能在资源和扰动约束下维持、学习、修订并承担行动后果。一个系统的身份不在于每个物理部件不变，而在于规定干预下仍能追踪的结构和功能关系。一个系统的意义不在于被外部叙事预先授予，而在于目的场通过真实行动改变了什么，环境又把什么后果写回系统。\par
+
+当证据不足时，正确的结论是保留开放问题。研究者可以改变观察协议，增加传感器，扩大时间窗口，记录能量、延迟、噪声、权限和回退路径，再检验模型是否仍然闭合。只要这些接口清楚，关于智能、主体和生成性的讨论就不会被宏大修辞带离可操作的动力学。\par
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=18mm, every node/.style={font=\small}]
+\node[draw,rounded corners,fill=blue!8] (b) {边界与载体};
+\node[draw,rounded corners,fill=green!8,right=of b] (s) {状态与历史};
+\node[draw,rounded corners,fill=yellow!15,right=of s] (p) {目的与选择};
+\node[draw,rounded corners,fill=orange!12,right=of p] (e) {环境后果};
+\draw[->] (b)--node[above]{可实施集合}(s);
+\draw[->] (s)--node[above]{测量与行动}(p);
+\draw[->] (p)--node[above]{写回}(e);
+\draw[->,dashed] (e) to[bend left=28] node[below]{反馈与修订}(s);
+\end{tikzpicture}
+\caption{终章闭环图。边界和载体限定可实施集合，状态与历史承接过去，目的场改变选择，行动把结果写回环境。}
+\label{fig:ch36-closure}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=16mm, every node/.style={font=\small}]
+\node[draw,circle,fill=blue!10] (m) {微观接口};
+\node[draw,circle,fill=green!10,right=of m] (d) {介质记忆};
+\node[draw,circle,fill=orange!12,right=of d] (M) {宏观调度};
+\draw[->] (m)--node[above]{低延迟输入}(d);
+\draw[->] (d)--node[above]{历史摘要}(M);
+\draw[->] (M) to[bend left=28] node[below]{资源与结构改写}(m);
+\draw[->,dashed] (M) to[bend left=18] node[above]{目的修订}(d);
+\end{tikzpicture}
+\caption{三层持续性。微观层锚定现实，介质层保存传播和记忆，宏观层进行目的相关调度。}
+\label{fig:ch36-layers}
+\end{figure}
